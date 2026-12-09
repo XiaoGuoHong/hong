@@ -12,3 +12,11 @@ export function formatDate(date: Date): string {
 export function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
+
+export function yearOf(date: Date): string {
+  return isoDate(date).slice(0, 4);
+}
+
+export function monthDay(date: Date): string {
+  return isoDate(date).slice(5);
+}

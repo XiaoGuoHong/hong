@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { isPublicProject } from '../../lib/site';
+
+const projects = (await getCollection('projects'))
+  .filter((project) => isPublicProject(project.data))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const description = '已经公开、且可以单独公开的个人作品。';
+---
+
+<Base title="作品" description={description}>
+  <h1 class="page-title">作品</h1>
+  {
+    projects.length === 0 ? (
+      <p class="quiet">还没有可以公开的项目。</p>
+    ) : (
+      projects.map((project) => <ProjectCard project={project} />)
+    )
+  }
+</Base>

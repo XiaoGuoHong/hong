@@ -1,0 +1,158 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { isoDate } from '../lib/format';
+import { pageUrl } from '../lib/paths';
+
+function plain(markdown: string): string {
+  return markdown
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`([^`]*)`/g, '$1')
+    .replace(/!\[[^\]]*]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)]\([^)]*\)/g, '$1')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/[>*_~]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const entries = posts.map((post) => ({
+  title: post.data.title,
+  href: pageUrl(`blog/${post.id}`),
+  date: isoDate(post.data.date),
+  description: post.data.description,
+  text: plain([post.data.title, post.data.description, post.body ?? '', ...post.data.tags].join('\n')),
+  example: post.data.example,
+}));
+
+const payload = JSON.stringify(entries).replaceAll('<', '\\u003c');
+const description = '在已有的文章里搜索。';
+---
+
+<Base title="搜索" description={description}>
+  <h1 class="visually-hidden">搜索</h1>
+  <form class="search__box" role="search" action={pageUrl('search')} onsubmit="return false;">
+    <span class="search__icon" aria-hidden="true">
+      <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="6.2"></circle>
+        <path d="M15.8 15.8 20.5 20.5"></path>
+      </svg>
+    </span>
+    <input
+      id="q"
+      class="search__input"
+      type="search"
+      name="q"
+      placeholder="搜索标题或正文…"
+      aria-label="搜索文章"
+      autocomplete="off"
+      enterkeyhint="search"
+      autofocus
+    />
+  </form>
+  <p id="search-status" class="search__status" aria-live="polite"></p>
+  <div id="results" class="search__results"></div>
+  <noscript>
+    <p class="quiet">搜索需要在浏览器里运行。文章列表在<a href={pageUrl('blog')}>文章</a>页。</p>
+  </noscript>
+  <script id="search-data" type="application/json" is:inline set:html={payload}></script>
+  <script is:inline>
+    (function () {
+      var input = document.getElementById('q');
+      var list = document.getElementById('results');
+      var status = document.getElementById('search-status');
+      var dataEl = document.getElementById('search-data');
+      if (!input || !list || !status || !dataEl) return;
+      var posts = [];
+      try {
+        posts = JSON.parse(dataEl.textContent || '[]');
+      } catch (e) {
+        posts = [];
+      }
+
+      function highlight(parent, text, query) {
+        if (!query) {
+          parent.textContent = text;
+          return;
+        }
+        var hay = text.toLowerCase();
+        var needle = query.toLowerCase();
+        var last = 0;
+        var at = hay.indexOf(needle);
+        if (at < 0) {
+          parent.textContent = text;
+          return;
+        }
+        while (at >= 0) {
+          parent.appendChild(document.createTextNode(text.slice(last, at)));
+          var mark = document.createElement('mark');
+          mark.textContent = text.slice(at, at + needle.length);
+          parent.appendChild(mark);
+          last = at + needle.length;
+          at = hay.indexOf(needle, last);
+        }
+        parent.appendChild(document.createTextNode(text.slice(last)));
+      }
+
+      function snippet(post, query) {
+        var source = post.text || post.description || '';
+        var at = source.toLowerCase().indexOf(query.toLowerCase());
+        if (at < 0) return post.description || '';
+        var start = Math.max(0, at - 24);
+        var slice = source.slice(start, start + 96);
+        return (start > 0 ? '…' : '') + slice + (start + 96 < source.length ? '…' : '');
+      }
+
+      function render() {
+        var query = input.value.trim();
+        list.replaceChildren();
+        if (!query) {
+          status.textContent = '';
+          return;
+        }
+        var needle = query.toLowerCase();
+        var hits = posts.filter(function (post) {
+          return (post.text || '').toLowerCase().indexOf(needle) >= 0;
+        });
+        status.textContent = hits.length ? hits.length + ' 篇' : '没有匹配的文章';
+        hits.forEach(function (post) {
+          var link = document.createElement('a');
+          link.className = 'hit';
+          link.href = post.href;
+          var head = document.createElement('div');
+          head.className = 'hit__head';
+          var title = document.createElement('span');
+          title.className = 'hit__title';
+          highlight(title, post.title, query);
+          if (post.example) {
+            var flag = document.createElement('span');
+            flag.className = 'flag';
+            flag.textContent = '示例';
+            title.appendChild(flag);
+          }
+          var date = document.createElement('time');
+          date.className = 'hit__date';
+          date.dateTime = post.date;
+          date.textContent = post.date;
+          head.append(title, date);
+          var snip = document.createElement('p');
+          snip.className = 'hit__snippet';
+          highlight(snip, snippet(post, query), query);
+          link.append(head, snip);
+          list.appendChild(link);
+        });
+      }
+
+      input.addEventListener('input', render);
+      var params = new URLSearchParams(location.search);
+      if (params.get('q')) {
+        input.value = params.get('q');
+        render();
+      }
+    })();
+  </script>
+</Base>

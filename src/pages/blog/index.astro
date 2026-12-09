@@ -1,37 +1,44 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { formatDate, isoDate } from '../../lib/format';
+import { isoDate } from '../../lib/format';
 import { pageUrl } from '../../lib/paths';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 
-const description = 'Hong 的笔记。现在有一篇示例，用来说明之后怎么加文章。';
+const description = 'Hong 的文章。现在有一篇示例，用来说明之后怎么加文章。';
 ---
 
-<Base title="笔记" description={description}>
-  <article class="page">
-    <h1>笔记</h1>
-    <p class="lede">偶尔记一下做法。下面如果标了「示例」，就不是正式内容。</p>
-    {
-      posts.length === 0 ? (
-        <p class="lede">还没有笔记。</p>
-      ) : (
-        <ul class="post-list">
-          {posts.map((post) => (
-            <li>
-              <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
-              <h2>
-                <a href={pageUrl(`blog/${post.id}`)}>{post.data.title}</a>
-                {post.data.example && <span class="flag">示例</span>}
-              </h2>
-              <p>{post.data.description}</p>
-            </li>
-          ))}
-        </ul>
-      )
-    }
-  </article>
+<Base title="文章" description={description}>
+  <h1 class="page-title">
+    文章
+    {posts.length > 0 && <span class="count">{posts.length}</span>}
+  </h1>
+  <p class="quiet">偶尔记一下做法。下面如果标了「示例」，就不是正式内容。</p>
+  {
+    posts.length === 0 ? (
+      <p class="quiet">还没有文章。</p>
+    ) : (
+      <ul class="feed">
+        {posts.map((post) => (
+          <li>
+            <a class="feed__item" href={pageUrl(`blog/${post.id}`)}>
+              <time class="feed__date" datetime={isoDate(post.data.date)}>
+                {isoDate(post.data.date)}
+              </time>
+              <span>
+                <span class="feed__title">
+                  {post.data.title}
+                  {post.data.example && <span class="flag">示例</span>}
+                </span>
+                <span class="feed__summary">{post.data.description}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
 </Base>

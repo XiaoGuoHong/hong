@@ -2,12 +2,17 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import { isoDate } from '../lib/format';
 import { pageUrl } from '../lib/paths';
 import { isPublicProject, site } from '../lib/site';
 
 const projects = (await getCollection('projects'))
   .filter((project) => isPublicProject(project.data))
   .sort((a, b) => a.data.order - b.data.order);
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
 
 const description = site.description;
 
@@ -20,33 +25,55 @@ const jsonLd = {
 ---
 
 <Base title={site.name} description={description} jsonLd={jsonLd}>
-  <section class="hero">
-    <p class="kicker"><span lang="en">Python / Go</span></p>
-    <h1 lang="en">Hong</h1>
-    <p class="lede">我是 Hong。这里只放已经公开、且可以单独公开的个人作品。</p>
-    <p class="lede">
-      关心 <span class="nowrap">AI Agent</span> 的工程架构，比如长会话里的上下文怎么管理，以及不靠框架把 agent 搭起来。本地桌面工具也是我常做的一类东西。
+  <article class="doc">
+    <h1 lang="en">{site.name}</h1>
+    <p>我是 Hong。这里只放已经公开、且可以单独公开的个人作品。</p>
+    <p>
+      关心 <span class="nowrap">AI Agent</span> 的工程架构，比如长会话里的上下文怎么管理，以及不靠框架把 agent
+      搭起来。本地桌面工具也是我常做的一类东西。
     </p>
-    <p class="more"><a href={pageUrl('about')}>更多关于我</a></p>
-  </section>
 
-  <section aria-labelledby="projects-heading">
-    <div class="section-head">
-      <h2 id="projects-heading">项目</h2>
-    </div>
+    <h2>信息</h2>
+    <ul>
+      <li><strong>编程语言</strong>：Python、Go</li>
+      <li>
+        <strong>GitHub</strong>：<a href={site.github} rel="me noopener noreferrer">{site.github}</a>
+      </li>
+    </ul>
+
+    <h2>作品</h2>
     {
       projects.length === 0 ? (
-        <p class="lede">还没有可以公开的项目。</p>
+        <p class="quiet">还没有可以公开的项目。</p>
       ) : (
-        <ul class="wall">
-          {
-            projects.map((project) => (
-              <li class:list={{ 'is-wide': project.data.kind === 'company' }}>
-                <ProjectCard project={project} />
-              </li>
-            ))
-          }
-        </ul>
+        projects.map((project) => <ProjectCard project={project} />)
+      )
+    }
+  </article>
+
+  <section class="recent" aria-labelledby="recent-heading">
+    <div class="recent__header">
+      <h2 id="recent-heading">最近文章</h2>
+      <a class="recent__more" href={pageUrl('blog')}>查看全部</a>
+    </div>
+    {
+      posts.length === 0 ? (
+        <p class="quiet">还没有文章。</p>
+      ) : (
+        posts.map((post) => (
+          <a class="recent__item" href={pageUrl(`blog/${post.id}`)}>
+            <span class="recent__row">
+              <span class="recent__title">
+                {post.data.title}
+                {post.data.example && <span class="flag">示例</span>}
+              </span>
+              <time class="recent__date" datetime={isoDate(post.data.date)}>
+                {isoDate(post.data.date)}
+              </time>
+            </span>
+            <span class="recent__summary">{post.data.description}</span>
+          </a>
+        ))
       )
     }
   </section>

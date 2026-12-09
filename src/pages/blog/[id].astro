@@ -1,7 +1,7 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { formatDate, isoDate } from '../../lib/format';
+import { isoDate } from '../../lib/format';
 import { pageUrl } from '../../lib/paths';
 
 type Props = {
@@ -26,17 +26,15 @@ const { Content } = await render(post);
   ogType="article"
   published={post.data.date}
 >
-  <article class="page">
-    <p class="back"><a href={pageUrl('blog')}>← 全部笔记</a></p>
+  <article class="doc">
+    <p class="back"><a href={pageUrl('blog')}>← 文章</a></p>
     <p class="kicker">
-      <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+      <time datetime={isoDate(post.data.date)}>{isoDate(post.data.date)}</time>
       {post.data.example && <span class="flag">示例</span>}
     </p>
     <h1>{post.data.title}</h1>
     <p class="lede">{post.data.description}</p>
     {post.data.example && <p class="notice">示例文章，不是正式内容。</p>}
-    <div class="prose">
-      <Content />
-    </div>
+    <Content />
   </article>
 </Base>

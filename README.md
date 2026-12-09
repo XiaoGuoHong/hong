@@ -2,7 +2,7 @@
 
 个人站点。静态页面，用 [Astro](https://astro.build) 构建，文案为简体中文。
 
-首页是一段自我介绍和项目卡片；每个项目有自己的详情页。关于页写得稍长一些。笔记栏目用内容集合，目前只有一篇标明「示例」的占位文章。
+首页是一段自我介绍、信息列表、作品，以及最近文章。作品、文章、归档、标签、关于各有自己的页面。文章用内容集合，目前只有一篇标明「示例」的占位文章。作品目录目前是空的。
 
 页面上没有邮箱、电话或其他社交账号。外部链接只指向已经公开的 GitHub：<https://github.com/XiaoGuoHong>，以及同样已经公开的个人仓库。
 
@@ -38,7 +38,7 @@ npm run preview    # 本地预览构建结果
 
 Node 版本请在 Pages 项目里设为 22。如果该环境自带的 Node 22 低于 22.23.4，把环境变量 `NODE_VERSION` 设为 `22.23.4` 或更新的 22.x。`package.json` 的 `engines.node` 也是 `>=22.23.4`。
 
-可选：设置环境变量 `SITE` 为站点的完整地址，例如 `https://example.com`。构建时会把它写进 canonical 和 `og:url`。不设也可以正常打开。
+可选：设置环境变量 `SITE` 为站点的完整地址，例如 `https://example.com`。构建时会把它写进 canonical、`og:url`，以及 `/rss.xml` 里的绝对链接。不设也可以正常打开；这时订阅源里的链接是站内路径，不会指向别的域名。
 
 `public/_headers` 会被 Pages 读走，用来加几个基础响应头，并给 `/_astro/*` 较长的缓存。GitHub Pages 会忽略这个文件。
 
@@ -73,7 +73,7 @@ Node 版本请在 Pages 项目里设为 22。如果该环境自带的 Node 22 �
 
 正文用 Markdown，显示在详情页截图下面。
 
-## 加一篇笔记
+## 加一篇文章
 
 在 `src/content/blog/` 新建 Markdown，例如 `hello.md`，对应 `/blog/hello`。
 
@@ -85,17 +85,25 @@ date: 2026-11-03
 
 `example: true` 会在列表和文首标成「示例」。正式文章不要加。现在的 `example.md` 是占位，可以删，也可以改。
 
+可选字段 `tags` 是字符串数组。写了之后会出现在「标签」页，也能被站内搜索找到。不写就当没有标签。
+
+## 归档、搜索和 RSS
+
+- 归档页按文章日期的年份分组，地址是 `/archive`。
+- 搜索页 `/search` 在浏览器里过滤已经构建进页面的文章，没有后端。
+- `/rss.xml` 列出现有文章。右上角的订阅图标指向它。示例文章在订阅源里也会标成示例。条目的绝对地址只用构建时的 `SITE`；没设 `SITE` 时写成站内路径。
+
 ## 目录
 
 ```
-src/content/projects/   项目
-src/content/blog/       笔记
+src/content/projects/   作品
+src/content/blog/       文章
 src/pages/              页面
 src/styles/global.css   样式
 public/                 图标、图片，以及 Cloudflare 的 _headers
 ```
 
-颜色跟随系统的 `prefers-color-scheme`，没有单独的切换开关。默认字体是宋体优先的系统字体栈：`SimSun`、`宋体`、`Songti SC`、`Noto Serif CJK SC`、`serif`。正文、标题、导航和表单都用这套；代码仍用等宽字体。不额外下载字库。
+颜色默认跟随系统的 `prefers-color-scheme`。右上角可以手动切到浅色或深色，选择记在这台浏览器里；没有选过时仍跟随系统。默认字体是宋体优先的系统字体栈：`SimSun`、`宋体`、`Songti SC`、`Noto Serif CJK SC`、`serif`。正文、标题、导航和表单都用这套；代码仍用等宽字体。不额外下载字库。
 
 ## 以后可能接上的东西
 

@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { isoDate, monthDay, yearOf } from '../lib/format';
+import { pageUrl } from '../lib/paths';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const years: { year: string; posts: typeof posts }[] = [];
+for (const post of posts) {
+  const year = yearOf(post.data.date);
+  const group = years.find((item) => item.year === year);
+  if (group) group.posts.push(post);
+  else years.push({ year, posts: [post] });
+}
+
+const description = '按年份归档的文章。';
+---
+
+<Base title="归档" description={description}>
+  <h1 class="page-title">
+    归档
+    {posts.length > 0 && <span class="count">{posts.length}</span>}
+  </h1>
+  {
+    posts.length === 0 ? (
+      <p class="quiet">还没有文章。</p>
+    ) : (
+      years.map((group) => (
+        <section aria-labelledby={`year-${group.year}`}>
+          <h2 class="year" id={`year-${group.year}`}>
+            {group.year}
+          </h2>
+          <ul class="timeline">
+            {group.posts.map((post) => (
+              <li>
+                <a href={pageUrl(`blog/${post.id}`)}>
+                  <time class="archive__date" datetime={isoDate(post.data.date)}>
+                    {monthDay(post.data.date)}
+                  </time>
+                  <span class="archive__title">
+                    {post.data.title}
+                    {post.data.example && <span class="flag">示例</span>}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    )
+  }
+</Base>
