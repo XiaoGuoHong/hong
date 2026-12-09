@@ -36,29 +36,31 @@ const {
 ---
 
 <Base title={title} description={summary} ogType="article">
-  <article class="page">
-    <p class="back"><a href={pageUrl()}>← 全部项目</a></p>
+  <article class="doc">
+    <p class="back"><a href={pageUrl('projects')}>← 作品</a></p>
     <p class="kicker">{kindLabel(kind)}</p>
     <h1>{title}</h1>
-    {label && <p class="label">{label}</p>}
-    <p class="lede">{summary}</p>
-    <ul class="stack">
-      {stack.map((item) => <li>{item}</li>)}
-    </ul>
+    {label && <p class="work__label">{label}</p>}
+    <p>{summary}</p>
+    <p class="work__meta">{stack.join('、')}</p>
     {
       (github || demo) && (
-        <p class="actions">
+        <ul>
           {github && (
-            <a href={github} rel="noopener noreferrer">
-              {repoPrivate ? 'GitHub 仓库（暂未公开）' : 'GitHub 仓库'}
-            </a>
+            <li>
+              <a href={github} rel="noopener noreferrer">
+                {repoPrivate ? '源码（暂未公开）' : '源码'}
+              </a>
+            </li>
           )}
           {demo && (
-            <a href={demo} rel="noopener noreferrer">
-              在线演示
-            </a>
+            <li>
+              <a href={demo} rel="noopener noreferrer">
+                在线演示
+              </a>
+            </li>
           )}
-        </p>
+        </ul>
       )
     }
     {
@@ -80,8 +82,6 @@ const {
         </figure>
       )
     }
-    <div class="prose">
-      <Content />
-    </div>
+    <Content />
   </article>
 </Base>

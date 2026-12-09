@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { navItems } from '../lib/nav';
+import { normalizedPath, pageUrl } from '../lib/paths';
+
+const path = normalizedPath(Astro.url.pathname);
+---
+
+<details class="nav-fab">
+  <summary class="nav-fab__toggle" aria-label="导航">
+    <span class="icon-menu"><Icon name="menu" size={24} /></span>
+    <span class="icon-close"><Icon name="close" size={24} /></span>
+  </summary>
+  <button class="nav-fab__scrim" type="button" data-nav-scrim aria-label="关闭导航"></button>
+  <ul class="nav-fab__menu">
+    {
+      navItems.map((item) => {
+        const current = item.current(path);
+        return (
+          <li>
+            <a href={pageUrl(item.href)} aria-current={current ? 'page' : undefined}>
+              <Icon name={item.icon} size={22} />
+              <span>{item.label}</span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</details>

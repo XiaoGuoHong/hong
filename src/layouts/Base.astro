@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import NavFab from '../components/NavFab.astro';
 import { pageUrl } from '../lib/paths';
 import { site } from '../lib/site';
 
@@ -23,13 +24,26 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf9fd" />
+    <script is:inline>
+      (function () {
+        try {
+          var m = localStorage.getItem('hong:theme');
+          if (m !== 'light' && m !== 'dark') m = 'system';
+          var dark = m === 'dark' || (m !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.setAttribute('data-theme', dark ? 'dark' : 'light');
+          root.style.colorScheme = dark ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#121316' : '#faf9fd');
+        } catch (e) {}
+      })();
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#131311" media="(prefers-color-scheme: dark)" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -42,17 +56,22 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <link rel="icon" href={pageUrl('favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} 的文章`} href={pageUrl('rss.xml')} />
     <meta name="generator" content={Astro.generator} />
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
-    <div class="shell">
-      <Header />
-      <main id="main">
+    <Header />
+    <main id="main">
+      <div class="column">
         <slot />
-      </main>
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </main>
+    <NavFab />
+    <script>
+      import '../scripts/chrome.ts';
+    </script>
   </body>
 </html>

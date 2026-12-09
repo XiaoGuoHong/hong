@@ -1,39 +1,39 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { publicUrl, pageUrl } from '../lib/paths';
-import { kindLabel } from '../lib/site';
+import { pageUrl } from '../lib/paths';
 
 interface Props {
   project: CollectionEntry<'projects'>;
 }
 
 const { project } = Astro.props;
-const { title, label, summary, kind, stack, image, imageAlt, imageWidth, imageHeight } =
-  project.data;
+const { title, label, summary, stack, github, demo, repoPrivate } = project.data;
 ---
 
-<a class="card" data-kind={kind} href={pageUrl(`projects/${project.id}`)}>
-  {
-    image && imageAlt && imageWidth && imageHeight && (
-      <div class="card-media">
-        <img
-          src={publicUrl(image)}
-          alt={imageAlt}
-          width={imageWidth}
-          height={imageHeight}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-    )
-  }
-  <div class="card-body">
-    <p class="kicker">{kindLabel(kind)}</p>
-    <h3>{title}</h3>
-    {label && <p class="label">{label}</p>}
-    <p class="summary">{summary}</p>
-    <ul class="stack">
-      {stack.map((item) => <li>{item}</li>)}
-    </ul>
-  </div>
-</a>
+<article class="work">
+  <h3>{title}</h3>
+  {label && <p class="work__label">{label}</p>}
+  <p>{summary}</p>
+  <p class="work__meta">{stack.join('、')}</p>
+  <ul>
+    <li><a href={pageUrl(`projects/${project.id}`)}>文章</a></li>
+    {
+      github && (
+        <li>
+          <a href={github} rel="noopener noreferrer">
+            {repoPrivate ? '源码（暂未公开）' : '源码'}
+          </a>
+        </li>
+      )
+    }
+    {
+      demo && (
+        <li>
+          <a href={demo} rel="noopener noreferrer">
+            在线演示
+          </a>
+        </li>
+      )
+    }
+  </ul>
+</article>
