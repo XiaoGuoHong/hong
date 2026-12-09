@@ -1,10 +1,46 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import NavFab from '../components/NavFab.astro';
 import { pageUrl } from '../lib/paths';
 import { site } from '../lib/site';
+
+/* Outgoing page leaves before the next one arrives, so the two articles
+   do not sit on top of each other. Same in both history directions. */
+const pageFade = {
+  forwards: {
+    old: {
+      name: 'nav-page-out',
+      duration: '160ms',
+      easing: 'cubic-bezier(0.4, 0, 1, 1)',
+      fillMode: 'both',
+    },
+    new: {
+      name: 'nav-page-in',
+      duration: '200ms',
+      delay: '150ms',
+      easing: 'cubic-bezier(0, 0, 0.2, 1)',
+      fillMode: 'both',
+    },
+  },
+  backwards: {
+    old: {
+      name: 'nav-page-out',
+      duration: '160ms',
+      easing: 'cubic-bezier(0.4, 0, 1, 1)',
+      fillMode: 'both',
+    },
+    new: {
+      name: 'nav-page-in',
+      duration: '200ms',
+      delay: '150ms',
+      easing: 'cubic-bezier(0, 0, 0.2, 1)',
+      fillMode: 'both',
+    },
+  },
+};
 
 interface Props {
   title: string;
@@ -20,7 +56,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,6 +75,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
         } catch (e) {}
       })();
     </script>
+    <ClientRouter />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
@@ -63,7 +100,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
   <body>
     <a class="skip" href="#main">跳到正文</a>
     <Header />
-    <main id="main">
+    <main id="main" transition:name="content" transition:animate={pageFade}>
       <div class="column">
         <slot />
         <Footer />

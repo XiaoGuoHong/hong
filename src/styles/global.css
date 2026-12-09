@@ -260,6 +260,46 @@ img {
   margin-right: 5px;
   opacity: 1;
   transform: none;
+  view-transition-name: nav-indicator;
+}
+
+::view-transition-group(nav-indicator) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+::view-transition-old(nav-indicator),
+::view-transition-new(nav-indicator) {
+  animation-duration: 180ms;
+  animation-timing-function: ease;
+  height: 100%;
+  mix-blend-mode: normal;
+}
+
+/* Cover the page background so the live document does not show through
+   while the outgoing and incoming articles fade. */
+::view-transition-group(content) {
+  animation: none;
+  background: var(--bg);
+}
+
+::view-transition-old(content),
+::view-transition-new(content) {
+  object-fit: none;
+  object-position: top center;
+}
+
+@keyframes nav-page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes nav-page-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .topbar__actions {
@@ -1039,5 +1079,16 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .topbar__link-icon {
     transition: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  /* animation: none would otherwise leave the old and new snapshots both visible. */
+  ::view-transition-old(*) {
+    display: none !important;
   }
 }

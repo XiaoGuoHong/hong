@@ -30,7 +30,13 @@ const path = normalizedPath(Astro.url.pathname);
       }
     </nav>
     <div class="topbar__actions">
-      <a class="topbar__action" href={pageUrl('rss.xml')} type="application/rss+xml" aria-label="RSS 订阅">
+      <a
+        class="topbar__action"
+        href={pageUrl('rss.xml')}
+        type="application/rss+xml"
+        aria-label="RSS 订阅"
+        data-astro-reload
+      >
         <Icon name="rss" size={20} />
       </a>
       <a
