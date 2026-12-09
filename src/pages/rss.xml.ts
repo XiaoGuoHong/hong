@@ -12,24 +12,22 @@ function escapeXml(value: string): string {
     .replaceAll("'", '&apos;');
 }
 
-function originOf(siteUrl: URL | undefined): string {
-  return (siteUrl?.origin ?? 'https://hong-site.pages.dev').replace(/\/$/, '');
-}
-
-function absolute(origin: string, path: string): string {
+/** Absolute when `SITE` is set at build time; otherwise a root-relative path. */
+function feedLink(siteUrl: URL | undefined, path: string): string {
   if (/^https?:\/\//.test(path)) return path;
-  return origin + (path.startsWith('/') ? path : `/${path}`);
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  if (!siteUrl) return normalized;
+  return new URL(normalized, siteUrl).href;
 }
 
 export const GET: APIRoute = async ({ site: siteUrl }) => {
-  const origin = originOf(siteUrl);
   const posts = (await getCollection('blog')).sort(
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
   );
   const updated = posts[0]?.data.date ?? new Date(0);
   const items = posts
     .map((post) => {
-      const link = absolute(origin, pageUrl(`blog/${post.id}`));
+      const link = feedLink(siteUrl, pageUrl(`blog/${post.id}`));
       const description = post.data.example ? `示例。${post.data.description}` : post.data.description;
       const category = post.data.example ? '\n      <category>示例</category>' : '';
       return `    <item>
@@ -46,7 +44,7 @@ export const GET: APIRoute = async ({ site: siteUrl }) => {
 <rss version="2.0">
   <channel>
     <title>${escapeXml(`${site.name} 的文章`)}</title>
-    <link>${escapeXml(absolute(origin, pageUrl()))}</link>
+    <link>${escapeXml(feedLink(siteUrl, pageUrl()))}</link>
     <description>${escapeXml(site.description)}</description>
     <language>zh-CN</language>
     <lastBuildDate>${updated.toUTCString()}</lastBuildDate>
