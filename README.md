@@ -4,6 +4,8 @@
 
 首页是一段自我介绍、信息列表、作品，以及最近文章。作品、文章、归档、标签、关于各有自己的页面。文章用内容集合，目前只有一篇标明「示例」的占位文章。作品目录目前是空的。
 
+右上角的「主题」可以切换默认布局、A 黄纸目录、B 展页阅读和 C 光谱封面。三个笔记本主题共用站内文章与链接。布局和深浅配色分别保存在当前浏览器里。
+
 页面上没有邮箱、电话或其他社交账号。外部链接只指向已经公开的 GitHub：<https://github.com/XiaoGuoHong>，以及同样已经公开的个人仓库。
 
 ## 本地开发
@@ -44,10 +46,17 @@ Node 版本请在 Pages 项目里设为 22。如果该环境自带的 Node 22 �
 
 ## GitHub Pages
 
-`dist/` 可以直接当作 GitHub Pages 的产物。
+当前仓库的发布地址是 <https://xiaoguohong.github.io/hong/>。源码在 `main`，Pages 从 `gh-pages` 的根目录读取静态文件。更新源码后需要重新构建并发布。
+
+```bash
+SITE=https://xiaoguohong.github.io npm run build -- --base /hong/
+touch dist/.nojekyll
+```
+
+发布 `dist/` 里的文件，包含 `.nojekyll`，以便 GitHub Pages 正常提供 `_astro/` 下的资源。
 
 - 用户站点或自定义域名，站点在域名根上：保持现在的配置，不要设置 `base`。
-- 项目站点（地址形如 `https://<user>.github.io/hong/`）：在 `astro.config.mjs` 里加上 `site` 和 `base: '/hong'`，然后重新构建。站内链接已经走 `import.meta.env.BASE_URL`。
+- 项目站点使用上面的构建方式，将 `SITE` 和 `--base` 换成对应域名和项目路径。站内链接已经走 `import.meta.env.BASE_URL`。
 
 ## 加一个项目
 
@@ -99,6 +108,8 @@ date: 2026-11-03
 src/content/projects/   作品
 src/content/blog/       文章
 src/pages/              页面
+src/components/         页面组件和笔记本
+src/styles/notebook.css 笔记本主题样式
 src/styles/global.css   样式
 public/                 图标、图片，以及 Cloudflare 的 _headers
 ```

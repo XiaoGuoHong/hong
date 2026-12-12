@@ -1,0 +1,158 @@
+---
+const choices = [
+  ['', '默认'],
+  ['A', '黄纸目录'],
+  ['B', '展页阅读'],
+  ['C', '光谱封面'],
+];
+---
+
+<details class="theme-picker">
+  <summary>主题</summary>
+  <div class="themes">
+    {choices.map(([key, label]) => (
+      <button type="button" data-layout={key} aria-pressed="false">
+        <span class="sample" aria-hidden="true"></span>
+        <span>{key && <small>{key} · </small>}{label}</span>
+      </button>
+    ))}
+    <button type="button" data-motion hidden>暂停渐变</button>
+  </div>
+</details>
+
+<style>
+  .theme-picker {
+    position: relative;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding-inline: 8px;
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  [open] summary::after {
+    transform: translateY(1px) rotate(225deg);
+  }
+
+  .themes {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 3px);
+    width: 208px;
+    max-height: calc(100svh - var(--header-h) - 8px);
+    overflow: auto;
+    padding: 6px;
+    border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: 0 12px 36px #13111d24, 0 2px 4px #13111d12;
+  }
+
+  button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 12px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: inherit;
+    padding: 9px 10px;
+    min-height: 44px;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  button[hidden] { display: none; }
+  button:hover, button:focus-visible { background: var(--code-bg); }
+  button:focus-visible { outline-offset: -2px; }
+  small { font: 13px Georgia, serif; }
+
+  [aria-pressed='true']::after {
+    content: '';
+    width: 6px;
+    height: 11px;
+    margin: -3px 5px 0 auto;
+    border: solid currentColor;
+    border-width: 0 1.6px 1.6px 0;
+    transform: rotate(45deg);
+  }
+
+  .sample {
+    position: relative;
+    width: 38px;
+    height: 29px;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px #15152221;
+    background:
+      linear-gradient(#434758 0 0) 50% 6px / 16px 2px no-repeat,
+      repeating-linear-gradient(#bfc2ca 0 1px, transparent 1px 4px) 50% 12px / 16px 10px no-repeat,
+      #faf9fd;
+  }
+
+  [data-layout='A'] .sample { background: linear-gradient(150deg, #191e19 25%, #87caa2, #997dd4, #191e19 72%); }
+  [data-layout='B'] .sample { background: linear-gradient(150deg, #fff2df, #ffdbbd 39%, #b6afff 72%, #91e9e1); }
+  [data-layout='C'] .sample { background: linear-gradient(#603b36 12%, #fff2aa 12% 28%, #1c1d32 28% 83%, #fff2aa 83%); }
+
+  [data-layout='A'] .sample::before, [data-layout='B'] .sample::before {
+    content: '';
+    position: absolute;
+    inset: 3px 10px 4px;
+    background: repeating-linear-gradient(#ffefac 0 3px, #e7cc83 3px 4px);
+    border-top: 3px solid #282623;
+    box-shadow: 0 1px 2px #0004;
+  }
+
+  [data-layout='B'] .sample::before {
+    inset-inline: 16px 4px;
+    border-color: #244e46;
+    background: #fffef5;
+    transform: rotate(4deg);
+  }
+
+  [data-layout='C'] .sample::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, #1c1d32 53%, transparent 80%), conic-gradient(#b29aff, #fdac93, #a4f4be, #7dbeff, #b29aff);
+  }
+
+  [data-motion] {
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 8px 8px;
+    margin-top: 4px;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (scripting: none) {
+    .theme-picker { display: none; }
+  }
+</style>

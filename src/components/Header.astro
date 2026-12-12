@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import ThemePicker from './ThemePicker.astro';
 import { navItems } from '../lib/nav';
 import { normalizedPath, pageUrl } from '../lib/paths';
 import { site } from '../lib/site';
@@ -51,6 +52,7 @@ const path = normalizedPath(Astro.url.pathname);
         <span class="theme-icon theme-icon--moon"><Icon name="moon" size={20} /></span>
         <span class="theme-icon theme-icon--sun"><Icon name="sun" size={20} /></span>
       </button>
+      <ThemePicker />
     </div>
   </div>
 </header>

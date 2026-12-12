@@ -60,7 +60,7 @@ const description = '在已有的文章里搜索。';
     <p class="quiet">搜索需要在浏览器里运行。文章列表在<a href={pageUrl('blog')}>文章</a>页。</p>
   </noscript>
   <script id="search-data" type="application/json" is:inline set:html={payload}></script>
-  <script is:inline>
+  <script is:inline data-astro-rerun>
     (function () {
       var input = document.getElementById('q');
       var list = document.getElementById('results');
