@@ -1,0 +1,1324 @@
+<!doctype html>
+<!-- Three local notebook studies. Open with ?variant=A, B or C. Underscore keeps the preview out of Astro's published routes. -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>笔记本 · 设计初稿</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #19191b; --preview-height: max(665px, 100svh); --toolbar:68px }
+    @media (max-width:705px) { body { --preview-height:max(600px,100svh); --toolbar:66px } }
+    body:has([data-variant]:not([hidden]) > .pad) { --preview-height:max(568px,100svh) }
+    #notebook-bar [hidden] {display:none!important}
+    button { cursor: pointer }
+  </style>
+</head>
+<body>
+<!-- preview start -->
+<div id="ink-notes" lang="zh-CN">
+  <div class="viz-carousel" aria-label="笔记本首页初稿" data-previous-label="上一稿" data-next-label="下一稿">
+    <section data-variant="黄纸目录" aria-label="黄纸目录">
+      <div class="stage yellow" data-layout="A">
+        <canvas class="field" aria-hidden="true"></canvas>
+        <div class="block">
+          <nav class="slips" aria-label="书签">
+            <button data-go="index">笔记</button>
+            <button data-go="archive">归档</button>
+            <button data-go="about">关于</button>
+          </nav>
+          <div class="bound">
+            <div class="binding" aria-hidden="true">Writing Pad</div>
+            <div class="paper">
+              <canvas class="ink" aria-hidden="true"></canvas>
+              <div class="contents">
+                <header class="book-title">
+                  <button class="imprint"><canvas></canvas><span>笔记本</span></button>
+                  <span class="year">2026</span>
+                </header>
+                <div class="caption">写代码，做工具，偶尔写点东西。</div>
+                <div class="entries"></div>
+                <div class="legend">目录　/　示例笔记</div>
+              </div>
+              <article class="reading" hidden></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-variant="展页阅读" aria-label="展页阅读" hidden>
+      <div class="stage spread" data-layout="B">
+        <canvas class="field" aria-hidden="true"></canvas>
+        <div class="spread-inner">
+          <div class="side">
+            <button class="imprint"><canvas></canvas><span>笔记本</span></button>
+            <div class="side-heading"><span>笔记目录</span><button data-go="index">笔记目录</button><button data-go="about">关于</button></div>
+            <div class="side-list entries"></div>
+          </div>
+          <div class="block">
+            <div class="bound">
+              <div class="binding" aria-hidden="true">Note Paper</div>
+              <div class="paper">
+                <div class="contents" hidden>
+                  <div class="caption">目录　/　示例笔记</div>
+                  <div class="entries"></div>
+                </div>
+                <canvas class="ink" aria-hidden="true"></canvas>
+                <article class="reading"></article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-variant="案头笔记" aria-label="案头笔记" hidden>
+      <div class="stage pad" data-layout="C">
+        <div class="block">
+          <div class="pencil" aria-hidden="true"><span>HB</span></div>
+          <nav class="slips" aria-label="书签">
+            <button data-go="index">笔记</button>
+            <button data-go="archive">归档</button>
+            <button data-go="about">关于</button>
+          </nav>
+          <div class="bound">
+            <div class="binding" aria-hidden="true">Writing Pad</div>
+            <div class="paper">
+              <header class="book-title">
+                <button class="imprint"><canvas></canvas><span>笔记本</span></button>
+              </header>
+              <div class="contents" hidden>
+                <div class="caption"></div>
+                <div class="entries"></div>
+              </div>
+              <article class="reading"></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<style>
+  #ink-notes {
+    --song: 'Noto Serif SC', 'Songti SC', SimSun, 'Noto Serif CJK SC', serif;
+    --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    --kai: STKaiti, KaiTi, 'Kaiti SC', var(--song);
+    --desk: #1c1e19;
+    --grain: none;
+    --ink: #272621;
+    color-scheme: light;
+    container: space / inline-size;
+  }
+
+  #ink-notes .stage {
+    container: desk / size;
+    position: relative;
+    height: var(--preview-height, clamp(608px, 74cqw, 836px));
+    padding-bottom:var(--toolbar,0px);
+    overflow: hidden;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    background: var(--desk);
+    font: 400 16px/1.4 var(--song);
+    color: var(--ink);
+    text-align: left;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #ink-notes .stage, #ink-notes .stage * { box-sizing: border-box }
+  #ink-notes :is(.stage, [data-variant]) [hidden] {display:none!important}
+  #ink-notes .stage :is(button, a) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    font: inherit;
+    padding: 0;
+    margin: 0;
+    letter-spacing: inherit;
+    text-decoration: none;
+    background: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    min-width: 0;
+    min-height: 0;
+    user-select: none;
+  }
+  #ink-notes .stage :is(button, a):focus-visible { outline-offset: 3px }
+  #ink-notes .stage :is(button, a):active {opacity: .65}
+  #ink-notes .stage :is(h2,p) {margin:0;padding:0;font:inherit;color:inherit}
+  #ink-notes canvas { display: block }
+  #ink-notes :is(.ink, .field), #ink-notes .stage::after {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  #ink-notes .stage::after {
+    content: '';
+    background: var(--grain) repeat;
+    opacity: .21;
+    mix-blend-mode: soft-light;
+  }
+  #ink-notes .block {
+    --face: #fff1a6;
+    --rule: #66919766;
+    --line-red: #d26152a8;
+    --gutter: 16%;
+    --start: calc(var(--gutter) + 4.5%);
+    --book: min(81cqw, 73cqh, 760px);
+    position: relative;
+    width: var(--book);
+    height: min(88cqh, 930px);
+    max-height: 112cqw;
+    filter: drop-shadow(1px 3px 2px #090c181c) drop-shadow(2px 15px 19px #08091c38);
+  }
+  #ink-notes .bound {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: 8.7% 1fr;
+    background: var(--face);
+    border-radius: 2px 2px 0 0;
+    box-shadow: 0 1px 0 #ac976d, 0 3px 0 var(--face), 0 4px 0 #b0996d,
+      0 6px 0 var(--face), 0 7px 0 #baa57c, 0 9px 0 #dbc28e, 0 10px 1px #958160;
+  }
+  #ink-notes .bound::before {
+    content: '';
+    position: absolute;
+    inset: 5% 1px -6px 1px;
+    background: var(--face);
+    transform: skew(.5deg,.3deg);
+    box-shadow: -1px 1px 1px #281d1036, 1px 1px 1px #281d1066;
+  }
+  #ink-notes .binding {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 -1px;
+    font: small-caps 500 clamp(15px, 2.4cqh, 26px)/1 Georgia, serif;
+    letter-spacing: .16em;
+    color: #efd597;
+    text-shadow: 0 1px 1px #0009;
+    background:
+      linear-gradient(#ffffff26, #ffffff04 8%, #0000 13%, #0000 89%, #0005),
+      repeating-linear-gradient(55deg,#e8deb315 0 .6px,transparent 1px 4px),
+      repeating-linear-gradient(-55deg,#d1d4b911 0 .5px,transparent 1px 4px),
+      linear-gradient(92deg,#191a1c,#303134 33%,#1d1e1e);
+    box-shadow: 0 1px 0 #000a, 0 4px 6px -3px #2d1e0755, inset 0 1px 0 #767669;
+    border-radius: 2px 2px 0 0;
+  }
+  #ink-notes .binding::before, #ink-notes .binding::after {
+    content: '';
+    position: absolute;
+    width: 6.3%;
+    left: 8.5%;
+    height: max(2px, .33cqh);
+    background: linear-gradient(90deg,#837f79,#fff8e7 8%,#aea99e 25%,#e2dfd4 76%,#79766d);
+    box-shadow: -1px 0 1.5px 1px #191817,1px 0 1.5px 1px #171719,inset 0 -1px 1px #5c5b5c;
+    border-radius: 6px;
+  }
+  #ink-notes .binding::after { left:auto;right:8.5% }
+  #ink-notes .paper {
+    container: sheet / size;
+    position: relative;
+    background: var(--face);
+    isolation: isolate;
+    --rows: calc(100cqh / 18);
+  }
+  #ink-notes .paper::before, #ink-notes .paper::after {
+    content:'';
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+  #ink-notes .paper::before {
+    background:
+      linear-gradient(90deg, transparent calc(var(--gutter) - 3px), var(--line-red) calc(var(--gutter) - 3px) calc(var(--gutter) - 2px), transparent calc(var(--gutter) - 2px) var(--gutter), var(--line-red) var(--gutter) calc(var(--gutter) + 1px), transparent calc(var(--gutter) + 1px)),
+      repeating-linear-gradient(transparent 0 calc(var(--rows) - 1px),var(--rule) calc(var(--rows) - 1px) var(--rows)),
+      linear-gradient(104deg,#fff9cc25, transparent 51%, #bd704907 85%, #71390508),
+      linear-gradient(#33241412, transparent 2.7%,transparent 98%,#6243150a);
+  }
+  #ink-notes .paper::after {
+    top: .45em;
+    border-top: 1px dashed #6b62452e;
+    background-image: var(--grain);
+    mix-blend-mode: multiply;
+    opacity: .055;
+    z-index: 3;
+  }
+  #ink-notes .ink {opacity:.96}
+  #ink-notes .yellow:not([data-mode="index"],[data-mode="archive"]) .ink {opacity:.52}
+  #ink-notes .slips {
+    display:flex;
+    position:absolute;
+    left:99%;
+    top:17.5%;
+    flex-direction:column;
+    gap:1cqh;
+  }
+  #ink-notes .slips button {
+    position:relative;
+    writing-mode: vertical-rl;
+    padding: 4px 0 0 3px;
+    height:clamp(70px,11.8cqh,124px);
+    width:clamp(34px,5.6cqh,56px);
+    font: 500 clamp(14px,2cqh,21px)/1 var(--song);
+    letter-spacing: .36em;
+    border-radius: 0 5px 5px 0;
+    box-shadow: inset 12px 0 11px -6px #62451436, inset 0 1px 1px #fff7, 0 2px 2px #10100c40;
+    background-color:#ffbc77;
+    transition: transform .22s ease;
+  }
+  #ink-notes .slips button:nth-child(2) {background-color:#c5d3ff}
+  #ink-notes .slips button:nth-child(3) {background-color:#b9deba}
+  #ink-notes .slips button:is(:hover, [aria-current]) { transform:translateX(6px) }
+  #ink-notes .slips [aria-current]::after {
+    content:'';
+    position:absolute;
+    top:10%;
+    background:currentColor;
+    height:4px;
+    width:4px;
+    border-radius:100%;
+  }
+  #ink-notes .contents, #ink-notes .reading {
+    position:absolute;
+    inset:0;
+    color:var(--ink);
+    font-size:clamp(14px,3.1cqw,24px);
+  }
+  #ink-notes .book-title {
+    position: absolute;
+    left:var(--start);
+    right:7%;
+    top: calc(.68 * var(--rows));
+    height:calc(3.25 * var(--rows));
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  #ink-notes .imprint {position:relative;align-items:center;gap:16px;text-align:left}
+  #ink-notes .imprint canvas {width:clamp(92px,26cqw,210px);height:auto}
+  #ink-notes .imprint canvas[data-mark="2"] {width:clamp(132px,35cqw,260px)}
+  #ink-notes .imprint canvas[data-mark="3"] {width:clamp(48px,11cqw,78px)}
+  #ink-notes .imprint span {font:500 clamp(18px,4.2cqw,30px)/1.5 var(--song);letter-spacing:.1em}
+  #ink-notes .book-title .imprint canvas[hidden] + span {font-size:clamp(26px,7cqw,53px)}
+  #ink-notes .side .imprint canvas[hidden] + span {font-size:clamp(23px,12cqw,46px)}
+  #ink-notes .year {
+    position:relative;
+    font:italic 500 clamp(18px,4.2cqw,32px)/1.1 Georgia,serif;
+    transform:rotate(-7deg);
+    color:#a3372e;
+  }
+  #ink-notes .year::before, #ink-notes .year::after {
+    content:'';
+    position:absolute;
+    inset:-22% -25% -28%;
+    border:1.5px solid currentColor;
+    border-radius:51% 45% 49% 47%;
+    transform:rotate(2deg);
+  }
+  #ink-notes .year::after {
+    inset:-16% -18% -25% -26%;
+    border-left-color:transparent;
+    border-bottom-color:transparent;
+    transform:rotate(-9deg);
+  }
+  #ink-notes .paper .caption, #ink-notes .legend {
+    position:absolute;
+    left:var(--start);
+    height:var(--rows);
+    line-height:var(--rows);
+    top:calc(3.95 * var(--rows));
+    font-size:clamp(12px,2.6cqw,20px);
+    letter-spacing:.04em;
+  }
+  #ink-notes .paper .entries {
+    position:absolute;
+    width:100%;
+    top:calc(5.35 * var(--rows));
+  }
+  #ink-notes .stage button.entry {
+    position:relative;
+    display:grid;
+    height:calc(2 * var(--rows));
+    grid-template-columns:var(--gutter) auto 9%;
+    width:100%;
+    text-align:left;
+    justify-content:normal;
+  }
+  #ink-notes .entry time {
+    justify-self:center;
+    font:400 clamp(11px,2.48cqw,18px)/1 var(--mono);
+    color:#5c5143;
+  }
+  #ink-notes .entry strong {
+    width:fit-content;
+    position:relative;
+    isolation:isolate;
+    margin-left:5.5%;
+    font: 500 clamp(14px,3.58cqw,26px)/1.4 var(--song);
+  }
+  #ink-notes .entry strong::before {
+    content:'';
+    position:absolute;
+    inset:55% -2px -1px;
+    z-index:-1;
+    background:#f59e6b8c;
+    border-radius:5% 6% 3% 6%;
+    transform:skew(-8deg,-1deg) scaleX(0);
+    transform-origin:left;
+    transition:transform .22s;
+  }
+  #ink-notes .entry:is(:hover, :focus-visible, [aria-current]) strong::before {
+    transform:skew(-8deg,-1deg) scaleX(1);
+  }
+  #ink-notes .entry::after {content:'↗'; opacity:0; transition:opacity .15s}
+  #ink-notes .entry:is(:hover, :focus-visible)::after {opacity:1}
+  #ink-notes .legend {top:calc(15.98 * var(--rows));font:400 clamp(11px,2.35cqw,16px)/var(--rows) var(--mono),var(--song);color:#685946}
+  #ink-notes [data-mode="archive"] .entry strong {font-size:clamp(14px,3.25cqw,24px)}
+  #ink-notes [data-mode="archive"] .entry::after {
+    content:attr(data-topic);
+    opacity:1;
+    justify-self:end;
+    padding-right:3cqw;
+    font-size:clamp(11px,2.4cqw,18px);
+    white-space:nowrap;
+    color:#734b42;
+  }
+  #ink-notes .reading {
+    padding:calc(var(--rows) * 1) 6% 0 var(--start);
+    font-size:clamp(14px,3cqw,24px);
+  }
+  #ink-notes .reading .folio, #ink-notes .reading .turn {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:var(--rows);
+    font:400 clamp(11px,2.55cqw,18px)/1 var(--mono),var(--song);
+    color:#635a4d;
+  }
+  #ink-notes .reading .turn {
+    position:absolute;
+    top:calc(15.9 * var(--rows));
+    left:var(--start);
+    right:6%;
+    color:inherit;
+  }
+  #ink-notes .folio button, #ink-notes .turn button, #ink-notes .turn a {height:max(38px,var(--rows))}
+  #ink-notes .reading button:hover, #ink-notes .turn a:hover {color:#a52b23}
+  #ink-notes .reading h2 {
+    display:flex;
+    align-items:flex-end;
+    height:calc(2 * var(--rows));
+    margin-bottom:var(--rows);
+    padding-bottom:calc(.12 * var(--rows));
+    font:600 clamp(17px,4.35cqw,32px)/1.4 var(--song);
+    letter-spacing:-.025em;
+    text-wrap:balance;
+  }
+  #ink-notes .reading p {
+    line-height:var(--rows);
+    margin-bottom:var(--rows);
+    text-wrap:pretty;
+  }
+  #ink-notes .reading .page-no {
+    position:absolute;
+    left:0;
+    top:calc(3 * var(--rows));
+    height:var(--rows);
+    width:var(--gutter);
+    color:#b03e2e;
+    text-align:center;
+    font:italic clamp(17px,3.9cqh,36px)/var(--rows) Georgia,serif;
+  }
+  #ink-notes .spread {--desk:#e9e6de;--ink:#202222}
+  #ink-notes .spread-inner {
+    position:relative;
+    display:grid;
+    grid-template-columns:34% 58%;
+    gap:8%;
+    align-items:center;
+    width:min(88cqw,122cqh,1260px);
+  }
+  #ink-notes .spread .block {
+    --face:#fffef5;
+    --rule:#7c9bb454;
+    --line-red:#e36d6e99;
+    --gutter:13%;
+    --start:18%;
+    height:min(84cqh,92cqw,900px);
+    width:100%;
+    max-height:126cqw;
+    transform:rotate(1.6deg);
+    filter:drop-shadow(1px 4px 2px #4b383119) drop-shadow(10px 18px 22px #42352430);
+  }
+  #ink-notes .spread .binding {
+    font:500 clamp(12px,1.75cqh,19px)/1 var(--mono);
+    text-transform:uppercase;
+    letter-spacing:.3em;
+    color:#fcfae3;
+    background:
+      linear-gradient(#ffffff1c,transparent 20%,transparent 87%,#1112),
+      repeating-linear-gradient(90deg,#172e378a 0 .75px, transparent 1px 3px),
+      repeating-linear-gradient(#ffffff15 0 .5px,transparent 1px 4px),
+      linear-gradient(90deg,#25473f,#33554e,#1b352f);
+  }
+  #ink-notes .spread .side {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    container: index / inline-size;
+    padding: 0 0 6%;
+  }
+  #ink-notes .side .imprint {gap:5cqw}
+  #ink-notes .side .imprint canvas {width:53cqw}
+  #ink-notes .side .imprint canvas[data-mark="2"] {width:63cqw}
+  #ink-notes .side .imprint canvas[data-mark="3"] {width:25cqw}
+  #ink-notes .side .imprint span {font-size:clamp(18px,7.5cqw,30px);white-space:nowrap}
+  #ink-notes .side-heading {
+    display:flex;
+    justify-content:space-between;
+    width:100%;
+    margin-top:17cqw;
+    border-bottom:1px solid #292d3166;
+  }
+  #ink-notes .side-heading :is(button,span) {
+    display:flex;
+    align-items:center;
+    height:max(40px,14cqw);
+    font:500 clamp(13px,4.2cqw,18px)/1 var(--song);
+  }
+  #ink-notes .spread .side-heading [data-go="index"],
+  #ink-notes .spread .folio button { display:none }
+  #ink-notes .side-heading button:hover {color:#363fbd}
+  #ink-notes .side-list { width:100% }
+  #ink-notes .stage .side-list button.entry {
+    height:max(44px,17cqw);
+    grid-template-columns:14% 1fr 20px;
+    border-bottom:1px solid #38341d2e;
+    align-items:center;
+  }
+  #ink-notes .side-list .entry time {
+    font-size:clamp(11px,4cqw,16px);
+    justify-self:start;
+    color:#5b5e63;
+  }
+  #ink-notes .side-list .entry strong {
+    margin:0;
+    font-size:clamp(13px,5.05cqw,21px);
+    letter-spacing:-.035em;
+  }
+  #ink-notes .side-list .entry strong::before {background:#a5efb7}
+  #ink-notes .side-list .entry[aria-current]::after {content:'→';opacity:1}
+  #ink-notes .side-list .entry::after {font-size:16px;text-align:right}
+  #ink-notes .spread .paper .caption {top:var(--rows)}
+  #ink-notes .spread .paper .entries {top:calc(2.45 * var(--rows))}
+  #ink-notes .spread .reading {font-size:clamp(13px,3cqw,23px)}
+  #ink-notes .spread .ink { mask-image:linear-gradient(transparent 58%,black 67%,black 81%,transparent 90%) }
+  #ink-notes .spread .folio {justify-content:flex-end}
+  #ink-notes .spread[data-mode="index"] .ink {opacity:.44}
+
+  /* C opens on the latest leaf. The binding and paper tabs stay put. */
+  #ink-notes .pad {
+    --ink:#243249;
+    background:
+      linear-gradient(116deg,#f7ece067,transparent 34% 73%,#65543b14),
+      radial-gradient(ellipse at 41% 20%,#eee9dd,#dcd7cb 65%,#c6bfaf);
+  }
+  #ink-notes .pad .block {
+    --face:#fff5c4;
+    --gutter:13.6%;
+    --start:18%;
+    --line-red:#cc594c99;
+    --rule:#638fab60;
+    width:min(80cqw,112cqh,1160px);
+    height:min(88cqh,965px);
+    max-height:none;
+    filter:drop-shadow(1px 3px 2px #4624092b) drop-shadow(6px 16px 13px #43332238);
+  }
+  #ink-notes .pad .bound {
+    grid-template-rows:8% 1fr;
+    box-shadow:0 1px #b69459,0 3px #fff2bd,0 4px #d2b677,0 6px #fcecb1,
+      0 7px #d7be7a,0 10px #f5e4a7,0 11px #98804e,0 13px #b19262,0 14px 1px #695335;
+  }
+  #ink-notes .pad .binding {
+    background:
+      linear-gradient(#b27a62 0,#fff4ce12 4%,transparent 12% 83%,#1e090629 95%,#361c1d 100%),
+      repeating-linear-gradient(48deg,#ffe6bb14 0 .6px,transparent 1px 5px),
+      repeating-linear-gradient(-48deg,#ffe6bb12 0 .6px,transparent 1px 5px),
+      linear-gradient(104deg,#4d2b25,#71473c 31%,#57332b 69%,#492620);
+    box-shadow:inset 0 -1px #2d170faa,0 1px 1px #22090040,0 3px 7px -3px #37231575;
+    font-size:clamp(15px,2.35cqh,25px);
+  }
+  #ink-notes .pad .paper {
+    transform-origin:top;
+    background:
+      linear-gradient(106deg, #fffce460, transparent 30% 95%,#c091310e),
+      radial-gradient(ellipse at 70% 58%,#fffdeb69,transparent 75%),var(--face);
+  }
+  #ink-notes .pad .paper::before {
+    box-shadow:inset 0 6px 8px -6px #72552040, inset 0 -3px 3px -3px #b48e47a1;
+  }
+  #ink-notes .pad .paper::after {
+    top:.8em;
+    opacity:.08;
+    border-top:1px dashed #3b2708;
+  }
+  #ink-notes .pad .slips {left:calc(100% - 7px);top:15%;gap:1.25cqh;color:#34291e}
+  #ink-notes .pad .slips button {
+    width:clamp(44px,6.4cqh,60px);
+    padding-left:8px;
+    background-image:linear-gradient(98deg,#4523112a,transparent 42%,#ffffff18);
+    box-shadow:inset 15px 0 10px -9px #62451444,inset 0 1px 1px #fff8, 1px 2px 0 #201a1226;
+  }
+  #ink-notes .pad .slips button:is(:hover,[aria-current]) {transform:translateX(6px)}
+  #ink-notes .pencil {
+    --shaft:clamp(15px,min(2.85cqh,2.2cqw),30px);
+    position:absolute;
+    width:var(--shaft);
+    height:min(63%,42cqw);
+    top:51%;
+    right:calc(100% + min(4.25cqw,8cqh));
+    translate:0 -40%;
+    rotate:6deg;
+    background:linear-gradient(90deg,#121618 2%,#35403e 8%,#4b554f 23%,#889383 25%,#353f39 26%,#27302d 64%,#6d776d 66%,#202822 68%,#131a16 92%,#111a17);
+    filter:drop-shadow(1px 1px 1px #2f261d66) drop-shadow(4px 6px 4px #35291f59);
+  }
+  #ink-notes .pencil::before {
+    content:'';
+    position:absolute;
+    width:100%;
+    height:calc(3.5 * var(--shaft));
+    bottom:calc(100% - .63 * var(--shaft));
+    background:
+      linear-gradient(180deg,#2b3030 17%,transparent 18%),
+      linear-gradient(80deg,transparent 48%,#8e512439 51%,transparent 53%),
+      linear-gradient(90deg,#d3a771,#ffe1ae 28%,#f0c692 31%,#d09966 65%,#bb7e43 68%,#945933);
+    clip-path:polygon(48% 0,53% 0,100% 83%,100% 100%,82% 87%,67% 96%,50% 87%,38% 86%,25% 98%,10% 89%,0 100%,0 83%);
+  }
+  #ink-notes .pencil::after {
+    content:'';
+    position:absolute;
+    bottom:-2%;
+    left:-3%;
+    width:106%;
+    height:calc(2.5 * var(--shaft));
+    border-radius:2% 2% 20% 20% / 1% 1% 9% 9%;
+    background:
+      linear-gradient(90deg,#af7157,#f9af9d 27%,#d68374 66%,#8f5046) bottom / 93% 37% no-repeat,
+      repeating-linear-gradient(transparent 0 2px,#3428177a 3px,#ffefb4a1 4px,transparent 5px) center 15% / 100% 48% no-repeat,
+      linear-gradient(90deg,#8a673b,#ffebaf 25%,#ce9850 53%,#e9bb69 72%,#7a562d);
+  }
+  #ink-notes .pencil span {
+    position:absolute;
+    bottom:17%;
+    left:50%;
+    transform:translateX(-50%) rotate(-90deg);
+    font:500 calc(.56 * var(--shaft))/1 Georgia,serif;
+    color:#e0c084;
+    letter-spacing:.1em;
+  }
+  #ink-notes .pad .book-title {
+    right:auto;
+    top:calc(.65 * var(--rows));
+    height:calc(2.35 * var(--rows));
+    z-index:1;
+  }
+  #ink-notes .pad .imprint {gap:1.5cqw}
+  #ink-notes .pad .imprint canvas {width:clamp(74px,10cqw,140px)}
+  #ink-notes .pad .imprint canvas[data-mark="3"] {width:clamp(36px,5.75cqw,62px)}
+  #ink-notes .pad .book-title .imprint span {font:500 clamp(17px,2.55cqw,30px)/1.45 var(--song);color:#49372d}
+  #ink-notes .pad .book-title .imprint canvas[hidden] + span {font-size:clamp(22px,3cqw,38px)}
+  #ink-notes .pad .reading {
+    padding:calc(3 * var(--rows)) 7.5% 0 var(--start);
+    font:400 clamp(18px,2.95cqw,31px)/var(--rows) var(--kai);
+  }
+  #ink-notes .pad .folio {display:contents}
+  #ink-notes .pad .folio span, #ink-notes .pad .contents .caption {
+    position:absolute;
+    left:auto;
+    top:calc(1.4 * var(--rows));
+    right:6%;
+    font:400 clamp(13px,1.95cqw,21px)/var(--rows) Georgia,var(--song);
+    color:#6d5847;
+    letter-spacing:.02em;
+  }
+  #ink-notes .pad .reading p {text-wrap:pretty;letter-spacing:.025em}
+  #ink-notes .pad .reading .page-no {
+    top:calc(3.90 * var(--rows));
+    left:0;
+    transform:rotate(-8deg);
+    font-size:clamp(19px,3.6cqw,38px);
+  }
+  #ink-notes .pad .page-no::after {
+    content:'';
+    position:absolute;
+    inset:-12% 25% -18%;
+    border:1.5px solid #bc4b36;
+    border-radius:52% 45% 52% 45%;
+    transform:rotate(4deg);
+  }
+  #ink-notes .pad .reading h2 {
+    position:relative;
+    width:fit-content;
+    padding:0 0 calc(.17 * var(--rows));
+    font:600 clamp(26px,4.45cqw,49px)/1.3 var(--kai);
+    letter-spacing:.01em;
+    white-space:nowrap;
+  }
+  #ink-notes .pad .reading h2::after {
+    content:'';
+    position:absolute;
+    bottom:2%;
+    left:-1%;
+    width:101%;
+    height:.25em;
+    background:#eca45899;
+    clip-path:polygon(2% 15%,55% 2%,100% 12%,99% 76%,84% 66%,53% 81%,4% 99%,0 87%);
+    transform:rotate(-.6deg);
+    z-index:-1;
+  }
+  #ink-notes .pad .turn, #ink-notes .pad .folio button {
+    font:500 clamp(13px,1.7cqw,20px)/1 var(--song);
+    color:#55483d;
+  }
+  #ink-notes .pad .folio button {
+    position:absolute;
+    min-width:44px;
+    top:calc(16.40 * var(--rows));
+    left:55%;
+    transform:translate(-50%,-50%);
+    z-index:1;
+  }
+  #ink-notes .pad .reading :is(a,button):hover {color:#b43c20}
+  #ink-notes .pad .reading .turn :is(button,a) {min-height:44px}
+  #ink-notes .pad .turn button:last-child::after {
+    content:'';
+    position:absolute;
+    bottom:calc(-1.1 * var(--rows));
+    right:-7.75%;
+    width:clamp(32px,5.6cqw,72px);
+    aspect-ratio:1;
+    clip-path:polygon(100% 0,100% 100%,0 100%);
+    background:linear-gradient(135deg, transparent 48%, #d7ba6e 49.5%, #fffde6 51%, #f1d68b 72%, #b19250 74%, #fff3ba 76%);
+    transition:width .22s ease;
+  }
+  #ink-notes .pad .turn button:last-child:hover::after {width:clamp(38px,6.8cqw,88px)}
+  #ink-notes .pad .contents .entries {top:calc(4.38 * var(--rows))}
+  #ink-notes .pad button.entry {
+    grid-template-columns:var(--gutter) 1fr 17%;
+    height:calc(2 * var(--rows));
+    padding-right:0;
+  }
+  #ink-notes .pad .entry time {font:italic clamp(13px,2.2cqw,24px)/1 Georgia,serif}
+  #ink-notes .pad .entry strong {margin-left:6.34%;font:400 clamp(18px,3.1cqw,32px)/1.4 var(--kai)}
+  #ink-notes .pad[data-mode="archive"] .entry::after {font-size:clamp(13px,1.95cqw,21px);padding-right:6cqw}
+  #ink-notes .pad .leaf {
+    position:absolute;
+    inset:8% 0 0;
+    pointer-events:none;
+  }
+  @container sheet (max-width: 550px) {
+    #ink-notes .pad .reading {
+      padding:calc(2.85 * var(--rows)) 5.5% 0 var(--start);
+      font-size:clamp(14px,5.05cqw,21px);
+    }
+    #ink-notes .pad .reading h2 {height:calc(2.15 * var(--rows));font-size:clamp(17px,6.22cqw,31px)}
+    #ink-notes .pad .reading p {font-size:inherit;letter-spacing:0}
+    #ink-notes .pad .reading .page-no {font-size:clamp(16px,5cqw,23px)}
+    #ink-notes .pad .page-no::after {inset:0 10% 0}
+    #ink-notes .pad button.entry {grid-template-columns:var(--gutter) 66% 1fr}
+    #ink-notes .pad .entry strong {margin-left:6.5%;font-size:clamp(15px,5cqw,22px)}
+    #ink-notes .pad .entry time {font-size:clamp(11px,2.9cqw,14px)}
+    #ink-notes .pad .folio span, #ink-notes .pad .contents .caption {font-size:clamp(11px,2.6cqw,15px)}
+  }
+  @container sheet (max-width: 456px) {
+    #ink-notes .pad .imprint {gap:2.2cqw}
+    #ink-notes .pad .imprint canvas:not([hidden]):not([data-mark="3"]) + span {display:none}
+    #ink-notes .pad .book-title .imprint span {font-size:clamp(14px,4.7cqw,18px)}
+    #ink-notes .pad .contents .caption {max-width:39%;height:auto;line-height:1.5;top:calc(1.9 * var(--rows));transform:translateY(-50%);text-align:right;text-wrap:balance}
+    #ink-notes .pad .folio span {right:4%;line-height:1.4;top:calc(1.9 * var(--rows));transform:translateY(-50%);text-align:right}
+    #ink-notes .pad .folio .date-year {display:none}
+    #ink-notes .pad .folio button {left:56%}
+    #ink-notes .pad .entry strong {font-size:clamp(14px,4.9cqw,19px)}
+    #ink-notes .pad[data-mode="archive"] .entry::after {font-size:11px;padding-right:3cqw}
+  }
+  @container space (max-width: 705px) {
+    #ink-notes .stage {height:var(--preview-height,clamp(576px,150cqw,745px))}
+    #ink-notes .yellow .block {
+      --book: min(83cqw,73cqh);
+      --gutter:16.5%;
+      height:min(84cqh,138cqw);
+      max-height:none;
+      transform:translateX(-4cqw);
+    }
+    #ink-notes .slips {top:14%}
+    #ink-notes .slips button {height:clamp(70px,16cqw,93px);width:clamp(31px,8cqw,45px);font-size:14px}
+    #ink-notes .imprint {gap:2.4cqw}
+    #ink-notes .year {font-size:clamp(15px,4.6cqw,23px)}
+    #ink-notes .spread-inner {
+      width:min(90cqw,73cqh);
+      grid-template-columns:1fr;
+      grid-template-rows:auto auto;
+      gap:3cqh;
+    }
+    #ink-notes .spread .side {
+      flex-direction:row;
+      align-items:center;
+      justify-content:space-between;
+      padding:0;
+      min-height:54px;
+    }
+    #ink-notes .side-list {display:none}
+    #ink-notes .spread .side-heading span { display:none }
+    #ink-notes .spread .side-heading [data-go="index"], #ink-notes .spread .folio button { display:flex }
+    #ink-notes .spread .folio {justify-content:space-between}
+    #ink-notes .side .imprint {gap:2cqw}
+    #ink-notes .side .imprint canvas {width:28cqw}
+    #ink-notes .side .imprint canvas[data-mark="2"] {width:35cqw}
+    #ink-notes .side .imprint canvas[data-mark="3"] {width:13cqw}
+    #ink-notes .side .imprint span {font-size:clamp(15px,4.6cqw,23px)}
+    #ink-notes .side-heading {width:auto;gap:4cqw;border-bottom:none;margin:0}
+    #ink-notes .spread .block {max-height:none;height:min(73cqh,136cqw);transform:none}
+    #ink-notes .pad .block {
+      --gutter:15%;
+      --start:19.5%;
+      height:min(90cqh,173cqw);
+      width:83cqw;
+      transform:translateX(-4cqw);
+    }
+    #ink-notes .pad .pencil {display:none}
+    #ink-notes .pad .slips button {width:min(44px,11.9cqw);padding-left:5px}
+    #ink-notes .pad .slips button:is(:hover,[aria-current]) {transform:translateX(4px)}
+  }
+  @container sheet (max-width: 392px) {
+    #ink-notes .book-title {right:5.5%}
+    #ink-notes .book-title .imprint span {font-size:5cqw}
+    #ink-notes .book-title .imprint canvas {width:28cqw}
+    #ink-notes .book-title .imprint canvas[data-mark="2"] {width:35cqw}
+    #ink-notes .book-title .imprint canvas[data-mark="3"] {width:15cqw}
+    #ink-notes .entry strong {font-size:clamp(13px,4.35cqw,16px);margin-left:5%}
+    #ink-notes [data-mode="archive"] .entry strong {font-size:clamp(12px,4cqw,16px)}
+    #ink-notes [data-mode="archive"] .entry::after {padding-right:2cqw}
+    #ink-notes .reading h2 {font-size:clamp(15px,5.1cqw,19px)}
+    #ink-notes .reading p {font-size:clamp(13px,4.1cqw,16px)}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    #ink-notes * {transition:none!important}
+  }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('ink-notes');
+  const one = (node, selector) => node.querySelector(selector);
+  const all = (node, selector) => Array.from(node.querySelectorAll(selector));
+  const tau = Math.PI * 2;
+  const clamp = x => Math.max(0, Math.min(1, x));
+
+  // Four small printing plates. Keep each silhouette independent of installed fonts.
+  const names = ['书刊', '折角', '字符', '藏印', '留白'];
+  function letter(canvas, style) {
+    const ink = '#21201e';
+    const w = [285, 303, 440, 112, 1][style];
+    const h = [133, 128, 126, 112, 1][style];
+    canvas.width = w * 3;
+    canvas.height = h * 3;
+    canvas.dataset.mark = style;
+    canvas.hidden = style === 4;
+    if (style === 4) return;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(3, 3);
+    const draw = path => ctx.fill(new Path2D(path), 'evenodd');
+    ctx.fillStyle = ink;
+    if (style === 0) {
+      draw('M2 5H40V8C31 8 30 10 30 17V46H60V17C60 10 59 8 50 8V5H88V8C79 8 78 10 78 17V85C78 92 79 94 88 94V97H50V94C59 94 60 92 60 85V51H30V85C30 92 31 94 40 94V97H2V94C11 94 12 92 12 85V17C12 10 11 8 2 8Z');
+      draw('M114 33C133 33 145 46 145 65C145 85 132 99 114 99C95 99 83 86 83 67C83 47 96 33 114 33ZM113 36C103 36 100 48 100 64C100 83 104 96 115 96C125 96 128 83 128 68C128 48 124 36 113 36Z');
+      draw('M146 40L169 33V45C176 37 183 33 192 33C204 33 210 40 210 54V87Q210 94 218 94V97H187V94Q194 94 194 87V55Q194 41 184 41Q176 41 170 49V87Q170 94 177 94V97H146V94Q154 94 154 87V51Q154 43 146 43Z');
+      draw('M264 39Q270 28 278 28C288 28 285 43 276 41Q269 37 267 41C271 45 273 49 273 55C273 69 259 77 245 77Q238 77 232 75C222 84 234 85 247 85H257C274 85 280 93 280 104C280 121 262 131 240 131C212 131 208 112 227 101C215 96 217 82 229 74C222 70 218 63 218 55C218 41 231 33 245 33Q256 33 264 39ZM245 36C229 36 231 74 245 74C261 74 260 36 245 36ZM231 102C217 118 234 127 246 127C271 127 283 103 255 103Z');
+    } else if (style === 1) {
+      const blue = '#3646c3';
+      ctx.fillStyle = blue;
+      draw('M2 3H23V34Q31 26 44 26C61 26 70 37 70 56V98H49V59Q49 45 37 45Q23 45 23 61V98H2Z');
+      draw('M111 26A37 37 0 1 1 110.9 26M111 45A18 18 0 1 0 111.1 45');
+      draw('M153 28H173V36Q180 26 195 26C213 26 221 38 221 56V98H200V59Q200 45 188 45Q174 45 174 61V98H153Z');
+      draw('M298 28V91C298 115 284 126 261 126Q238 126 228 109L245 100Q250 109 262 109Q278 109 278 92V88Q270 97 257 97C238 97 225 81 225 62C225 41 239 26 258 26Q271 26 279 36V28ZM262 44A17.5 17.5 0 1 0 262.1 44');
+      ctx.fillStyle = '#f45639';
+      draw('M28 3H46L28 21Z');
+    } else if (style === 2) {
+      const dye = ctx.createLinearGradient(8, 6, 428, 120);
+      ['#026d72','#048d8d','#3753dc','#9246c6','#c64b4d'].forEach((color, i) => dye.addColorStop(i / 4, color));
+      ctx.fillStyle = dye;
+      ctx.font = 'bold 10.5px Consolas, monospace';
+      ctx.strokeStyle = dye;
+      ctx.lineWidth = .45;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const round = (x, y) => Math.pow(Math.abs(x) / 7, 2.7) + Math.pow(Math.abs(y) / 9, 2.7);
+      for (let i = 0; i < 4; i++) {
+        for (let j = 0; j < 18; j++) {
+          for (let k = 0; k < 14; k++) {
+            const x = k - 6.5, y = j - 8.5;
+            const ring = round(x, y) < 1 && round(x * 2.25, y * 1.75) > 1;
+            const on = [
+              Math.abs(x) > 3 || Math.abs(y) < 2,
+              ring,
+              Math.abs(x) > 3 || Math.abs(x - y * 0.63) < 2,
+              (ring && !(x > 1 && y > -4 && y < -1)) || (x > -1 && y >= -1 && y < 2.7),
+            ][i];
+            if (!on) continue;
+            const c = '#=+*%@#+'[(j*7+k*3+i*2)%8];
+            const ox = 4 + (16*i+k)*7.08, oy = 4.5+j*6.9;
+            ctx.fillText(c, ox, oy);
+            ctx.strokeText(c, ox, oy);
+          }
+        }
+      }
+    } else {
+      ctx.fillStyle = '#b1341f';
+      ctx.translate(3, 1);
+      ctx.rotate(.024);
+      draw('M11 2L98 1Q108 2 108 10L107 97Q108 107 97 107L9 108Q0 107 1 97L2 11Q2 3 11 2Z');
+      ctx.globalCompositeOperation = 'destination-out';
+      draw('M10 11H19V27H40V11H49V49H40V34H19V49H10ZM70 10H88Q98 10 98 20V39Q98 50 88 50H68Q58 50 58 39V21Q58 10 70 10ZM71 18Q67 18 67 22V38Q67 42 71 42H85Q89 42 89 38V22Q89 18 85 18ZM10 97V58H20L40 83V58H49V97H39L19 72V97ZM98 71H89V68Q89 65 86 65H71Q67 65 67 69V86Q67 90 71 90H89V83H78V76H98V97L68 98Q58 98 58 87V68Q58 57 69 57H89Q98 57 98 67Z');
+      for (let i = 0; i < 230; i++) {
+        ctx.globalAlpha = .15 + (i % 8) / 12;
+        ctx.fillRect(54 + 54*Math.sin(i*9), 54 + 54*Math.cos(i*31), i%3*.85, .45+i%2);
+      }
+    }
+  }
+  // The same moving field is sampled twice, continuously on the desk and at
+  // the centre of each character on the paper. The sheet interrupts the light.
+  const grain = document.createElement('canvas');
+  grain.width = grain.height = 210;
+  const grainCtx = grain.getContext('2d');
+  const grainData = grainCtx.createImageData(210,210);
+  for (let i = 0; i < grainData.data.length; i+=4) {
+    const value = Math.random()*255;
+    grainData.data.set([value,value,value,255],i);
+  }
+  grainCtx.putImageData(grainData,0,0);
+  root.style.setProperty('--grain','url('+grain.toDataURL()+')');
+  const {sin,cos,abs,floor} = Math;
+  function ramp(hex) {
+    const colors = hex.split(' ').map(value=>value.match(/../g).map(n=>parseInt(n,16)));
+    return Array.from({length:256},(_,i)=>{
+      const s = i / 255 * (colors.length-1);
+      const k = Math.min(floor(s),colors.length-2);
+      return colors[k].map((v,j)=>Math.round(v+(colors[k+1][j]-v)*(s-k)));
+    });
+  }
+  const lights = [
+    ramp('486e84 79cfb8 d4ef71 f6e59d efaaa5 bc96ed a093ec 92c8fa'),
+    ramp('9885ed f79e91 f5c77c 96b8eb 8266e1 7994fc 58c6c2')
+  ];
+  const inks = [
+    ramp('0a5c72 007153 638125 c47d1d d04945 a5409e 613acd 2946b6'),
+    ramp('c05b8b ee7247 cc9a18 3e76b7 4727cd 2269d3 068479')
+  ].map(colors=>colors.map(rgb=>'rgb('+rgb.join(',')+')'));
+  const base = [[27,29,25],[236,233,223]];
+  const pulse = x => 1/(1+x*x);
+  const smooth = x => x*x*(3-2*x);
+  function light(stage, kind, settings) {
+    const lamp = one(stage,'.field');
+    const type = one(stage,'.ink');
+    const film = lamp.getContext('2d',{alpha:false});
+    const ctx = type.getContext('2d');
+    let w, h, cols, rows, pixels, cell, cw, ch, ox, oy;
+    const scale = 2;
+    const cells = [];
+    let frame, time = 0, last = 0, dx = 0, dy = 0, mx = 0, my = 0;
+    let inView = true;
+    function fit() {
+      w = lamp.clientWidth;
+      h = lamp.clientHeight;
+      if (!w || !h) return;
+      const rect = lamp.getBoundingClientRect();
+      const leaf = type.getBoundingClientRect();
+      cw = type.clientWidth;
+      ch = type.clientHeight;
+      ox = leaf.left - rect.left;
+      oy = leaf.top - rect.top;
+      cols = lamp.width = Math.min(460,Math.ceil(w/2));
+      rows = lamp.height = Math.ceil(cols*h/w);
+      pixels = film.createImageData(cols,rows);
+      cell = Math.min(12,Math.max(7,Math.round(cw/58)));
+      type.width = Math.round(cw*scale);
+      type.height = Math.round(ch*scale);
+      ctx.scale(scale,scale);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '500 '+Math.round(cell*1.15)+'px Consolas, monospace';
+      refresh();
+    }
+    // Keep the type's negative space, including the counters of small characters.
+    function refresh() {
+      if (!w || !h) return;
+      const rect = type.getBoundingClientRect();
+      const avoid = kind === 0 ? all(stage,'.imprint,.year,.caption,.legend,.entry strong,.entry time,.reading p,.reading h2,.folio,.turn,.page-no')
+        .filter(el=>el.offsetWidth).map(el=>el.getBoundingClientRect()) : [];
+      cells.length = 0;
+      for (let y=cell/2; y<ch; y+=cell) {
+        for (let x=cell/2; x<cw; x+=cell) {
+          let gap = 1;
+          for (const box of avoid) {
+            const X = x + rect.left, Y = y + rect.top;
+            const outside = Math.max(box.left-X,X-box.right,box.top-Y,Y-box.bottom);
+            gap = Math.min(gap,smooth(clamp((outside+1)/(1.45*cell))));
+          }
+          cells.push({x,y,alpha:.065+gap*.935});
+        }
+      }
+      draw();
+      start();
+    }
+    // hue, luminance and local amount of type at a point
+    let hue, lum, glyph;
+    function sample(x,y,t) {
+      if (kind === 0) {
+        const u = x+.026*sin(t*1.7);
+        const curve = .79 - .57*u + .085*sin(6.2*u+t) + .024*sin(13*u-1.3*t);
+        const d = (y-curve-.062*sin(t*.84)-.22*dy) / (.22 + .05*cos(6*u+t));
+        const f = .27*sin(8*u+d*1.4-t)+.09*sin(12*u+d*4.1+1.8*t);
+        const wash = .25+.47*pulse((d-f)*2.6)+.21*pulse((d+f+.34)*5)+.09*sin(10*d+4*u+t);
+        lum = smooth(clamp((1.12-abs(d)) * 3.8)) * wash;
+        hue = clamp(-.09+1.15*u+.17*d+.105*sin(5*d+u*5+t)+dx*.4);
+        glyph = clamp(lum*1.25) * (.87+.13*sin(d*14+u*9+t));
+      } else {
+        const u = x+.02*sin(t);
+        const arc = .742+.058*sin(10*u+t)+.026*cos(16*u+t*1.3);
+        const d = (y-arc-.05*dy) / (.12+.037*sin(7*u-t));
+        const s = sin(7*u + d*3 + t*.7);
+        const a = .73*pulse(d*1.3+s*.58) + .22*pulse(3*(d+.6));
+        const edge = pulse(5*x+1.1*sin(4*y+t))*pulse(4*y-1);
+        lum = .63*a+.43*edge+.15*pulse(2*(1-x));
+        hue = clamp(.12+.84*x+.24*sin(d*1.7+x*7+t)+.25*dx);
+        glyph = clamp(1.3*a)*(.61+.39*cos(17*d+s+t*1.8)) * smooth(clamp((y-.55)*9));
+      }
+    }
+    function draw() {
+      if (!w || !h) return;
+      const colors = lights[kind], rgb = base[kind], data = pixels.data;
+      const t = time*.48;
+      for (let i=0, p=0; i<rows; i++) {
+        for (let j=0;j<cols;j++,p+=4) {
+          const x = j/cols, y = i/rows;
+          sample(x,y,t);
+          const c = colors[floor(hue*255)];
+          data[p] = rgb[0]+(c[0]-rgb[0])*lum;
+          data[p+1] = rgb[1]+(c[1]-rgb[1])*lum;
+          data[p+2] = rgb[2]+(c[2]-rgb[2])*lum;
+          data[p+3] = 255;
+        }
+      }
+      film.putImageData(pixels,0,0);
+      ctx.clearRect(0,0,cw,ch);
+      const characters = ' .:-=+*#%@';
+      for (const {x,y,alpha} of cells) {
+        sample((x+ox)/w,(y+oy)/h,t);
+        if (glyph<.055) continue;
+        const sway = .055*sin(x*.07+y*.11+t)+.045*cos(y*.31-x*.06+t*.7);
+        const power = clamp(glyph+sway);
+        ctx.globalAlpha = alpha*clamp(power*1.65)*(kind===1 ? .92 : .84);
+        ctx.fillStyle = inks[kind][floor(hue*255)];
+        ctx.fillText(characters[floor(power*8)+1],x,y);
+      }
+    }
+    function start() {
+      if (!frame && inView && !document.hidden && w && h && settings.motion)
+        frame = requestAnimationFrame(update);
+    }
+    function update(now) {
+      frame = 0;
+      if(now-last>=48) {
+        time += Math.min(100,now-last)*.001;
+        last = now;
+        dx += (mx-dx)*.1;
+        dy += (my-dy)*.1;
+        draw();
+      }
+      start();
+    }
+    const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+    function point(event) {
+      const rect = stage.getBoundingClientRect();
+      mx = (event.clientX-rect.left)/rect.width-.5;
+      my = (event.clientY-rect.top)/rect.height-.5;
+      if (settings.motion || reduced.matches || document.getElementById('notebook-bar') || frame || !w) return;
+      frame = requestAnimationFrame(()=>{
+        frame = 0;
+        dx = mx;
+        dy = my;
+        time = mx*3.5 + my*2;
+        draw();
+      });
+    }
+    stage.addEventListener('pointermove',point);
+    stage.addEventListener('pointerdown',point);
+    stage.addEventListener('pointerleave',()=>{mx=my=0});
+    new ResizeObserver(fit).observe(lamp);
+    new IntersectionObserver(entries=>{
+      inView = entries[0].isIntersecting;
+      start();
+    }).observe(lamp);
+    document.addEventListener('visibilitychange',start);
+    return refresh;
+  }
+
+  /* notebook */
+  const notes = [
+    ['12.10','工程','长对话里，留下什么？',
+      '把一段对话压成摘要，最容易丢掉的是那句「我们试过了」。',
+      '所以我想给每个决定留两行。一行记下选了什么，另一行写清楚，为什么放弃了别的路。'],
+    ['12.04','随笔','纸上的空白也有用',
+      '翻到上个月的一页，页边有个小小的问号。它比整段摘抄更能让我想起当时在想什么。',
+      '往后写笔记，给过几天的自己留一点地方。'],
+    ['11.26','工具','离线也好用的小工具',
+      '喜欢那些打开就能用的小程序。断了网，昨天的东西还在原来的位置。',
+      '做新工具时，先关掉网络试一遍。能打开、能查找、能导出，这三件事先做好。'],
+    ['11.17','工程','从一个循环写起',
+      '试着不用框架，写一个小小的 Agent。先让它读一句话，选一个工具，再看看结果。',
+      '让循环跑起来很快。更值得花时间的，是想清楚它应该在哪一步停下来。'],
+    ['11.03','随笔','新本子的第一页',
+      '新本子最难写的是第一页。后来我就先写日期，再记一件今天还没想明白的小事。',
+      '譬如，为什么在纸上画一个箭头，常常比敲完一段解释更快？']
+  ];
+  const about = ['','关于','关于这本笔记',
+    '我用 Python 和 Go 写程序，关心 AI Agent 的上下文管理，也喜欢做能在本地运行的桌面工具。',
+    '这里放编程笔记、工具和偶尔冒出来的念头。'];
+  all(root, '.stage').forEach(stage => {
+    const layout = 'ABC'.indexOf(stage.dataset.layout);
+    const word = one(stage,'.imprint');
+    const paper = one(stage,'.paper');
+    const reading = one(paper,'.reading');
+    const contents = one(paper,'.contents');
+    let mode = layout === 0 ? 'index' : 'note', index = 0;
+    const marks = layout === 2 ? [3,4,0,1] : [0,1,2,3,4];
+    const settings = {mark:[0,1,3][layout], motion:false};
+    const refresh = layout === 2 ? null : light(stage,layout,settings);
+    function stamp() {
+      settings.mark = Number(settings.mark);
+      if (!marks.includes(settings.mark)) settings.mark = marks[0];
+      letter(one(word,'canvas'),settings.mark);
+      word.setAttribute('aria-label', (settings.mark === 4 ? '不署名' : 'Hong · '+names[settings.mark])+'，切换字标');
+      const overlay = document.getElementById('notebook-bar');
+      if (overlay && stage.offsetWidth) overlay.querySelector('select').value = settings.mark;
+      refresh?.();
+    }
+    function render(next, n = index) {
+      index = (n+notes.length)%notes.length;
+      mode = next;
+      stage.dataset.mode = mode;
+      const item = mode === 'about' ? about : notes[index];
+      const list = mode === 'index' || mode === 'archive';
+      contents.hidden = !list;
+      reading.hidden = list;
+      all(stage,'[data-go]').forEach(button => {
+        const current = button.dataset.go === (mode === 'note' ? 'index' : mode);
+        if(current) button.setAttribute('aria-current','page');
+        else button.removeAttribute('aria-current');
+      });
+      const label = one(contents,'.legend') || one(contents,'.caption');
+      label.textContent = mode === 'archive' ? (layout === 2 ? '归档 · 示例笔记' : '归档　/　2026 年 · 示例笔记') : '目录　/　示例笔记';
+      for (const items of all(stage,'.entries')) {
+        const side = items.classList.contains('side-list');
+        const rows = notes.map(([date,topic,title], i) => {
+          const current = side && mode === 'note' && i === index;
+          return '<button class="entry" data-note="'+i+'" data-topic="'+topic+'"'+(current?' aria-current="page"':'')+'>'+
+            '<time datetime="2026-'+date.replace('.','-')+'">'+(side?'0'+(i+1):date)+'</time><strong>'+title+'</strong></button>';
+        });
+        items.innerHTML = (mode === 'archive' ? rows.reverse() : rows).join('');
+      }
+      if (!reading.hidden) {
+        const nav = mode === 'note'
+          ? '<button data-note="'+(index-1)+'">←　上一篇</button><button data-note="'+(index+1)+'">下一篇　→</button>'
+          : '<a href="https://github.com/XiaoGuoHong" target="_blank" rel="noopener noreferrer">GitHub　↗</a>';
+        const datePrefix = layout === 2 ? '示例 · <bdi class="date-year">2026.</bdi>' : '示例　/　2026.';
+        const tag = mode === 'about' ? '关于' : datePrefix+item[0];
+        reading.innerHTML =
+          '<div class="folio"><button data-go="index">'+(layout === 2 ? '目录' : '←　目录')+'</button><span>'+tag+'</span></div>'+
+          '<div class="page-no">'+(mode==='note'?'0'+(index+1):'✳')+'</div>'+
+          '<h2>'+item[2]+'</h2><p>'+item[3]+'</p><p>'+item[4]+'</p><div class="turn">'+nav+'</div>';
+      }
+      refresh?.();
+    }
+    // Keep the binding still. Lift the old sheet to advance, lower the new one to go back.
+    function turnLeaf(back) {
+      const leaf = paper.cloneNode(true);
+      leaf.inert = true;
+      leaf.classList.add('leaf');
+      const originals = all(paper,'canvas');
+      all(leaf,'canvas').forEach((canvas,i)=>canvas.getContext('2d').drawImage(originals[i],0,0));
+      paper.after(leaf);
+      const moving = back ? paper : leaf;
+      moving.style.zIndex = 1;
+      const turn = moving.animate([
+        {transform:'perspective(3200px) rotateX(0)',boxShadow:'0 2px 2px #46361322'},
+        {transform:'perspective(3200px) rotateX(58deg)',boxShadow:'0 38px 48px #56432340',offset:.57},
+        {transform:'perspective(3200px) rotateX(90deg)',boxShadow:'0 30px 40px #56432310'}
+      ], {
+        duration:400, easing:'ease-in-out',direction:back ? 'reverse' : 'normal'
+      });
+      turn.onfinish = () => {
+        leaf.remove();
+        moving.style.zIndex = '';
+      };
+    }
+    stage.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button === word) {
+        settings.mark = marks[(marks.indexOf(settings.mark)+1)%marks.length];
+        stamp();
+        return;
+      }
+      const jump = button.dataset.go;
+      const move = button.hasAttribute('data-note');
+      const before = mode;
+      const flipping = layout === 2 && move && before === 'note' && !matchMedia('(prefers-reduced-motion:reduce)').matches;
+      const backwards = Number(button.dataset.note) < index;
+      if (flipping) {
+        if (one(stage,'.leaf')) return;
+        turnLeaf(backwards);
+      }
+      if (move) render('note',Number(button.dataset.note));
+      else if(jump) render(jump);
+      if (before === mode && !move) return;
+      const view = reading.hidden ? contents : reading;
+      if (!flipping && settings.motion) view.animate([{transform:'translateY(-7px)',opacity:.45},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'});
+      if (event.detail === 0 && !button.offsetWidth) {
+        const target = flipping ? one(view, backwards ? '.turn button:first-child' : '.turn button:last-child') : one(view,'button');
+        target?.focus({preventScroll:true});
+      }
+    });
+    stamp();
+    render(mode);
+    if (globalThis.Tweak) {
+      const tweak = new Tweak({container:stage.parentElement,onChange:stamp});
+      tweak.addSelect(settings,'mark',{label:'字标',options:marks.map(value=>({label:names[value],value}))});
+      if (refresh) tweak.addToggle(settings,'motion',{label:'渐变流动'});
+    }
+    stage.addEventListener('notebook-style',({detail})=>{
+      Object.assign(settings,detail);
+      stamp();
+    });
+  });
+})();
+</script>
+<!-- preview end -->
+<!-- Standalone preview controls, outside the notebook. -->
+<nav id="notebook-bar" aria-label="初稿对比">
+  <button aria-label="上一稿" data-step="-1">←</button>
+  <span aria-live="polite"></span>
+  <button aria-label="下一稿" data-step="1">→</button>
+  <label>字标
+    <select aria-label="字标">
+      <option value="0">书刊</option>
+      <option value="1">折角</option>
+      <option value="2">字符</option>
+      <option value="3">藏印</option>
+      <option value="4">留白</option>
+    </select>
+  </label>
+  <button class="motion" aria-label="暂停渐变" title="暂停渐变"></button>
+</nav>
+<style>
+  #notebook-bar {
+    display:flex;
+    align-items:center;
+    position:fixed;
+    z-index:10;
+    bottom:max(14px,env(safe-area-inset-bottom));
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:40px;
+    padding:3px;
+    color:#f9f9f8;
+    background:#242424f5;
+    box-shadow:0 4px 26px #15131238,inset 0 0 0 1px #fafafa30;
+    font: 14px/1 system-ui,sans-serif;
+    white-space:nowrap;
+    user-select:none;
+  }
+  #notebook-bar button, #notebook-bar select {
+    color:inherit;
+    font:inherit;
+    background:transparent;
+    border:0;
+    padding:0;
+    border-radius:40px;
+    cursor:pointer;
+    height:42px;
+  }
+  #notebook-bar button {width:42px;display:grid;place-items:center;font:20px/1 system-ui}
+  #notebook-bar button:hover {background:#ffffff20}
+  #notebook-bar span {text-align:center;padding:0 7px}
+  #notebook-bar label {display:flex;align-items:center;font-size:12px;color:#bbb;gap:5px;padding-inline:13px 8px;border-inline:1px solid #ffffff2e;height:20px}
+  #notebook-bar select {color:#fff;font-size:14px;color-scheme:dark;border-radius:5px}
+  #notebook-bar select option {background:#2b2a27}
+  #notebook-bar .motion::before {content:'';box-sizing:border-box;height:12px;width:10px;border-inline:3px solid}
+  #notebook-bar .motion.still::before {height:14px;width:11px;border:7px solid transparent;border-right:none;border-left:11px solid}
+  @media(pointer:coarse){#notebook-bar button {width:44px;height:44px}}
+  @media(max-width:355px){#notebook-bar label {font-size:0;padding-inline:4px}#notebook-bar span {padding:0 2px}}
+</style>
+<script>
+(() => {
+  const panels = Array.from(document.querySelectorAll('#ink-notes [data-variant]'));
+  const keys = panels.map(panel=>panel.querySelector('.stage').dataset.layout);
+  const url = new URL(location.href);
+  const bar = document.getElementById('notebook-bar');
+  const label = bar.querySelector('span');
+  const logo = bar.querySelector('select');
+  const pause = bar.querySelector('.motion');
+  let current = keys.indexOf(url.searchParams.get('variant'));
+  if (current < 0) current = keys.indexOf('C');
+  let running = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function updateUrl() {
+    url.searchParams.set('variant',keys[current]);
+    history.replaceState(null,'',url);
+  }
+  function change(options) {
+    const stage = panels[current].querySelector('.stage');
+    stage.dispatchEvent(new CustomEvent('notebook-style',{detail:options}));
+  }
+  function select(i) {
+    current = (i+keys.length)%keys.length;
+    panels.forEach((panel,k) => panel.hidden = k !== current);
+    const name = panels[current].dataset.variant;
+    label.textContent = keys[current]+' · '+name;
+    document.title = name+' · 笔记本初稿';
+    const plain = keys[current] === 'C';
+    logo.options[2].disabled = logo.options[2].hidden = plain;
+    pause.hidden = plain;
+    logo.value = panels[current].querySelector('.imprint canvas').dataset.mark;
+    pause.classList.toggle('still',!running);
+    pause.title = running?'暂停渐变':'播放渐变';
+    pause.setAttribute('aria-label',pause.title);
+    change({motion:!plain && running});
+  }
+  function shift(step) {
+    select(current+step);
+    updateUrl();
+  }
+  bar.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>shift(Number(b.dataset.step)));
+  logo.onchange = () => change({mark:Number(logo.value)});
+  pause.onclick = () => { running = !running; select(current) };
+  document.addEventListener('keydown',e=>{
+    if(e.altKey || e.ctrlKey || e.metaKey || e.target.matches('input,select,textarea,[contenteditable]')) return;
+    if(e.key==='ArrowLeft' || e.key==='ArrowRight') {
+      e.preventDefault();
+      shift(e.key==='ArrowLeft'?-1:1);
+    }
+  });
+  select(current);
+})();
+</script>
+</body>
+</html>

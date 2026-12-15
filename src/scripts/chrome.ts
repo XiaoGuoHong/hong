@@ -1,66 +1,23 @@
 const root = document.documentElement;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let notebook = root.dataset.notebook ?? '';
 let motion = !reducedMotion.matches;
 let stopPainting: (() => void) | undefined;
 
 async function showNotebook() {
   stopPainting?.();
   stopPainting = undefined;
-  if (notebook) root.dataset.notebook = notebook;
-  else delete root.dataset.notebook;
-
-  document.querySelectorAll<HTMLButtonElement>('[data-layout]').forEach((button) => {
-    button.setAttribute('aria-pressed', String(button.dataset.layout === notebook));
-  });
   const control = document.querySelector<HTMLButtonElement>('[data-motion]');
   if (control) {
-    control.hidden = !notebook || (notebook === 'C' && !document.querySelector('.book-home'));
-    control.textContent = motion ? '暂停渐变' : '播放渐变';
+    control.title = motion ? '暂停渐变' : '播放渐变';
+    control.setAttribute('aria-label', control.title);
+    control.querySelector('path')?.setAttribute('d', motion ? 'M5 4h3v12H5zM12 4h3v12h-3z' : 'M5 3v14l12-7z');
   }
 
   const stage = document.querySelector<HTMLElement>('.notebook');
-  if (!notebook || !stage) return;
+  if (!stage) return;
   const { paintNotebook } = await import('./notebook');
-  if (!stage.isConnected || !notebook || stopPainting) return;
-  stopPainting = paintNotebook(stage, notebook, motion);
-}
-
-function bindPicker() {
-  const picker = document.querySelector<HTMLDetailsElement>('.theme-picker')!;
-  const summary = picker.querySelector('summary')!;
-  const events = new AbortController();
-  const { signal } = events;
-  picker.addEventListener('click', (event) => {
-    const button = (event.target as Element).closest('button');
-    if (!button) return;
-    if (button.hasAttribute('data-motion')) {
-      motion = !motion;
-    } else {
-      notebook = button.dataset.layout ?? '';
-      try {
-        if (notebook) localStorage.setItem('hong:notebook', notebook);
-        else localStorage.removeItem('hong:notebook');
-      } catch {
-        // With storage disabled the choice still survives client-side navigation.
-      }
-    }
-    picker.open = false;
-    summary.focus({ preventScroll: true });
-    showNotebook();
-  }, { signal });
-  const dismiss = (event: Event) => {
-    if (picker.open && !picker.contains(event.target as Node)) picker.open = false;
-  };
-  document.addEventListener('pointerdown', dismiss, { signal });
-  document.addEventListener('focusin', dismiss, { signal });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && picker.open) {
-      picker.open = false;
-      summary.focus();
-    }
-  }, { signal });
-  return () => events.abort();
+  if (!stage.isConnected || stopPainting) return;
+  stopPainting = paintNotebook(stage, motion);
 }
 
 function storedMode(): 'light' | 'dark' | null {
@@ -97,7 +54,12 @@ let unbind = () => {};
 function bindChrome() {
   unbind();
   syncTheme();
-  const unbindPicker = bindPicker();
+  const motionButton = document.querySelector('[data-motion]');
+  const toggleMotion = () => {
+    motion = !motion;
+    showNotebook();
+  };
+  motionButton?.addEventListener('click', toggleMotion);
 
   const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
   const onToggle = () => {
@@ -125,7 +87,7 @@ function bindChrome() {
   document.addEventListener('keydown', onKey);
 
   unbind = () => {
-    unbindPicker();
+    motionButton?.removeEventListener('click', toggleMotion);
     toggle?.removeEventListener('click', onToggle);
     fab?.removeEventListener('toggle', lock);
     scrim?.removeEventListener('click', close);

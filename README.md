@@ -2,11 +2,13 @@
 
 个人站点。静态页面，用 [Astro](https://astro.build) 构建，文案为简体中文。
 
-首页是一段自我介绍、信息列表、作品，以及最近文章。作品、文章、归档、标签、关于各有自己的页面。文章用内容集合，目前只有一篇标明「示例」的占位文章。作品目录目前是空的。
+首页由 `src/components/Notebook.astro` 生成。`src/pages/index.astro` 只向 `src/layouts/Base.astro` 传入标题、描述和 JSON-LD，没有正文插槽。首页显示笔记本封面区：品牌字、最新文章年份（没有文章时用当前年份）、说明文字「写代码，做工具，偶尔写点东西。」，以及最多 5 条入口。入口先取最近 5 篇文章，不足 5 条时补站内快捷入口（文章归档、标签索引、个人作品、关于 Hong、站内搜索），末尾链接本页的全部笔记与文章总数。作品、文章、归档、标签、关于各有自己的页面。文章用内容集合，目前只有一篇标明「示例」的占位文章。作品目录目前是空的。
 
-右上角的「主题」可以切换默认布局、A 黄纸目录、B 展页阅读和 C 光谱封面。三个笔记本主题共用站内文章与链接。布局和深浅配色分别保存在当前浏览器里。
+全站笔记本布局固定为 A 黄纸目录（`Base.astro` 的 `data-notebook="A"`）。其余页面正文渲染在笔记本纸面内，底部接页脚；文章详情页在正文下显示上一篇、目录、下一篇。右上角提供 RSS、搜索、浅色与深色切换、暂停与播放渐变按钮。深浅配色保存在当前浏览器的 `localStorage`（键 `hong:theme`）；没有手动选择时跟随系统 `prefer-color-scheme` 的深浅设置。
 
 页面上没有邮箱、电话或其他社交账号。外部链接只指向已经公开的 GitHub：<https://github.com/XiaoGuoHong>，以及同样已经公开的个人仓库。
+
+仓库里另有未接入发布的源文件。`src/components/Welcome.astro`、`src/styles/welcome.css` 与 `src/assets/welcome/` 的 8 张图片当前没有被页面或布局引用。`src/pages/_notebook-prototype.html` 以下划线命名，不进入 Astro 发布路由，文件内含 A、B、C 三个笔记本方案的预览（`?variant=A`、`?variant=B`、`?variant=C`）。
 
 ## 本地开发
 
@@ -105,16 +107,22 @@ date: 2026-11-03
 ## 目录
 
 ```
-src/content/projects/   作品
-src/content/blog/       文章
-src/pages/              页面
-src/components/         页面组件和笔记本
-src/styles/notebook.css 笔记本主题样式
-src/styles/global.css   样式
-public/                 图标、图片，以及 Cloudflare 的 _headers
+src/content/projects/          作品
+src/content/blog/              文章
+src/pages/                     页面；_notebook-prototype.html 为未发布路由的预览稿
+src/components/                页面组件和笔记本；Welcome.astro 当前未被引用
+src/assets/welcome/            Welcome 组件图片，当前未被页面引用
+src/lib/                       站点配置、导航、路径、日期工具
+src/scripts/                   顶栏与笔记本绘制脚本
+src/styles/notebook.css        笔记本布局样式
+src/styles/global.css          全局样式与字体栈
+src/styles/welcome.css         Welcome 组件样式，当前未被页面引用
+public/                        图标、图片、LXGW WenKai 字体许可证，以及 Cloudflare 的 _headers
 ```
 
-颜色默认跟随系统的 `prefers-color-scheme`。右上角可以手动切到浅色或深色，选择记在这台浏览器里；没有选过时仍跟随系统。默认字体是宋体优先的系统字体栈：`SimSun`、`宋体`、`Songti SC`、`Noto Serif CJK SC`、`serif`。正文、标题、导航和表单都用这套；代码仍用等宽字体。不额外下载字库。
+颜色默认跟随系统的 `prefers-color-scheme`。右上角可以手动切到浅色或深色，选择以 `hong:theme` 保存在这台浏览器里；没有选过时仍跟随系统。右上角的渐变按钮控制笔记本纸面绘制动画的暂停与播放，系统设置 `prefers-reduced-motion` 时默认暂停。
+
+字体由 `lxgw-wenkai-webfont` 提供：`Base.astro` 引入该包的常规体与粗体样式，`src/styles/global.css` 的 `--font-sans` 依次为 `"LXGW WenKai"`、`SimSun`、`宋体`、`Songti SC`、`Noto Serif CJK SC`、`serif`，正文、标题、导航和表单都用这套。代码使用 `--font-mono` 等宽字体栈。霞鹜文楷的许可证文件放在 `public/LXGW-WenKai-OFL.txt`。
 
 ## 以后可能接上的东西
 

@@ -1,5 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import 'lxgw-wenkai-webfont/lxgwwenkai-regular.css';
+import 'lxgw-wenkai-webfont/lxgwwenkai-bold.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -59,7 +61,7 @@ const canonical = Astro.site && normalizedPath(Astro.url.pathname) !== '/404'
 ---
 
 <!doctype html>
-<html lang="zh-CN" transition:animate="none">
+<html lang="zh-CN" data-notebook="A" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -67,8 +69,6 @@ const canonical = Astro.site && normalizedPath(Astro.url.pathname) !== '/404'
     <script is:inline>
       (function () {
         try {
-          var layout = localStorage.getItem('hong:notebook');
-          if (layout === 'A' || layout === 'B' || layout === 'C') document.documentElement.dataset.notebook = layout;
           var m = localStorage.getItem('hong:theme');
           if (m !== 'light' && m !== 'dark') m = 'system';
           var dark = m === 'dark' || (m !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);

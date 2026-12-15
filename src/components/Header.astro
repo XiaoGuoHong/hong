@@ -1,6 +1,5 @@
 ---
 import Icon from './Icon.astro';
-import ThemePicker from './ThemePicker.astro';
 import { navItems } from '../lib/nav';
 import { normalizedPath, pageUrl } from '../lib/paths';
 import { site } from '../lib/site';
@@ -52,7 +51,11 @@ const path = normalizedPath(Astro.url.pathname);
         <span class="theme-icon theme-icon--moon"><Icon name="moon" size={20} /></span>
         <span class="theme-icon theme-icon--sun"><Icon name="sun" size={20} /></span>
       </button>
-      <ThemePicker />
+      <button class="topbar__action" type="button" data-motion aria-label="暂停渐变" title="暂停渐变">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M5 4h3v12H5zM12 4h3v12h-3z" />
+        </svg>
+      </button>
     </div>
   </div>
 </header>

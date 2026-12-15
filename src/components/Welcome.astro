@@ -1,0 +1,135 @@
+---
+import signature from '../assets/welcome/hong.webp';
+import { site } from '../lib/site';
+import '../styles/welcome.css';
+---
+
+<lake-welcome class="welcome" aria-labelledby="greeting" role="region">
+  <div class="lake" aria-hidden="true">
+    <svg width="0" height="0" focusable="false">
+      <filter id="refraction" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+        <feImage x="0" y="0" preserveAspectRatio="none" result="lens" />
+        <feDisplacementMap in="SourceGraphic" in2="lens" xChannelSelector="R" yChannelSelector="G">
+          <animate attributeName="scale" dur="0.85s" begin="indefinite" />
+        </feDisplacementMap>
+      </filter>
+    </svg>
+    <div class="lens">
+      <div class="lens__glass"></div>
+    </div>
+  </div>
+
+  <div class="greeting">
+    <h1 id="greeting">
+      你好，我是
+      <span class="signature">
+        <img src={signature.src} width={signature.width} height={signature.height} alt={site.name} lang="en" />
+        <svg viewBox="0 0 30 36" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+          <path d="M1 4 3 1.5 25.5 1 29 3.5l-.4 15 .4 13-2 3-23.5.5L1 32l.5-14z M4 4.5l.5 12L4 30.5l21.5 1L26 4z" />
+          <path d="M6 6h18l-.5 23-17 .5L7 17z M9 19l-.6 7.5 13.6.2-.5-8-2.6.7.4 5-3 .2-.2-10-2.5.5.2 9.3-3 .1.3-6.3z M12 11a3 3 0 1 0 6 0 3 3 0 1 0-6 0" />
+        </svg>
+      </span>
+    </h1>
+    <p>写代码，做工具，偶尔写点东西。</p>
+    <a class="enter" href="#main" data-astro-reload>
+      进入小站
+      <svg width="30" height="16" viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M1 8h27m-7-7 7 7-7 7" />
+      </svg>
+    </a>
+  </div>
+
+  <a class="profile" href={site.github} rel="me noopener noreferrer" lang="en">
+    GitHub
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+      <path d="M3 13 13 3M4 3h9v9" />
+    </svg>
+  </a>
+</lake-welcome>
+
+<script>
+  // Red and green are the two sampling offsets. The glass bends most at its lip.
+  function lensMap() {
+    const canvas = document.createElement('canvas');
+    const size = 320;
+    canvas.width = canvas.height = size;
+    const context = canvas.getContext('2d')!;
+    const pixels = context.createImageData(size, size);
+    for (let i = 0; i < size * size; i++) {
+      const x = (2 * (i % size) + 1) / size - 1;
+      const y = (2 * Math.floor(i / size) + 1) / size - 1;
+      const bend = 10 + 108 * Math.min(1, x * x + y * y) ** 13;
+      pixels.data[4 * i] = 127.5 - x * bend;
+      pixels.data[4 * i + 1] = 127.5 - y * bend;
+      pixels.data[4 * i + 3] = 255;
+    }
+    context.putImageData(pixels, 0, 0);
+    return canvas.toDataURL();
+  }
+
+  const map = lensMap();
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  customElements.define('lake-welcome', class extends HTMLElement {
+    private sizing?: ResizeObserver;
+    private visibility = new IntersectionObserver(([entry]) => {
+      this.classList.toggle('scrolled', entry.intersectionRatio < 0.95);
+    }, { threshold: 0.95 });
+
+    connectedCallback() {
+      this.visibility.observe(this);
+      const lens = this.querySelector<HTMLElement>('.lens')!;
+      const image = this.querySelector('feImage')!;
+      const displacement = this.querySelector('feDisplacementMap')!;
+      const wave = this.querySelector('animate')!;
+      image.setAttribute('href', map);
+      // Explicit pixel dimensions keep WebKit's filter aligned with the glass.
+      this.sizing = new ResizeObserver(([entry]) => {
+        const size = entry.contentRect.width;
+        image.setAttribute('width', String(size));
+        image.setAttribute('height', String(size));
+        displacement.setAttribute('scale', String(0.38 * size));
+        wave.setAttribute('values', [0.38, 0.62, 0.27, 0.42, 0.38].map((v) => v * size).join(';'));
+      });
+      this.sizing.observe(lens);
+      lens.classList.add('refracting');
+      let grip: { x: number; y: number } | undefined;
+      const move = (x: number, y: number) => {
+        lens.style.setProperty('--dx', `${x}px`);
+        lens.style.setProperty('--dy', `${y}px`);
+      };
+      this.onpointermove = (event) => {
+        if (still.matches || !event.isPrimary) return;
+        if (grip) {
+          const limit = lens.offsetWidth / 3;
+          const clamp = (value: number) => Math.max(-limit, Math.min(value, limit));
+          move(clamp(event.clientX - grip.x), clamp(event.clientY - grip.y));
+          return;
+        }
+        const { left, top, width, height } = this.getBoundingClientRect();
+        const drift = Math.min(width, height) * 0.14;
+        move(((event.clientX - left) / width - 0.5) * drift, ((event.clientY - top) / height - 0.5) * drift);
+      };
+      this.onpointerleave = lens.onlostpointercapture = () => {
+        grip = undefined;
+        move(0, 0);
+      };
+      lens.onpointerdown = (event) => {
+        if (still.matches || !event.isPrimary || event.button !== 0) return;
+        const offset = new DOMMatrixReadOnly(getComputedStyle(lens).transform);
+        grip = { x: event.clientX - offset.e, y: event.clientY - offset.f };
+        lens.setPointerCapture(event.pointerId);
+        wave.beginElement();
+        lens.animate(
+          { scale: ['1', '1.045 0.955', '0.98 1.02', '1.008 0.992', '1'] },
+          { duration: 850, easing: 'ease-out' },
+        );
+      };
+    }
+
+    disconnectedCallback() {
+      this.sizing?.disconnect();
+      this.visibility.disconnect();
+    }
+  });
+</script>
