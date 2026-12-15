@@ -98,6 +98,8 @@ const canonical = Astro.site && normalizedPath(Astro.url.pathname) !== '/404'
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <link rel="icon" href={pageUrl('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={pageUrl('favicon.ico')} sizes="any" />
+    <link rel="apple-touch-icon" href={pageUrl('apple-touch-icon.png')} />
     <link rel="alternate" type="application/rss+xml" title={`${site.name} 的文章`} href={pageUrl('rss.xml')} />
     <meta name="generator" content={Astro.generator} />
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
