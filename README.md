@@ -48,17 +48,12 @@ Node 版本请在 Pages 项目里设为 22。如果该环境自带的 Node 22 �
 
 ## GitHub Pages
 
-当前仓库的发布地址是 <https://xiaoguohong.github.io/hong/>。源码在 `main`，Pages 从 `gh-pages` 的根目录读取静态文件。更新源码后需要重新构建并发布。
+当前仓库的发布地址是 <https://xiaoguohong.github.io/hong/>。Pages 来源设置为 GitHub Actions，构建流程为 `.github/workflows/pages.yml`，运行于 `main` 分支。推送到 `main` 后，工作流自动执行依赖安装与构建，并发布构建产物；也可以在 Actions 页面手动触发 `workflow_dispatch`。仓库不再保留 `gh-pages` 发布分支，`dist/` 构建产物不提交到仓库。
 
-```bash
-SITE=https://xiaoguohong.github.io npm run build -- --base /hong/
-touch dist/.nojekyll
-```
+工作流使用 Node.js `22.23.4`，执行 `npm ci` 与 `npm run build -- --base /hong/`，环境变量 `SITE` 为 `https://xiaoguohong.github.io`。
 
-发布 `dist/` 里的文件，包含 `.nojekyll`，以便 GitHub Pages 正常提供 `_astro/` 下的资源。
-
-- 用户站点或自定义域名，站点在域名根上：保持现在的配置，不要设置 `base`。
-- 项目站点使用上面的构建方式，将 `SITE` 和 `--base` 换成对应域名和项目路径。站内链接已经走 `import.meta.env.BASE_URL`。
+- 用户站点或自定义域名，站点在域名根上：将工作流中的 `SITE` 换成对应地址，并去掉构建命令中的 `--base`。
+- 项目站点将 `SITE` 和 `--base` 换成对应域名和项目路径。站内链接已经走 `import.meta.env.BASE_URL`。
 
 ## 加一个项目
 
