@@ -1,15 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Hong</title>
-  <defs>
-    <clipPath id="tile">
-      <rect width="64" height="64" rx="13.75"/>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#tile)">
-    <rect width="64" height="64" fill="#0e120e"/>
-    <g transform="translate(32 32) scale(1.3) translate(-32 -32)">
-      <path fill="#f4eede" d="M19.125 18.34375h5.375v10.4375h6.8125V18.34375h5.375v27.3125h-5.375V33.34375h-6.8125v12.3125h-5.375z"/>
-      <rect x="40.9375" y="29.71875" width="3.9375" height="15.9375" fill="#f0c24b"/>
-    </g>
-  </g>
+  <rect width="64" height="64" rx="14" fill="#1C1B18"/>
+  <path d="M20 12 V52 M20 32 C20 24 27 21 34 25 C41 29 42 38 42 52" fill="none" stroke="#F4F1EA" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="51" cy="52" r="3.8" fill="#F2B705"/>
 </svg>
