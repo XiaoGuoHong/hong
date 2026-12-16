@@ -1,0 +1,24 @@
+light-2d exit=0
+[light-bench] light-2d profile=desktop-slow curveSec=60
+[light-bench] light-2d desktop-slow p50=16.7 p95=33.3 p99=33.4 drop=0.1307 workP95=4.2 loaf=0 cpu=22.16% heapDelta=23.732MB
+[light-bench] light-2d profile=mobile-slow curveSec=60
+[light-bench] light-2d mobile-slow p50=16.7 p95=16.8 p99=16.8 drop=0 workP95=6.3 loaf=198.6 cpu=37.25% heapDelta=26.68MB
+[light-bench] light-2d behavior profile=desktop-slow
+[light-bench] behavior hiddenActiveOps=26 hiddenOps=0 offscreenOps=0 transitionVtOps=0
+[light-bench] wrote /home/hong/code/Site/perf-results/light/light-2d.json
+light-gl exit=0
+[light-bench] light-gl profile=desktop-slow curveSec=60
+[light-bench] light-gl desktop-slow p50=16.7 p95=33.4 p99=33.4 drop=0.2183 workP95=0.8 loaf=0 cpu=28.92% heapDelta=-0.34MB
+[light-bench] light-gl profile=mobile-slow curveSec=60
+[light-bench] light-gl mobile-slow p50=16.7 p95=16.7 p99=16.8 drop=0 workP95=0.9 loaf=195.4 cpu=47.3% heapDelta=-0.314MB
+[light-bench] light-gl behavior profile=desktop-slow
+[light-bench] behavior hiddenActiveOps=33 hiddenOps=0 offscreenOps=0 transitionVtOps=0
+[light-bench] wrote /home/hong/code/Site/perf-results/light/light-gl.json
+light-css exit=0
+[light-bench] light-css profile=desktop-slow curveSec=60
+[light-bench] light-css desktop-slow p50=33.3 p95=33.4 p99=50 drop=0.3921 workP95=null loaf=60.9 cpu=6.13% heapDelta=-1.013MB
+[light-bench] light-css profile=mobile-slow curveSec=60
+[light-bench] light-css mobile-slow p50=16.7 p95=16.7 p99=16.8 drop=0 workP95=null loaf=0 cpu=15.12% heapDelta=-1.061MB
+[light-bench] light-css behavior profile=desktop-slow
+[light-bench] behavior hiddenActiveOps=0 hiddenOps=0 offscreenOps=0 transitionVtOps=0
+[light-bench] wrote /home/hong/code/Site/perf-results/light/light-css.json

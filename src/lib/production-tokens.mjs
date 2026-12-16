@@ -3,11 +3,12 @@
 export const PRODUCTION_TOKENS = [
   'vt-main',
   'canvas-cache',
-  'canvas-light',
   'font-subset',
   'font-preload',
   'prefetch-none',
   'style-crossfade',
   'tempo-standard',
   'ind-fade',
+  'light-gl',
+  'nav-chrome',
 ];

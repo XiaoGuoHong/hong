@@ -1,0 +1,4 @@
+[measure] run=final-nav-light baseUrl=http://127.0.0.1:4399 samples=2 concurrency=1 browser=156.0.8078.4
+[measure] 1/2 w1 desktop-slow:home-archive:1 4139ms reveal=364.3 maxGap=116.6 cls=0 err=no
+[measure] 2/2 w1 mobile-slow:home-archive:1 4390ms reveal=414.6 maxGap=183.4 cls=0 err=no
+[measure] wrote /home/hong/code/Site/perf-results/light/final-transition.json

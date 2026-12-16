@@ -18,7 +18,7 @@ const path = normalizedPath(Astro.url.pathname);
         const current = item.current(path);
         return (
           <li>
-            <a href={pageUrl(item.href)} aria-current={current ? 'page' : undefined}>
+            <a href={pageUrl(item.href)} data-nav-id={item.id} aria-current={current ? 'page' : undefined}>
               <Icon name={item.icon} size={22} />
               <span>{item.label}</span>
             </a>

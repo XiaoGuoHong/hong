@@ -12,3 +12,6 @@ node_modules/
 # logs / os
 npm-debug.log*
 .DS_Store
+
+# generated perf prototypes
+perf/variants/

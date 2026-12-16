@@ -1,0 +1,28 @@
+[nav-audit] smoke-chrome desktop|/ pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome desktop|/blog pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome desktop|/blog/example pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome desktop|/archive pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome desktop|/tags pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome desktop|/projects pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome desktop|/about pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome desktop|/search pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome desktop|/404 pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome mobile|/ pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome mobile|/blog pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome mobile|/blog/example pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome mobile|/archive pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome mobile|/tags pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome mobile|/projects pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome mobile|/about pass=false fail=keyboardOrderOk dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome mobile|/search pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome mobile|/404 pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome landscape|/ pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome landscape|/blog pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome landscape|/blog/example pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome landscape|/archive pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome landscape|/tags pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome landscape|/projects pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome landscape|/about pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome landscape|/search pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome landscape|/404 pass=true dup=0 req=0 overlap=0
+[nav-audit] smoke-chrome passed=26/27 wrote /home/hong/code/Site/perf-results/nav-audit/smoke-chrome.json

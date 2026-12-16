@@ -1,0 +1,73 @@
+PASS route / — status=200
+PASS route /archive — status=200
+PASS route /blog — status=200
+PASS route /blog/example — status=200
+PASS route /tags — status=200
+PASS route /search — status=200
+PASS route /about — status=200
+PASS route /projects — status=200
+PASS route /404.html — status=200
+PASS route /rss.xml — status=200
+PASS route /this-page-does-not-exist — status=404
+PASS no page errors on route scan
+PASS desktop initial theme is light
+PASS theme toggle switches to dark
+PASS theme stored in localStorage
+PASS dark theme sets color-scheme
+PASS home -> archive navigation
+PASS theme persists across navigation
+PASS dark theme applied after swap — rgb(23, 25, 26)
+PASS active nav link updated
+PASS archive -> article navigation
+PASS article content rendered
+PASS history back to archive
+PASS history forward to article
+PASS history back to home
+PASS theme toggle switches back to light
+PASS search works after client navigation — hits=1 status=1 篇
+PASS search -> about navigation
+PASS direct refresh keeps route/content
+PASS 404 -> home navigation
+PASS no desktop runtime errors
+PASS reduced-motion media query active
+PASS reduced motion pauses notebook by default — title=播放渐变
+PASS reduced motion transition completes without visible animation — reveal=142ms vtFrames=3
+PASS reduced motion no runtime errors
+PASS mobile topbar nav hidden
+PASS mobile nav fab visible
+PASS mobile nav menu opens
+PASS mobile nav closes with Escape
+PASS mobile nav closes with scrim
+PASS mobile menu link navigates and closes
+PASS mobile theme toggle works
+PASS mobile page has no horizontal scroll — overflow=0
+PASS no mobile runtime errors
+PASS nav desktop persists shell DOM — 6/6 persistent
+PASS nav desktop paper and content rect stable — sheetDev=0 contentDev=0 padDev=0 headerDev=0
+PASS nav desktop no flicker frames — vtFrames=29 headerVisible=true contentMissing=0 shifts=0
+PASS nav desktop no canvas redraw during transition — canvasDrawsVt=0
+PASS nav mobile persists shell and rect stable — identity=true maxDev=0.00 bad=
+PASS nav mobile no flicker frames — vtFrames=40 header=true shifts=0
+PASS nav mobile no canvas redraw during transition — canvasDrawsVt=0
+PASS nav probes no runtime errors
+PASS geometry desktop all routes A3 and inside viewport — routes=9 maxRectDev=0.00px ratioErr=0.0039% inView=true tabsInView=true overflowX=0 sheet=541.94x766.41
+PASS geometry mobile all routes A3 and inside viewport — routes=9 maxRectDev=0.00px ratioErr=0.0027% inView=true tabsInView=true overflowX=0 sheet=345.14x488.09
+PASS geometry landscape all routes A3 and inside viewport — routes=9 maxRectDev=0.00px ratioErr=0.0020% inView=true tabsInView=true overflowX=0 sheet=212.72x300.81
+PASS pagination content exactly once (desktop) — mismatches=0 articlePages=2 
+PASS pagination no overflow (desktop) — issues=0 pages={"/":0,"/blog":1,"/archive":1,"/tags":1,"/search":1,"/about":1,"/projects":1,"/blog/example":2,"/404.html":1}
+PASS pagination content exactly once (mobile) — mismatches=0 articlePages=2 
+PASS pagination no overflow (mobile) — issues=0 pages={"/":0,"/blog":1,"/archive":1,"/tags":1,"/search":1,"/about":1,"/projects":1,"/blog/example":2,"/404.html":1}
+PASS pagination reflow preserves content on resize — pages=2->2->2 sheetW=541.94->345.14->541.94 textEqual=true
+PASS pagination search dynamic results reflow — hits=1/0/31/0 stressPages=11 issues=0 focus=q,q,q errors=0
+PASS pagination keyboard reaches last page — pages=2 current=1 indicator=2 / 2
+PASS pagination focus switches page in DOM order — {"cur":"0","activePage":"0"} -> {"cur":"1","activePage":"1"}
+PASS reduced-motion page flip has no curl and switches directly — {"hover":{"layer":false,"curl":false,"progress":0,"indicator":"1 / 2"},"clicked":{"layer":false,"curl":false,"indicator":"2 / 2","cur":"1"},"keyed":{"layer":false,"curl":false,"indicator":"1 / 2","cur":"0"}}
+PASS flip hover preview shows curl and collapses on leave — curl=curl-gl progress=0.118 leftLayer=false
+PASS flip drag cancel returns to same page — {"layer":false,"cur":"0","indicator":"1 / 2"}
+PASS flip frame cadence p95 (60fps budget vs idle cadence) — p95=16.8ms mean=16.67ms max=16.8ms frames=27 idleP95=33.4ms
+PASS flip main-thread frame work and long tasks — workP95=0.3ms workMax=0.3ms loafCount=0 loafMax=0ms
+PASS flip no desk canvas redraw — canvasDraws=0
+PASS flip probe no runtime errors
+PASS flip touch swipe advances page with curl — mid={"state":{"flipping":false,"dragging":true,"previewDirection":null,"progress":0.442507377180744,"curlKind":"webgl","requestedCurl":"webgl"},"layer":true} after={"cur":"1","indicator":"2 / 2","layer":false}
+
+[verify] passed=71 failed=0 wrote /home/hong/code/Site/perf-results/verify-final.json

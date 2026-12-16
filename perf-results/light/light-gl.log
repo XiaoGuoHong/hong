@@ -1,0 +1,7 @@
+[light-bench] light-gl profile=desktop-slow curveSec=60
+[light-bench] light-gl desktop-slow p50=16.7 p95=33.4 p99=33.4 drop=0.2022 workP95=0.8 loaf=0 cpu=21.33% heapDelta=-0.878MB
+[light-bench] light-gl profile=mobile-slow curveSec=60
+[light-bench] light-gl mobile-slow p50=16.7 p95=16.7 p99=16.8 drop=0 workP95=1 loaf=0 cpu=32.28% heapDelta=-0.606MB
+[light-bench] light-gl behavior profile=desktop-slow
+[light-bench] behavior hiddenActiveOps=34 hiddenOps=0 offscreenOps=0 transitionVtOps=0
+[light-bench] wrote /home/hong/code/Site/perf-results/light/light-gl.json

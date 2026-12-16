@@ -1,0 +1,2744 @@
+{
+ "meta": {
+  "run": "baseline-light-transition",
+  "label": "baseline-before-changes",
+  "startedAt": "2026-12-16T14:35:32.151Z",
+  "baseUrl": "http://127.0.0.1:4399",
+  "browserVersion": "156.0.8078.4",
+  "nodeVersion": "v22.23.4",
+  "platform": "linux x64",
+  "rounds": 1,
+  "concurrency": 2,
+  "hoverMs": 0,
+  "profiles": [
+   {
+    "id": "desktop-slow",
+    "viewport": {
+     "width": 1440,
+     "height": 900
+    },
+    "dpr": 1,
+    "mobile": false,
+    "hasTouch": false,
+    "cpu": 4,
+    "network": "slow4g",
+    "networkParams": {
+     "latency": 150,
+     "downloadThroughput": 204800,
+     "uploadThroughput": 93750
+    }
+   },
+   {
+    "id": "mobile-slow",
+    "viewport": {
+     "width": 390,
+     "height": 844
+    },
+    "dpr": 2,
+    "mobile": true,
+    "hasTouch": true,
+    "cpu": 6,
+    "network": "slow4g",
+    "networkParams": {
+     "latency": 150,
+     "downloadThroughput": 204800,
+     "uploadThroughput": 93750
+    }
+   }
+  ],
+  "cases": [
+   {
+    "id": "home-archive",
+    "start": "/",
+    "action": "click",
+    "href": "/archive",
+    "expectPath": "/archive"
+   }
+  ],
+  "env": {
+   "perfOutDir": "/home/hong/code/Site/perf/variants/baseline-dist/dist",
+   "variant": null,
+   "publicPerfVariant": null
+  },
+  "previewHeaders": {
+   "cache-control": "no-cache",
+   "connection": "keep-alive",
+   "content-encoding": "gzip",
+   "content-type": "text/html",
+   "date": "Wed, 16 Dec 2026 14:35:32 GMT",
+   "etag": "W/\"3ede-i6MmW/H8v1/DFDckq+IAWGvKGTs\"",
+   "keep-alive": "timeout=5",
+   "transfer-encoding": "chunked",
+   "vary": "Origin"
+  },
+  "previewAssetHeaders": {
+   "cache-control": "no-cache",
+   "connection": "keep-alive",
+   "content-length": "340",
+   "content-type": "image/svg+xml",
+   "date": "Wed, 16 Dec 2026 14:35:32 GMT",
+   "etag": "W/\"340-1797430911834\"",
+   "keep-alive": "timeout=5",
+   "last-modified": "Wed, 16 Dec 2026 14:21:51 GMT",
+   "vary": "Origin"
+  },
+  "finishedAt": "2026-12-16T14:35:36.797Z",
+  "completed": 2,
+  "total": 2
+ },
+ "samples": [
+  {
+   "profile": "desktop-slow",
+   "caseId": "home-archive",
+   "round": 1,
+   "startedAt": "2026-12-16T14:35:32.242Z",
+   "completedAt": "2026-12-16T14:35:36.792Z",
+   "hoverMs": 0,
+   "timedOut": false,
+   "setupError": null,
+   "actionError": null,
+   "pageErrors": [],
+   "consoleErrors": [],
+   "actionInfo": {
+    "text": "文章归档",
+    "html": "<a href=\"/archive\" data-hong-perf-target=\"1\"> <svg class=\"icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">    <rect x=\"4",
+    "href": "http://127.0.0.1:4399/archive",
+    "rect": {
+     "x": 430,
+     "y": 319,
+     "w": 507,
+     "h": 55
+    },
+    "viaNavFab": false,
+    "openedFab": false,
+    "mode": "click",
+    "hoverMs": 0
+   },
+   "finalUrl": "http://127.0.0.1:4399/archive",
+   "expectedPath": "/archive",
+   "traceFile": "perf-results/traces/light-baseline/desktop-slow-home-archive-r1.json.gz",
+   "initial": {
+    "href": "http://127.0.0.1:4399/",
+    "title": "Hong",
+    "dpr": 1,
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "fonts": {
+     "faces": 2,
+     "loaded": 1,
+     "status": "loaded"
+    },
+    "resources": [
+     {
+      "name": "http://127.0.0.1:4399/_astro/lxgw-wenkai-regular-subset.DTQ5DogF.woff2",
+      "initiatorType": "link",
+      "transferSize": 86084,
+      "encodedBodySize": 85784,
+      "decodedBodySize": 85784,
+      "duration": 1162.7000000001863,
+      "startTime": 180.59999999962747,
+      "responseEnd": 1343.2999999998137
+     },
+     {
+      "name": "http://127.0.0.1:4399/_astro/lxgw-wenkai-bold-subset.xAA9IKmh.woff2",
+      "initiatorType": "link",
+      "transferSize": 86188,
+      "encodedBodySize": 85888,
+      "decodedBodySize": 85888,
+      "duration": 1168.5,
+      "startTime": 182.5,
+      "responseEnd": 1351
+     },
+     {
+      "name": "http://127.0.0.1:4399/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B5vfqcw4.js",
+      "initiatorType": "script",
+      "transferSize": 5035,
+      "encodedBodySize": 4735,
+      "decodedBodySize": 13923,
+      "duration": 289.29999999981374,
+      "startTime": 182.70000000018626,
+      "responseEnd": 472
+     },
+     {
+      "name": "http://127.0.0.1:4399/_astro/Base.BiMniV9U.css",
+      "initiatorType": "link",
+      "transferSize": 8562,
+      "encodedBodySize": 8262,
+      "decodedBodySize": 37236,
+      "duration": 345,
+      "startTime": 185.70000000018626,
+      "responseEnd": 530.7000000001863
+     },
+     {
+      "name": "http://127.0.0.1:4399/_astro/Base.astro_astro_type_script_index_0_lang.BMi2pQ9j.js",
+      "initiatorType": "script",
+      "transferSize": 18876,
+      "encodedBodySize": 18576,
+      "decodedBodySize": 52844,
+      "duration": 505,
+      "startTime": 186.79999999981374,
+      "responseEnd": 691.7999999998137
+     }
+    ],
+    "nav": {
+     "type": "navigate",
+     "domContentLoadedEventEnd": 961,
+     "loadEventEnd": 1363.2000000001863,
+     "responseStart": 5,
+     "responseEnd": 171.59999999962747,
+     "transferSize": 4172
+    },
+    "canvasIdle": [
+     {
+      "ts": 1797431733273.5,
+      "frameTs": 1797431733219.786,
+      "kind": "raf",
+      "dur": 38.700000000186265,
+      "putMs": 0.09999999962747097
+     },
+     {
+      "ts": 1797431733314.4,
+      "kind": "resize-observer",
+      "dur": 39.700000000186265,
+      "putMs": 0
+     },
+     {
+      "ts": 1797431733459.8,
+      "frameTs": 1797431733419.8,
+      "kind": "raf",
+      "dur": 39.19999999925494,
+      "putMs": 0
+     },
+     {
+      "ts": 1797431733761.5,
+      "frameTs": 1797431733703.0999,
+      "kind": "raf",
+      "dur": 40.59999999962747,
+      "putMs": 0.7000000001862645
+     },
+     {
+      "ts": 1797431733937.2,
+      "frameTs": 1797431733903.0999,
+      "kind": "raf",
+      "dur": 33.40000000037253,
+      "putMs": 0.09999999962747097
+     },
+     {
+      "ts": 1797431734134.9,
+      "frameTs": 1797431734103.0999,
+      "kind": "raf",
+      "dur": 31.40000000037253,
+      "putMs": 0.09999999962747097
+     },
+     {
+      "ts": 1797431734337.4,
+      "frameTs": 1797431734303.0999,
+      "kind": "raf",
+      "dur": 33.60000000055879,
+      "putMs": 0.5
+     }
+    ],
+    "connection": {
+     "effectiveType": "4g",
+     "rtt": 150,
+     "downlink": 1.65,
+     "saveData": false
+    },
+    "htmlAttrs": {
+     "theme": "light",
+     "notebook": "A"
+    },
+    "softNavSupported": true,
+    "networkRequests": [
+     {
+      "id": "0FDC645C02854453A8790FE49925B1B0",
+      "offset": 1797423660592.792,
+      "url": "http://127.0.0.1:4399/",
+      "method": "GET",
+      "type": "Document",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "other"
+      },
+      "startEpoch": 1797431732245.476,
+      "startMono": 8071652.683999999,
+      "priority": "VeryHigh",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "text/html",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8071809.7809999995,
+      "responseEpoch": 1797431732401.831,
+      "responseEncodedLength": 263,
+      "responseTiming": {
+       "requestTime": 8071653.4799999995,
+       "sendStart": 1.089,
+       "receiveHeadersEnd": 155.559
+      },
+      "finishMono": 8071824.114,
+      "finishEpoch": 1797431732416.906,
+      "encodedDataLength": 4152,
+      "done": true
+     },
+     {
+      "id": "30011.2",
+      "offset": 1797423660592.789,
+      "url": "http://127.0.0.1:4399/_astro/lxgw-wenkai-regular-subset.DTQ5DogF.woff2",
+      "method": "GET",
+      "type": "Font",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 0
+      },
+      "startEpoch": 1797431732425.814,
+      "startMono": 8071833.025,
+      "priority": "High",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "font/woff2",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8072999.465,
+      "responseEpoch": 1797431732585.116,
+      "responseEncodedLength": 320,
+      "responseTiming": {
+       "requestTime": 8071834.552999999,
+       "sendStart": 0.188,
+       "receiveHeadersEnd": 157.774
+      },
+      "finishMono": 8072995.805,
+      "finishEpoch": 1797431733588.594,
+      "encodedDataLength": 86104,
+      "done": true
+     },
+     {
+      "id": "30011.3",
+      "offset": 1797423660593.408,
+      "url": "http://127.0.0.1:4399/_astro/lxgw-wenkai-bold-subset.xAA9IKmh.woff2",
+      "method": "GET",
+      "type": "Font",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 0
+      },
+      "startEpoch": 1797431732427.703,
+      "startMono": 8071834.295,
+      "priority": "High",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "font/woff2",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8073006.912,
+      "responseEpoch": 1797431732593.1519,
+      "responseEncodedLength": 320,
+      "responseTiming": {
+       "requestTime": 8071835.327,
+       "sendStart": 0.884,
+       "receiveHeadersEnd": 164.417
+      },
+      "finishMono": 8073003.534,
+      "finishEpoch": 1797431733596.942,
+      "encodedDataLength": 86208,
+      "done": true
+     },
+     {
+      "id": "30011.4",
+      "offset": 1797423660592.816,
+      "url": "http://127.0.0.1:4399/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B5vfqcw4.js",
+      "method": "GET",
+      "type": "Script",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 62
+      },
+      "startEpoch": 1797431732427.906,
+      "startMono": 8071835.09,
+      "priority": "High",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "text/javascript",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8072125.701,
+      "responseEpoch": 1797431732607.48,
+      "responseEncodedLength": 354,
+      "responseTiming": {
+       "requestTime": 8071840.697,
+       "sendStart": 1.318,
+       "receiveHeadersEnd": 173.967
+      },
+      "finishMono": 8072124.4969999995,
+      "finishEpoch": 1797431732717.313,
+      "encodedDataLength": 5107,
+      "done": true
+     },
+     {
+      "id": "30011.5",
+      "offset": 1797423660592.7761,
+      "url": "http://127.0.0.1:4399/_astro/Base.BiMniV9U.css",
+      "method": "GET",
+      "type": "Stylesheet",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 62
+      },
+      "startEpoch": 1797431732430.9412,
+      "startMono": 8071838.165,
+      "priority": "VeryHigh",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "text/css",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8072007.9180000005,
+      "responseEpoch": 1797431732599.985,
+      "responseEncodedLength": 295,
+      "responseTiming": {
+       "requestTime": 8071841.057,
+       "sendStart": 0.84,
+       "receiveHeadersEnd": 166.152
+      },
+      "finishMono": 8072183.207,
+      "finishEpoch": 1797431732775.9832,
+      "encodedDataLength": 8575,
+      "done": true
+     },
+     {
+      "id": "30011.6",
+      "offset": 1797423660592.7607,
+      "url": "http://127.0.0.1:4399/_astro/Base.astro_astro_type_script_index_0_lang.BMi2pQ9j.js",
+      "method": "GET",
+      "type": "Script",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 62
+      },
+      "startEpoch": 1797431732431.9749,
+      "startMono": 8071839.214,
+      "priority": "High",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "text/javascript",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8072350.722,
+      "responseEpoch": 1797431732613.9688,
+      "responseEncodedLength": 354,
+      "responseTiming": {
+       "requestTime": 8071841.461,
+       "sendStart": 0.747,
+       "receiveHeadersEnd": 179.747
+      },
+      "finishMono": 8072344.3319999995,
+      "finishEpoch": 1797431732937.0928,
+      "encodedDataLength": 18955,
+      "done": true
+     }
+    ],
+    "afterSetupUrl": "http://127.0.0.1:4399/"
+   },
+   "raw": {
+    "rec": {
+     "id": "g79pkdmw-1797431735006",
+     "docId": "g79pkdmw",
+     "action": "click",
+     "startTs": 1797431735006.3,
+     "clickWall": 1797431735006,
+     "sourceUrl": "http://127.0.0.1:4399/",
+     "targetUrl": "http://127.0.0.1:4399/archive",
+     "linkText": "文章归档",
+     "linkHtml": "<a href=\"/archive\" data-hong-perf-target=\"1\"> <svg class=\"icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">    <rect x=\"4",
+     "mpa": false,
+     "events": [
+      {
+       "name": "astro:before-preparation",
+       "ts": 1797431735014.5,
+       "rel": 2769.2999999998137,
+       "direction": "forward",
+       "navigationType": "push",
+       "from": "http://127.0.0.1:4399/",
+       "to": "http://127.0.0.1:4399/archive"
+      },
+      {
+       "name": "astro:after-preparation",
+       "ts": 1797431735205,
+       "rel": 2959.7999999998137
+      },
+      {
+       "name": "astro:before-swap",
+       "ts": 1797431735248.3,
+       "rel": 3003.0999999996275,
+       "direction": "forward",
+       "navigationType": "push",
+       "from": "http://127.0.0.1:4399/",
+       "to": "http://127.0.0.1:4399/archive"
+      },
+      {
+       "name": "astro:after-swap",
+       "ts": 1797431735313.9,
+       "rel": 3068.7000000001863
+      },
+      {
+       "name": "astro:page-load",
+       "ts": 1797431735370.2,
+       "rel": 3125
+      }
+     ],
+     "frames": [
+      {
+       "ts": 1797431734986.4,
+       "cb": 1797431735022.8,
+       "path": "/",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": false,
+       "an": null
+      },
+      {
+       "ts": 1797431735019.7,
+       "cb": 1797431735034.9,
+       "path": "/",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": false,
+       "an": null
+      },
+      {
+       "ts": 1797431735036.3,
+       "cb": 1797431735041.7,
+       "path": "/",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": false,
+       "an": null
+      },
+      {
+       "ts": 1797431735053.1,
+       "cb": 1797431735054.1,
+       "path": "/",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": false,
+       "an": null
+      },
+      {
+       "ts": 1797431735069.7,
+       "cb": 1797431735070.1,
+       "path": "/",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": false,
+       "an": null
+      },
+      {
+       "ts": 1797431735086.4,
+       "cb": 1797431735087.8,
+       "path": "/",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": false,
+       "an": null
+      },
+      {
+       "ts": 1797431735103.1,
+       "cb": 1797431735104.4,
+       "path": "/",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": false,
+       "an": null
+      },
+      {
+       "ts": 1797431735119.7,
+       "cb": 1797431735120.2,
+       "path": "/",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": false,
+       "an": null
+      },
+      {
+       "ts": 1797431735136.4,
+       "cb": 1797431735137.8,
+       "path": "/",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": false,
+       "an": null
+      },
+      {
+       "ts": 1797431735153.1,
+       "cb": 1797431735153.5,
+       "path": "/",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": false,
+       "an": null
+      },
+      {
+       "ts": 1797431735169.7,
+       "cb": 1797431735170.5,
+       "path": "/",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": false,
+       "an": null
+      },
+      {
+       "ts": 1797431735186.4,
+       "cb": 1797431735187.4,
+       "path": "/",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": false,
+       "an": null
+      },
+      {
+       "ts": 1797431735203,
+       "cb": 1797431735208.1,
+       "path": "/",
+       "vt": true,
+       "op": null,
+       "old": null,
+       "swapped": false,
+       "an": null
+      },
+      {
+       "ts": 1797431735403.1,
+       "cb": 1797431735416.1,
+       "path": "/archive",
+       "vt": true,
+       "op": 0,
+       "old": 1,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431735436.4,
+       "cb": 1797431735443.1,
+       "path": "/archive",
+       "vt": true,
+       "op": 0,
+       "old": 1,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431735453.1,
+       "cb": 1797431735455.9,
+       "path": "/archive",
+       "vt": true,
+       "op": 0,
+       "old": 1,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431735503,
+       "cb": 1797431735521.8,
+       "path": "/archive",
+       "vt": true,
+       "op": 0.474335,
+       "old": 0.791716,
+       "swapped": true,
+       "an": 1797431735469.71
+      },
+      {
+       "ts": 1797431735553.1,
+       "cb": 1797431735561.4,
+       "path": "/archive",
+       "vt": true,
+       "op": 0.811086,
+       "old": 0.127489,
+       "swapped": true,
+       "an": 1797431735469.71
+      },
+      {
+       "ts": 1797431735603,
+       "cb": 1797431735614.1,
+       "path": "/archive",
+       "vt": true,
+       "op": 0.961292,
+       "old": 0.00124223,
+       "swapped": true,
+       "an": 1797431735469.71
+      },
+      {
+       "ts": 1797431735653,
+       "cb": 1797431735656.6,
+       "path": "/archive",
+       "vt": true,
+       "op": 1,
+       "old": 0,
+       "swapped": true,
+       "an": 1797431735469.71
+      },
+      {
+       "ts": 1797431735703,
+       "cb": 1797431735707.2,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431735719.7,
+       "cb": 1797431735736.5,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431735736.4,
+       "cb": 1797431735749.8,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431735769.7,
+       "cb": 1797431735783.3,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431735786.4,
+       "cb": 1797431735798.3,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431735803,
+       "cb": 1797431735814.1,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431735819.7,
+       "cb": 1797431735827.9,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431735836.3,
+       "cb": 1797431735841.2,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431735853,
+       "cb": 1797431735861,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431735869.7,
+       "cb": 1797431735902.9,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431735936.3,
+       "cb": 1797431735946.4,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431735969.7,
+       "cb": 1797431735975.1,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431735986.3,
+       "cb": 1797431735987.6,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736003.1,
+       "cb": 1797431736004,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736019.7,
+       "cb": 1797431736020.9,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736036.4,
+       "cb": 1797431736037.4,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736053,
+       "cb": 1797431736054.1,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736069.7,
+       "cb": 1797431736070.8,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736103.1,
+       "cb": 1797431736110,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736136.4,
+       "cb": 1797431736141,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736153,
+       "cb": 1797431736199.5,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736186.3,
+       "cb": 1797431736201.4,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736203,
+       "cb": 1797431736204.3,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736219.7,
+       "cb": 1797431736220.6,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736236.4,
+       "cb": 1797431736237.2,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736253,
+       "cb": 1797431736253.7,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736269.7,
+       "cb": 1797431736270.4,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736303,
+       "cb": 1797431736314.4,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736336.4,
+       "cb": 1797431736348.8,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736353,
+       "cb": 1797431736353.8,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736369.6,
+       "cb": 1797431736370.5,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736386.4,
+       "cb": 1797431736387.1,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736403,
+       "cb": 1797431736404,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736419.7,
+       "cb": 1797431736420.9,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736436.3,
+       "cb": 1797431736437.5,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736453,
+       "cb": 1797431736454,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736469.6,
+       "cb": 1797431736470.7,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736486.3,
+       "cb": 1797431736487.7,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      },
+      {
+       "ts": 1797431736519.6,
+       "cb": 1797431736526.3,
+       "path": "/archive",
+       "vt": false,
+       "op": null,
+       "old": null,
+       "swapped": true,
+       "an": null
+      }
+     ],
+     "swapped": true,
+     "swapTs": 1797431735313.9,
+     "pageLoadTs": 1797431735370.2,
+     "revealTs": 1797431735503,
+     "revealCbTs": 1797431735521.8,
+     "revealMode": "vt-opacity",
+     "revealOpacity": 0.474335,
+     "revealPseudo": "::view-transition-new(content)",
+     "vtFirstActiveTs": 1797431735203,
+     "vtActiveEndTs": 1797431735703,
+     "vtAnimStartTs": 1797431735469.71,
+     "vtAnimMeta": {
+      "pseudo": "::view-transition-new(content)",
+      "startTimeEpoch": 1797431735469.71,
+      "duration": 180,
+      "delay": 0
+     },
+     "vtNewPseudo": "::view-transition-new(content)",
+     "vtSeen": true,
+     "windowLoadTs": null,
+     "swapPath": "/archive",
+     "pageLoadPath": "/archive"
+    },
+    "loaf": [
+     {
+      "ts": 1797431735247.3,
+      "startTime": 3002.0999999996275,
+      "duration": 182.80000000074506,
+      "blockingDuration": 97.5,
+      "renderStart": 3162.2000000001863,
+      "styleAndLayoutStart": 3184.2000000001863,
+      "firstUIEventTimestamp": 0,
+      "scripts": [
+       {
+        "name": "script",
+        "entryType": "script",
+        "startTime": 3002.0999999996275,
+        "duration": 121.80000000074506,
+        "invoker": "ViewTransitionCallback",
+        "invokerType": "user-callback",
+        "sourceURL": "http://127.0.0.1:4399/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B5vfqcw4.js",
+        "sourceFunctionName": "",
+        "sourceCharPosition": 10789,
+        "forcedStyleAndLayoutDuration": 77.7,
+        "pauseDuration": 0,
+        "window": "ref: <Window>",
+        "windowAttribution": "self"
+       },
+       {
+        "name": "script",
+        "entryType": "script",
+        "startTime": 3147.2999999998137,
+        "duration": 14.799999999813735,
+        "invoker": "Promise.resolve",
+        "invokerType": "resolve-promise",
+        "sourceURL": "http://127.0.0.1:4399/_astro/Base.astro_astro_type_script_index_0_lang.BMi2pQ9j.js",
+        "sourceFunctionName": "",
+        "sourceCharPosition": 11278,
+        "forcedStyleAndLayoutDuration": 9.1,
+        "pauseDuration": 0,
+        "window": "ref: <Window>",
+        "windowAttribution": "self"
+       }
+      ]
+     },
+     {
+      "ts": 1797431735471.9,
+      "startTime": 3226.7000000001863,
+      "duration": 55.200000000186265,
+      "blockingDuration": 0,
+      "renderStart": 3275.0999999996275,
+      "styleAndLayoutStart": 3281.0999999996275,
+      "firstUIEventTimestamp": 0,
+      "scripts": []
+     },
+     {
+      "ts": 1797431735663.5999,
+      "startTime": 3418.4000000003725,
+      "duration": 62.59999999962747,
+      "blockingDuration": 0,
+      "renderStart": 3461.5999999996275,
+      "styleAndLayoutStart": 3462.7999999998137,
+      "firstUIEventTimestamp": 0,
+      "scripts": []
+     },
+     {
+      "ts": 1797431735862.3,
+      "startTime": 3617.0999999996275,
+      "duration": 71.6000000005588,
+      "blockingDuration": 10.1,
+      "renderStart": 3657.5,
+      "styleAndLayoutStart": 3688.5999999996275,
+      "firstUIEventTimestamp": 0,
+      "scripts": [
+       {
+        "name": "script",
+        "entryType": "script",
+        "startTime": 3622.9000000003725,
+        "duration": 28.699999999254942,
+        "invoker": "TimerHandler:setTimeout",
+        "invokerType": "user-callback",
+        "sourceURL": "http://127.0.0.1:4399/_astro/Base.astro_astro_type_script_index_0_lang.BMi2pQ9j.js",
+        "sourceFunctionName": "",
+        "sourceCharPosition": 52007,
+        "forcedStyleAndLayoutDuration": 0,
+        "pauseDuration": 0,
+        "window": "ref: <Window>",
+        "windowAttribution": "self"
+       }
+      ]
+     },
+     {
+      "ts": 1797431736142.0999,
+      "startTime": 3896.9000000003725,
+      "duration": 57.89999999944121,
+      "blockingDuration": 0,
+      "renderStart": 3953.4000000003725,
+      "styleAndLayoutStart": 3954.7000000001863,
+      "firstUIEventTimestamp": 0,
+      "scripts": [
+       {
+        "name": "script",
+        "entryType": "script",
+        "startTime": 3898,
+        "duration": 39,
+        "invoker": "IdleRequestCallback",
+        "invokerType": "user-callback",
+        "sourceURL": "http://127.0.0.1:4399/_astro/Base.astro_astro_type_script_index_0_lang.BMi2pQ9j.js",
+        "sourceFunctionName": "a",
+        "sourceCharPosition": 21180,
+        "forcedStyleAndLayoutDuration": 0,
+        "pauseDuration": 0,
+        "window": "ref: <Window>",
+        "windowAttribution": "self"
+       }
+      ]
+     }
+    ],
+    "layoutShifts": [],
+    "lcp": [],
+    "softNavs": [
+     {
+      "ts": 1797431734987.4,
+      "name": "http://127.0.0.1:4399/archive",
+      "startTime": 2742.2000000001863,
+      "duration": 533.7999999998137,
+      "navigationId": 165,
+      "interactionId": 6678,
+      "entryType": "soft-navigation"
+     }
+    ],
+    "canvas": [
+     {
+      "ts": 1797431735933.8,
+      "frameTs": 1797431735869.7,
+      "kind": "raf",
+      "dur": 30.09999999962747,
+      "putMs": 0.09999999962747097
+     },
+     {
+      "ts": 1797431736096.3,
+      "frameTs": 1797431736069.7,
+      "kind": "raf",
+      "dur": 24.90000000037253,
+      "putMs": 0.10000000055879354
+     },
+     {
+      "ts": 1797431736302.2,
+      "frameTs": 1797431736269.7,
+      "kind": "raf",
+      "dur": 31.799999999813735,
+      "putMs": 0
+     },
+     {
+      "ts": 1797431736512.4,
+      "frameTs": 1797431736486.3,
+      "kind": "raf",
+      "dur": 24.700000000186265,
+      "putMs": 0
+     }
+    ],
+    "detachedPuts": [
+     {
+      "ts": 1797431735891.5999,
+      "dur": 0.40000000037252903
+     }
+    ],
+    "rafLong": [],
+    "canvasIdle": [
+     {
+      "ts": 1797431733273.5,
+      "frameTs": 1797431733219.786,
+      "kind": "raf",
+      "dur": 38.700000000186265,
+      "putMs": 0.09999999962747097
+     },
+     {
+      "ts": 1797431733314.4,
+      "kind": "resize-observer",
+      "dur": 39.700000000186265,
+      "putMs": 0
+     },
+     {
+      "ts": 1797431733459.8,
+      "frameTs": 1797431733419.8,
+      "kind": "raf",
+      "dur": 39.19999999925494,
+      "putMs": 0
+     },
+     {
+      "ts": 1797431733761.5,
+      "frameTs": 1797431733703.0999,
+      "kind": "raf",
+      "dur": 40.59999999962747,
+      "putMs": 0.7000000001862645
+     },
+     {
+      "ts": 1797431733937.2,
+      "frameTs": 1797431733903.0999,
+      "kind": "raf",
+      "dur": 33.40000000037253,
+      "putMs": 0.09999999962747097
+     },
+     {
+      "ts": 1797431734134.9,
+      "frameTs": 1797431734103.0999,
+      "kind": "raf",
+      "dur": 31.40000000037253,
+      "putMs": 0.09999999962747097
+     },
+     {
+      "ts": 1797431734337.4,
+      "frameTs": 1797431734303.0999,
+      "kind": "raf",
+      "dur": 33.60000000055879,
+      "putMs": 0.5
+     },
+     {
+      "ts": 1797431734531.3,
+      "frameTs": 1797431734503.0999,
+      "kind": "raf",
+      "dur": 27.799999999813735,
+      "putMs": 0.10000000055879354
+     },
+     {
+      "ts": 1797431734758.5999,
+      "frameTs": 1797431734719.7,
+      "kind": "raf",
+      "dur": 38,
+      "putMs": 0.10000000055879354
+     },
+     {
+      "ts": 1797431734949.2,
+      "frameTs": 1797431734919.7,
+      "kind": "raf",
+      "dur": 28.90000000037253,
+      "putMs": 0
+     },
+     {
+      "ts": 1797431735933.8,
+      "frameTs": 1797431735869.7,
+      "kind": "raf",
+      "dur": 30.09999999962747,
+      "putMs": 0.09999999962747097
+     },
+     {
+      "ts": 1797431736096.3,
+      "frameTs": 1797431736069.7,
+      "kind": "raf",
+      "dur": 24.90000000037253,
+      "putMs": 0.10000000055879354
+     },
+     {
+      "ts": 1797431736302.2,
+      "frameTs": 1797431736269.7,
+      "kind": "raf",
+      "dur": 31.799999999813735,
+      "putMs": 0
+     },
+     {
+      "ts": 1797431736512.4,
+      "frameTs": 1797431736486.3,
+      "kind": "raf",
+      "dur": 24.700000000186265,
+      "putMs": 0
+     }
+    ],
+    "doc": {
+     "href": "http://127.0.0.1:4399/archive",
+     "title": "归档 · Hong",
+     "timeOrigin": 1797431732245.2,
+     "nav": {
+      "type": "navigate",
+      "startTime": 0,
+      "domContentLoadedEventEnd": 961,
+      "loadEventEnd": 1363.2000000001863,
+      "responseStart": 5,
+      "responseEnd": 171.59999999962747
+     },
+     "supportedEntryTypes": [
+      "element",
+      "event",
+      "first-input",
+      "interaction-contentful-paint",
+      "largest-contentful-paint",
+      "layout-shift",
+      "long-animation-frame",
+      "longtask",
+      "mark",
+      "measure",
+      "navigation",
+      "paint",
+      "resource",
+      "soft-navigation",
+      "visibility-state"
+     ]
+    },
+    "finalUrl": "http://127.0.0.1:4399/archive",
+    "networkRequests": [
+     {
+      "id": "0FDC645C02854453A8790FE49925B1B0",
+      "offset": 1797423660592.792,
+      "url": "http://127.0.0.1:4399/",
+      "method": "GET",
+      "type": "Document",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "other"
+      },
+      "startEpoch": 1797431732245.476,
+      "startMono": 8071652.683999999,
+      "priority": "VeryHigh",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "text/html",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8071809.7809999995,
+      "responseEpoch": 1797431732401.831,
+      "responseEncodedLength": 263,
+      "responseTiming": {
+       "requestTime": 8071653.4799999995,
+       "sendStart": 1.089,
+       "receiveHeadersEnd": 155.559
+      },
+      "finishMono": 8071824.114,
+      "finishEpoch": 1797431732416.906,
+      "encodedDataLength": 4152,
+      "done": true
+     },
+     {
+      "id": "30011.2",
+      "offset": 1797423660592.789,
+      "url": "http://127.0.0.1:4399/_astro/lxgw-wenkai-regular-subset.DTQ5DogF.woff2",
+      "method": "GET",
+      "type": "Font",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 0
+      },
+      "startEpoch": 1797431732425.814,
+      "startMono": 8071833.025,
+      "priority": "High",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "font/woff2",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8072999.465,
+      "responseEpoch": 1797431732585.116,
+      "responseEncodedLength": 320,
+      "responseTiming": {
+       "requestTime": 8071834.552999999,
+       "sendStart": 0.188,
+       "receiveHeadersEnd": 157.774
+      },
+      "finishMono": 8072995.805,
+      "finishEpoch": 1797431733588.594,
+      "encodedDataLength": 86104,
+      "done": true
+     },
+     {
+      "id": "30011.3",
+      "offset": 1797423660593.408,
+      "url": "http://127.0.0.1:4399/_astro/lxgw-wenkai-bold-subset.xAA9IKmh.woff2",
+      "method": "GET",
+      "type": "Font",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 0
+      },
+      "startEpoch": 1797431732427.703,
+      "startMono": 8071834.295,
+      "priority": "High",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "font/woff2",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8073006.912,
+      "responseEpoch": 1797431732593.1519,
+      "responseEncodedLength": 320,
+      "responseTiming": {
+       "requestTime": 8071835.327,
+       "sendStart": 0.884,
+       "receiveHeadersEnd": 164.417
+      },
+      "finishMono": 8073003.534,
+      "finishEpoch": 1797431733596.942,
+      "encodedDataLength": 86208,
+      "done": true
+     },
+     {
+      "id": "30011.4",
+      "offset": 1797423660592.816,
+      "url": "http://127.0.0.1:4399/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B5vfqcw4.js",
+      "method": "GET",
+      "type": "Script",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 62
+      },
+      "startEpoch": 1797431732427.906,
+      "startMono": 8071835.09,
+      "priority": "High",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "text/javascript",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8072125.701,
+      "responseEpoch": 1797431732607.48,
+      "responseEncodedLength": 354,
+      "responseTiming": {
+       "requestTime": 8071840.697,
+       "sendStart": 1.318,
+       "receiveHeadersEnd": 173.967
+      },
+      "finishMono": 8072124.4969999995,
+      "finishEpoch": 1797431732717.313,
+      "encodedDataLength": 5107,
+      "done": true
+     },
+     {
+      "id": "30011.5",
+      "offset": 1797423660592.7761,
+      "url": "http://127.0.0.1:4399/_astro/Base.BiMniV9U.css",
+      "method": "GET",
+      "type": "Stylesheet",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 62
+      },
+      "startEpoch": 1797431732430.9412,
+      "startMono": 8071838.165,
+      "priority": "VeryHigh",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "text/css",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8072007.9180000005,
+      "responseEpoch": 1797431732599.985,
+      "responseEncodedLength": 295,
+      "responseTiming": {
+       "requestTime": 8071841.057,
+       "sendStart": 0.84,
+       "receiveHeadersEnd": 166.152
+      },
+      "finishMono": 8072183.207,
+      "finishEpoch": 1797431732775.9832,
+      "encodedDataLength": 8575,
+      "done": true
+     },
+     {
+      "id": "30011.6",
+      "offset": 1797423660592.7607,
+      "url": "http://127.0.0.1:4399/_astro/Base.astro_astro_type_script_index_0_lang.BMi2pQ9j.js",
+      "method": "GET",
+      "type": "Script",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 62
+      },
+      "startEpoch": 1797431732431.9749,
+      "startMono": 8071839.214,
+      "priority": "High",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "text/javascript",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8072350.722,
+      "responseEpoch": 1797431732613.9688,
+      "responseEncodedLength": 354,
+      "responseTiming": {
+       "requestTime": 8071841.461,
+       "sendStart": 0.747,
+       "receiveHeadersEnd": 179.747
+      },
+      "finishMono": 8072344.3319999995,
+      "finishEpoch": 1797431732937.0928,
+      "encodedDataLength": 18955,
+      "done": true
+     },
+     {
+      "id": "30011.15",
+      "offset": 1797423660592.793,
+      "url": "http://127.0.0.1:4399/archive",
+      "method": "GET",
+      "type": "Fetch",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "script",
+       "functionName": "L",
+       "callUrl": "http://127.0.0.1:4399/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B5vfqcw4.js"
+      },
+      "startEpoch": 1797431735019.387,
+      "startMono": 8074426.594,
+      "priority": "High",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "text/html",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8074585.597,
+      "responseEpoch": 1797431735177.679,
+      "responseEncodedLength": 263,
+      "responseTiming": {
+       "requestTime": 8074429.104,
+       "sendStart": 0.217,
+       "receiveHeadersEnd": 155.782
+      },
+      "finishMono": 8074600.042,
+      "finishEpoch": 1797431735192.835,
+      "encodedDataLength": 3931,
+      "done": true
+     }
+    ],
+    "initialRequests": [
+     {
+      "id": "0FDC645C02854453A8790FE49925B1B0",
+      "offset": 1797423660592.792,
+      "url": "http://127.0.0.1:4399/",
+      "method": "GET",
+      "type": "Document",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "other"
+      },
+      "startEpoch": 1797431732245.476,
+      "startMono": 8071652.683999999,
+      "priority": "VeryHigh",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "text/html",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8071809.7809999995,
+      "responseEpoch": 1797431732401.831,
+      "responseEncodedLength": 263,
+      "responseTiming": {
+       "requestTime": 8071653.4799999995,
+       "sendStart": 1.089,
+       "receiveHeadersEnd": 155.559
+      },
+      "finishMono": 8071824.114,
+      "finishEpoch": 1797431732416.906,
+      "encodedDataLength": 4152,
+      "done": true
+     },
+     {
+      "id": "30011.2",
+      "offset": 1797423660592.789,
+      "url": "http://127.0.0.1:4399/_astro/lxgw-wenkai-regular-subset.DTQ5DogF.woff2",
+      "method": "GET",
+      "type": "Font",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 0
+      },
+      "startEpoch": 1797431732425.814,
+      "startMono": 8071833.025,
+      "priority": "High",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "font/woff2",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8072999.465,
+      "responseEpoch": 1797431732585.116,
+      "responseEncodedLength": 320,
+      "responseTiming": {
+       "requestTime": 8071834.552999999,
+       "sendStart": 0.188,
+       "receiveHeadersEnd": 157.774
+      },
+      "finishMono": 8072995.805,
+      "finishEpoch": 1797431733588.594,
+      "encodedDataLength": 86104,
+      "done": true
+     },
+     {
+      "id": "30011.3",
+      "offset": 1797423660593.408,
+      "url": "http://127.0.0.1:4399/_astro/lxgw-wenkai-bold-subset.xAA9IKmh.woff2",
+      "method": "GET",
+      "type": "Font",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 0
+      },
+      "startEpoch": 1797431732427.703,
+      "startMono": 8071834.295,
+      "priority": "High",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "font/woff2",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8073006.912,
+      "responseEpoch": 1797431732593.1519,
+      "responseEncodedLength": 320,
+      "responseTiming": {
+       "requestTime": 8071835.327,
+       "sendStart": 0.884,
+       "receiveHeadersEnd": 164.417
+      },
+      "finishMono": 8073003.534,
+      "finishEpoch": 1797431733596.942,
+      "encodedDataLength": 86208,
+      "done": true
+     },
+     {
+      "id": "30011.4",
+      "offset": 1797423660592.816,
+      "url": "http://127.0.0.1:4399/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B5vfqcw4.js",
+      "method": "GET",
+      "type": "Script",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 62
+      },
+      "startEpoch": 1797431732427.906,
+      "startMono": 8071835.09,
+      "priority": "High",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "text/javascript",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8072125.701,
+      "responseEpoch": 1797431732607.48,
+      "responseEncodedLength": 354,
+      "responseTiming": {
+       "requestTime": 8071840.697,
+       "sendStart": 1.318,
+       "receiveHeadersEnd": 173.967
+      },
+      "finishMono": 8072124.4969999995,
+      "finishEpoch": 1797431732717.313,
+      "encodedDataLength": 5107,
+      "done": true
+     },
+     {
+      "id": "30011.5",
+      "offset": 1797423660592.7761,
+      "url": "http://127.0.0.1:4399/_astro/Base.BiMniV9U.css",
+      "method": "GET",
+      "type": "Stylesheet",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 62
+      },
+      "startEpoch": 1797431732430.9412,
+      "startMono": 8071838.165,
+      "priority": "VeryHigh",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "text/css",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8072007.9180000005,
+      "responseEpoch": 1797431732599.985,
+      "responseEncodedLength": 295,
+      "responseTiming": {
+       "requestTime": 8071841.057,
+       "sendStart": 0.84,
+       "receiveHeadersEnd": 166.152
+      },
+      "finishMono": 8072183.207,
+      "finishEpoch": 1797431732775.9832,
+      "encodedDataLength": 8575,
+      "done": true
+     },
+     {
+      "id": "30011.6",
+      "offset": 1797423660592.7607,
+      "url": "http://127.0.0.1:4399/_astro/Base.astro_astro_type_script_index_0_lang.BMi2pQ9j.js",
+      "method": "GET",
+      "type": "Script",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 62
+      },
+      "startEpoch": 1797431732431.9749,
+      "startMono": 8071839.214,
+      "priority": "High",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "text/javascript",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8072350.722,
+      "responseEpoch": 1797431732613.9688,
+      "responseEncodedLength": 354,
+      "responseTiming": {
+       "requestTime": 8071841.461,
+       "sendStart": 0.747,
+       "receiveHeadersEnd": 179.747
+      },
+      "finishMono": 8072344.3319999995,
+      "finishEpoch": 1797431732937.0928,
+      "encodedDataLength": 18955,
+      "done": true
+     }
+    ]
+   },
+   "summary": {
+    "ok": true,
+    "timedOut": false,
+    "action": "click",
+    "mpa": false,
+    "finalPath": "/archive",
+    "expectedPath": "/archive",
+    "pathOk": true,
+    "events": {
+     "before-preparation": 8.2,
+     "after-preparation": 198.7,
+     "before-swap": 242,
+     "after-swap": 307.6,
+     "page-load": 363.9
+    },
+    "beforePreparationMs": 8.2,
+    "afterPreparationMs": 198.7,
+    "beforeSwapMs": 242,
+    "afterSwapMs": 307.6,
+    "pageLoadMs": 363.9,
+    "vtFirstActiveMs": 196.7,
+    "vtAnimStartMs": 463.4,
+    "vtEndMs": 696.7,
+    "transitionMs": 696.7,
+    "firstContentRevealMs": 496.7,
+    "swapToRevealMs": 189.1,
+    "swapToVtAnimStartMs": 155.8,
+    "vtAnimStartToRevealMs": 33.3,
+    "htmlFetchToPreparationMs": 12.2,
+    "revealMode": "vt-opacity",
+    "revealPseudo": "::view-transition-new(content)",
+    "revealOpacity": 0.474,
+    "vtAnimMeta": {
+     "pseudo": "::view-transition-new(content)",
+     "startTimeEpoch": 1797431735469.71,
+     "duration": 180,
+     "delay": 0
+    },
+    "firstFrameMs": 13.4,
+    "frameCountTransition": 22,
+    "frameMeanIntervalMs": 34.13,
+    "frameP95IntervalMs": 50.1,
+    "maxFrameGapMs": 200.1,
+    "longFrames50": 2,
+    "longFrames50TotalMs": 216.9,
+    "longFrames100": 1,
+    "framesOver34": 6,
+    "vtFrameCount": 8,
+    "preRevealFrameCount": 16,
+    "loafCountTransition": 3,
+    "loafTotalMsTransition": 300.6,
+    "loafMaxDurationMs": 182.8,
+    "loafMaxBlockingMs": 97.5,
+    "loafCountWindow": 5,
+    "loafTotalMsWindow": 430.1,
+    "layoutShiftCount": 0,
+    "layoutShiftSum": 0,
+    "cls": 0,
+    "layoutShiftDuringSum": 0,
+    "layoutShiftAfterSum": 0,
+    "canvasIdleMeanMs": 33.06,
+    "canvasIdleMaxMs": 40.6,
+    "canvasDuringCount": 0,
+    "canvasDuringTotalMs": 0,
+    "canvasDuringMeanMs": null,
+    "canvasDuringMaxMs": null,
+    "canvasDuringRafCount": 0,
+    "canvasDuringResizeCount": 0,
+    "canvasDuringResizeMaxMs": null,
+    "canvasAfterMeanMs": 27.88,
+    "canvasAfterMaxMs": 31.8,
+    "swapToFirstCanvasDrawMs": 619.9,
+    "htmlRequest": {
+     "startMs": 13.1,
+     "responseMs": 171.4,
+     "finishMs": 186.5,
+     "durationMs": 173.4,
+     "fromPrefetchCache": false,
+     "fromDiskCache": false,
+     "servedFromCache": false,
+     "bytes": 3931
+    },
+    "prefetchHit": false,
+    "prefetchReuse": false,
+    "prefetchBeforeCount": 0,
+    "targetPrefetchBeforeCount": 0,
+    "prefetchBytesBefore": 0,
+    "prefetchDuringCount": 0,
+    "prefetchDuringBytes": 0,
+    "navRequestCount": 1,
+    "navTransferBytes": 3931,
+    "navDuringBytes": 3931,
+    "navFontCount": 0,
+    "navFontBytes": 0,
+    "navFontDuringCount": 0,
+    "navFontFirstStartMs": null,
+    "navFontLastFinishMs": null,
+    "navAfterCount": 0,
+    "navSlowest": [
+     {
+      "name": "archive",
+      "type": "Fetch",
+      "startMs": 13.1,
+      "finishMs": 186.5,
+      "bytes": 3931,
+      "cache": "net"
+     }
+    ],
+    "initial": {
+     "loadedFonts": 1,
+     "fontFaces": 2,
+     "fontRequests": 2,
+     "fontBytes": 172272,
+     "resourceCount": 5,
+     "resourceBytes": 204745,
+     "connection": {
+      "effectiveType": "4g",
+      "rtt": 150,
+      "downlink": 1.65,
+      "saveData": false
+     }
+    },
+    "softLcpMs": null,
+    "softNavCount": 0,
+    "frameErrors": 0,
+    "consoleErrors": 0
+   }
+  },
+  {
+   "profile": "mobile-slow",
+   "caseId": "home-archive",
+   "round": 1,
+   "startedAt": "2026-12-16T14:35:32.248Z",
+   "completedAt": "2026-12-16T14:35:34.936Z",
+   "hoverMs": 0,
+   "timedOut": false,
+   "setupError": "cdpSession.send: Protocol error (Tracing.start): Tracing has already been started (possibly in another tab).\n    at startTrace (/home/hong/code/Site/tools/perf/measure.mjs:352:13)\n    at runSample (/home/hong/code/Site/tools/perf/measure.mjs:410:34)\n    at async worker (/home/hong/code/Site/tools/perf/measure.mjs:551:18)\n    at async main (/home/hong/code/Site/tools/perf/measure.mjs:578:5)",
+   "actionError": null,
+   "pageErrors": [],
+   "consoleErrors": [],
+   "actionInfo": null,
+   "finalUrl": "http://127.0.0.1:4399/",
+   "expectedPath": "/archive",
+   "traceFile": null,
+   "initial": {
+    "href": "http://127.0.0.1:4399/",
+    "title": "Hong",
+    "dpr": 2,
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "fonts": {
+     "faces": 2,
+     "loaded": 2,
+     "status": "loaded"
+    },
+    "resources": [
+     {
+      "name": "http://127.0.0.1:4399/_astro/lxgw-wenkai-regular-subset.DTQ5DogF.woff2",
+      "initiatorType": "link",
+      "transferSize": 86084,
+      "encodedBodySize": 85784,
+      "decodedBodySize": 85784,
+      "duration": 1160.3999999994412,
+      "startTime": 229,
+      "responseEnd": 1389.3999999994412
+     },
+     {
+      "name": "http://127.0.0.1:4399/_astro/lxgw-wenkai-bold-subset.xAA9IKmh.woff2",
+      "initiatorType": "link",
+      "transferSize": 86188,
+      "encodedBodySize": 85888,
+      "decodedBodySize": 85888,
+      "duration": 1164.5999999996275,
+      "startTime": 232.09999999962747,
+      "responseEnd": 1396.699999999255
+     },
+     {
+      "name": "http://127.0.0.1:4399/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B5vfqcw4.js",
+      "initiatorType": "script",
+      "transferSize": 5035,
+      "encodedBodySize": 4735,
+      "decodedBodySize": 13923,
+      "duration": 283.70000000018626,
+      "startTime": 233.29999999981374,
+      "responseEnd": 517
+     },
+     {
+      "name": "http://127.0.0.1:4399/_astro/Base.BiMniV9U.css",
+      "initiatorType": "link",
+      "transferSize": 8562,
+      "encodedBodySize": 8262,
+      "decodedBodySize": 37236,
+      "duration": 349.79999999981374,
+      "startTime": 233.5,
+      "responseEnd": 583.2999999998137
+     },
+     {
+      "name": "http://127.0.0.1:4399/_astro/Base.astro_astro_type_script_index_0_lang.BMi2pQ9j.js",
+      "initiatorType": "script",
+      "transferSize": 18876,
+      "encodedBodySize": 18576,
+      "decodedBodySize": 52844,
+      "duration": 508.70000000018626,
+      "startTime": 235.3999999994412,
+      "responseEnd": 744.0999999996275
+     }
+    ],
+    "nav": {
+     "type": "navigate",
+     "domContentLoadedEventEnd": 1181.0999999996275,
+     "loadEventEnd": 1473.0999999996275,
+     "responseStart": 4.199999999254942,
+     "responseEnd": 172.79999999981374,
+     "transferSize": 4172
+    },
+    "canvasIdle": [
+     {
+      "ts": 1797431733544.7002,
+      "frameTs": 1797431733469.748,
+      "kind": "raf",
+      "dur": 62.799999999813735,
+      "putMs": 1.2000000001862645
+     },
+     {
+      "ts": 1797431733620.7002,
+      "kind": "resize-observer",
+      "dur": 74,
+      "putMs": 0
+     },
+     {
+      "ts": 1797431733867.4001,
+      "frameTs": 1797431733669.8,
+      "kind": "raf",
+      "dur": 60.90000000037253,
+      "putMs": 0.20000000018626451
+     },
+     {
+      "ts": 1797431733994.5,
+      "frameTs": 1797431733903.1,
+      "kind": "raf",
+      "dur": 45.59999999962747,
+      "putMs": 0
+     },
+     {
+      "ts": 1797431734177.3,
+      "frameTs": 1797431734119.8,
+      "kind": "raf",
+      "dur": 47.299999999813735,
+      "putMs": 0.10000000055879354
+     },
+     {
+      "ts": 1797431734387.8,
+      "frameTs": 1797431734336.3,
+      "kind": "raf",
+      "dur": 50.799999999813735,
+      "putMs": 0.10000000055879354
+     },
+     {
+      "ts": 1797431734589.7002,
+      "frameTs": 1797431734536.4001,
+      "kind": "raf",
+      "dur": 52.59999999962747,
+      "putMs": 0.599999999627471
+     }
+    ],
+    "connection": {
+     "effectiveType": "4g",
+     "rtt": 150,
+     "downlink": 1.65,
+     "saveData": false
+    },
+    "htmlAttrs": {
+     "theme": "light",
+     "notebook": "A"
+    },
+    "softNavSupported": true,
+    "networkRequests": [
+     {
+      "id": "25B40376C46ED45B8B07FF761BBB56A3",
+      "offset": 1797423660592.782,
+      "url": "http://127.0.0.1:4399/",
+      "method": "GET",
+      "type": "Document",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "other"
+      },
+      "startEpoch": 1797431732251.444,
+      "startMono": 8071658.662,
+      "priority": "VeryHigh",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "text/html",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8071817.322,
+      "responseEpoch": 1797431732409.466,
+      "responseEncodedLength": 263,
+      "responseTiming": {
+       "requestTime": 8071659.518999999,
+       "sendStart": 0.664,
+       "receiveHeadersEnd": 157.165
+      },
+      "finishMono": 8071831.21,
+      "finishEpoch": 1797431732423.9922,
+      "encodedDataLength": 4152,
+      "done": true
+     },
+     {
+      "id": "30019.2",
+      "offset": 1797423660593.97,
+      "url": "http://127.0.0.1:4399/_astro/lxgw-wenkai-regular-subset.DTQ5DogF.woff2",
+      "method": "GET",
+      "type": "Font",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 0
+      },
+      "startEpoch": 1797431732480.101,
+      "startMono": 8071886.131,
+      "priority": "High",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "font/woff2",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8073091.427999999,
+      "responseEpoch": 1797431732637.885,
+      "responseEncodedLength": 320,
+      "responseTiming": {
+       "requestTime": 8071889.441000001,
+       "sendStart": 0.155,
+       "receiveHeadersEnd": 154.474
+      },
+      "finishMono": 8073047.752,
+      "finishEpoch": 1797431733641.7222,
+      "encodedDataLength": 86104,
+      "done": true
+     },
+     {
+      "id": "30019.3",
+      "offset": 1797423660593.215,
+      "url": "http://127.0.0.1:4399/_astro/lxgw-wenkai-bold-subset.xAA9IKmh.woff2",
+      "method": "GET",
+      "type": "Font",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 0
+      },
+      "startEpoch": 1797431732483.143,
+      "startMono": 8071889.927999999,
+      "priority": "High",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "font/woff2",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8073105.94,
+      "responseEpoch": 1797431732644.053,
+      "responseEncodedLength": 320,
+      "responseTiming": {
+       "requestTime": 8071890.849,
+       "sendStart": 1.151,
+       "receiveHeadersEnd": 159.989
+      },
+      "finishMono": 8073055.175000001,
+      "finishEpoch": 1797431733648.3901,
+      "encodedDataLength": 86208,
+      "done": true
+     },
+     {
+      "id": "30019.4",
+      "offset": 1797423660592.78,
+      "url": "http://127.0.0.1:4399/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B5vfqcw4.js",
+      "method": "GET",
+      "type": "Script",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 62
+      },
+      "startEpoch": 1797431732484.3792,
+      "startMono": 8071891.598999999,
+      "priority": "High",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "text/javascript",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8072177.198,
+      "responseEpoch": 1797431732659.0322,
+      "responseEncodedLength": 354,
+      "responseTiming": {
+       "requestTime": 8071896.813999999,
+       "sendStart": 1.087,
+       "receiveHeadersEnd": 169.438
+      },
+      "finishMono": 8072175.364,
+      "finishEpoch": 1797431732768.144,
+      "encodedDataLength": 5107,
+      "done": true
+     },
+     {
+      "id": "30019.5",
+      "offset": 1797423660592.759,
+      "url": "http://127.0.0.1:4399/_astro/Base.BiMniV9U.css",
+      "method": "GET",
+      "type": "Stylesheet",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 62
+      },
+      "startEpoch": 1797431732484.545,
+      "startMono": 8071891.786,
+      "priority": "VeryHigh",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "text/css",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8072075.9969999995,
+      "responseEpoch": 1797431732665.7778,
+      "responseEncodedLength": 295,
+      "responseTiming": {
+       "requestTime": 8071897.156,
+       "sendStart": 0.65,
+       "receiveHeadersEnd": 175.863
+      },
+      "finishMono": 8072241.632,
+      "finishEpoch": 1797431732834.3909,
+      "encodedDataLength": 8575,
+      "done": true
+     },
+     {
+      "id": "30019.6",
+      "offset": 1797423660592.81,
+      "url": "http://127.0.0.1:4399/_astro/Base.astro_astro_type_script_index_0_lang.BMi2pQ9j.js",
+      "method": "GET",
+      "type": "Script",
+      "documentURL": "http://127.0.0.1:4399/",
+      "initiator": {
+       "type": "parser",
+       "url": "http://127.0.0.1:4399/",
+       "lineNumber": 62
+      },
+      "startEpoch": 1797431732486.489,
+      "startMono": 8071893.679,
+      "priority": "High",
+      "status": 200,
+      "statusText": "OK",
+      "mimeType": "text/javascript",
+      "fromDiskCache": false,
+      "fromPrefetchCache": false,
+      "fromServiceWorker": false,
+      "protocol": "http/1.1",
+      "responseMono": 8072426.38,
+      "responseEpoch": 1797431732673.697,
+      "responseEncodedLength": 354,
+      "responseTiming": {
+       "requestTime": 8071897.464,
+       "sendStart": 0.565,
+       "receiveHeadersEnd": 183.423
+      },
+      "finishMono": 8072402.515,
+      "finishEpoch": 1797431732995.325,
+      "encodedDataLength": 18955,
+      "done": true
+     }
+    ],
+    "afterSetupUrl": "http://127.0.0.1:4399/"
+   },
+   "raw": {
+    "rec": null,
+    "loaf": [
+     {
+      "ts": 1797431732497.1,
+      "startTime": 246,
+      "duration": 496.79999999981374,
+      "blockingDuration": 88.4,
+      "renderStart": 739.5999999996275,
+      "styleAndLayoutStart": 742.7999999998137,
+      "firstUIEventTimestamp": 0,
+      "scripts": [
+       {
+        "name": "script",
+        "entryType": "script",
+        "startTime": 249.19999999925494,
+        "duration": 5.7000000001862645,
+        "invoker": "http://127.0.0.1:4399/",
+        "invokerType": "classic-script",
+        "sourceURL": "http://127.0.0.1:4399/",
+        "sourceFunctionName": "",
+        "sourceCharPosition": 0,
+        "forcedStyleAndLayoutDuration": 0,
+        "pauseDuration": 0,
+        "window": "ref: <Window>",
+        "windowAttribution": "self"
+       },
+       {
+        "name": "script",
+        "entryType": "script",
+        "startTime": 255.69999999925494,
+        "duration": 7,
+        "invoker": "http://127.0.0.1:4399/",
+        "invokerType": "classic-script",
+        "sourceURL": "http://127.0.0.1:4399/",
+        "sourceFunctionName": "",
+        "sourceCharPosition": 0,
+        "forcedStyleAndLayoutDuration": 1.4,
+        "pauseDuration": 0,
+        "window": "ref: <Window>",
+        "windowAttribution": "self"
+       },
+       {
+        "name": "script",
+        "entryType": "script",
+        "startTime": 596.6999999992549,
+        "duration": 135.1000000005588,
+        "invoker": "http://127.0.0.1:4399/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B5vfqcw4.js",
+        "invokerType": "module-script",
+        "sourceURL": "http://127.0.0.1:4399/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B5vfqcw4.js",
+        "sourceFunctionName": "",
+        "sourceCharPosition": 0,
+        "forcedStyleAndLayoutDuration": 128.3,
+        "pauseDuration": 0,
+        "window": "ref: <Window>",
+        "windowAttribution": "self"
+       }
+      ]
+     },
+     {
+      "ts": 1797431733030.7002,
+      "startTime": 779.5999999996275,
+      "duration": 590.0999999996275,
+      "blockingDuration": 493.7,
+      "renderStart": 1228.7999999998137,
+      "styleAndLayoutStart": 1293.5999999996275,
+      "firstUIEventTimestamp": 0,
+      "scripts": [
+       {
+        "name": "script",
+        "entryType": "script",
+        "startTime": 780.0999999996275,
+        "duration": 392.70000000018626,
+        "invoker": "http://127.0.0.1:4399/_astro/Base.astro_astro_type_script_index_0_lang.BMi2pQ9j.js",
+        "invokerType": "module-script",
+        "sourceURL": "http://127.0.0.1:4399/_astro/Base.astro_astro_type_script_index_0_lang.BMi2pQ9j.js",
+        "sourceFunctionName": "",
+        "sourceCharPosition": 0,
+        "forcedStyleAndLayoutDuration": 42.8,
+        "pauseDuration": 0,
+        "window": "ref: <Window>",
+        "windowAttribution": "self"
+       }
+      ]
+     },
+     {
+      "ts": 1797431733683.3,
+      "startTime": 1432.199999999255,
+      "duration": 187.90000000037253,
+      "blockingDuration": 120.7,
+      "renderStart": 1548.2999999998137,
+      "styleAndLayoutStart": 1618.7999999998137,
+      "firstUIEventTimestamp": 0,
+      "scripts": [
+       {
+        "name": "script",
+        "entryType": "script",
+        "startTime": 1454.5999999996275,
+        "duration": 18.5,
+        "invoker": "DOMWindow.onload",
+        "invokerType": "event-listener",
+        "sourceURL": "http://127.0.0.1:4399/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B5vfqcw4.js",
+        "sourceFunctionName": "v",
+        "sourceCharPosition": 3254,
+        "forcedStyleAndLayoutDuration": 0,
+        "pauseDuration": 0,
+        "window": "ref: <Window>",
+        "windowAttribution": "self"
+       }
+      ]
+     },
+     {
+      "ts": 1797431733917.2002,
+      "startTime": 1666.0999999996275,
+      "duration": 78.09999999962747,
+      "blockingDuration": 0,
+      "renderStart": 1697.7999999998137,
+      "styleAndLayoutStart": 1744.0999999996275,
+      "firstUIEventTimestamp": 0,
+      "scripts": []
+     },
+     {
+      "ts": 1797431734029.7002,
+      "startTime": 1778.5999999996275,
+      "duration": 89.79999999981374,
+      "blockingDuration": 18.8,
+      "renderStart": 1867.3999999994412,
+      "styleAndLayoutStart": 1868.3999999994412,
+      "firstUIEventTimestamp": 0,
+      "scripts": [
+       {
+        "name": "script",
+        "entryType": "script",
+        "startTime": 1788.199999999255,
+        "duration": 67.90000000037253,
+        "invoker": "FontFaceSet.onloadingdone",
+        "invokerType": "event-listener",
+        "sourceURL": "http://127.0.0.1:4399/_astro/Base.astro_astro_type_script_index_0_lang.BMi2pQ9j.js",
+        "sourceFunctionName": "",
+        "sourceCharPosition": 38573,
+        "forcedStyleAndLayoutDuration": 1.1,
+        "pauseDuration": 0,
+        "window": "ref: <Window>",
+        "windowAttribution": "self"
+       }
+      ]
+     },
+     {
+      "ts": 1797431734123.8,
+      "startTime": 1872.699999999255,
+      "duration": 55,
+      "blockingDuration": 0,
+      "renderStart": 1878.8999999994412,
+      "styleAndLayoutStart": 1926.2999999998137,
+      "firstUIEventTimestamp": 0,
+      "scripts": []
+     },
+     {
+      "ts": 1797431734337,
+      "startTime": 2085.899999999441,
+      "duration": 50.90000000037253,
+      "blockingDuration": 0.9,
+      "renderStart": 2085.899999999441,
+      "styleAndLayoutStart": 2136.699999999255,
+      "firstUIEventTimestamp": 0,
+      "scripts": []
+     },
+     {
+      "ts": 1797431734536.9001,
+      "startTime": 2285.7999999998137,
+      "duration": 53.799999999813735,
+      "blockingDuration": 3.8,
+      "renderStart": 2285.7999999998137,
+      "styleAndLayoutStart": 2338.5999999996275,
+      "firstUIEventTimestamp": 0,
+      "scripts": []
+     }
+    ],
+    "layoutShifts": [],
+    "lcp": [
+     {
+      "ts": 1797431733039.1,
+      "startTime": 788,
+      "renderTime": 788,
+      "loadTime": 0,
+      "size": 2768,
+      "url": "",
+      "element": "P",
+      "navigationId": 353,
+      "id": ""
+     },
+     {
+      "ts": 1797431733699.1,
+      "startTime": 1448,
+      "renderTime": 1448,
+      "loadTime": 936.5,
+      "size": 43965,
+      "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANIAAADSCAYAAAA/mZ5CAAAQAElEQVR4ATTdBZhlxREF4KobD0nYOC",
+      "element": "DIV",
+      "navigationId": 353,
+      "id": ""
+     }
+    ],
+    "softNavs": [],
+    "canvas": [
+     {
+      "ts": 1797431733544.7002,
+      "frameTs": 1797431733469.748,
+      "kind": "raf",
+      "dur": 62.799999999813735,
+      "putMs": 1.2000000001862645
+     },
+     {
+      "ts": 1797431733620.7002,
+      "kind": "resize-observer",
+      "dur": 74,
+      "putMs": 0
+     },
+     {
+      "ts": 1797431733867.4001,
+      "frameTs": 1797431733669.8,
+      "kind": "raf",
+      "dur": 60.90000000037253,
+      "putMs": 0.20000000018626451
+     },
+     {
+      "ts": 1797431733994.5,
+      "frameTs": 1797431733903.1,
+      "kind": "raf",
+      "dur": 45.59999999962747,
+      "putMs": 0
+     },
+     {
+      "ts": 1797431734177.3,
+      "frameTs": 1797431734119.8,
+      "kind": "raf",
+      "dur": 47.299999999813735,
+      "putMs": 0.10000000055879354
+     },
+     {
+      "ts": 1797431734387.8,
+      "frameTs": 1797431734336.3,
+      "kind": "raf",
+      "dur": 50.799999999813735,
+      "putMs": 0.10000000055879354
+     },
+     {
+      "ts": 1797431734589.7002,
+      "frameTs": 1797431734536.4001,
+      "kind": "raf",
+      "dur": 52.59999999962747,
+      "putMs": 0.599999999627471
+     },
+     {
+      "ts": 1797431734785.1,
+      "frameTs": 1797431734736.4001,
+      "kind": "raf",
+      "dur": 48,
+      "putMs": 0.7999999998137355
+     }
+    ],
+    "detachedPuts": [
+     {
+      "ts": 1797431733107,
+      "dur": 3.2000000001862645
+     },
+     {
+      "ts": 1797431733306.1,
+      "dur": 2.1000000005587935
+     },
+     {
+      "ts": 1797431733415.2002,
+      "dur": 0
+     },
+     {
+      "ts": 1797431734098.2002,
+      "dur": 0
+     }
+    ],
+    "rafLong": [],
+    "canvasIdle": [
+     {
+      "ts": 1797431733544.7002,
+      "frameTs": 1797431733469.748,
+      "kind": "raf",
+      "dur": 62.799999999813735,
+      "putMs": 1.2000000001862645
+     },
+     {
+      "ts": 1797431733620.7002,
+      "kind": "resize-observer",
+      "dur": 74,
+      "putMs": 0
+     },
+     {
+      "ts": 1797431733867.4001,
+      "frameTs": 1797431733669.8,
+      "kind": "raf",
+      "dur": 60.90000000037253,
+      "putMs": 0.20000000018626451
+     },
+     {
+      "ts": 1797431733994.5,
+      "frameTs": 1797431733903.1,
+      "kind": "raf",
+      "dur": 45.59999999962747,
+      "putMs": 0
+     },
+     {
+      "ts": 1797431734177.3,
+      "frameTs": 1797431734119.8,
+      "kind": "raf",
+      "dur": 47.299999999813735,
+      "putMs": 0.10000000055879354
+     },
+     {
+      "ts": 1797431734387.8,
+      "frameTs": 1797431734336.3,
+      "kind": "raf",
+      "dur": 50.799999999813735,
+      "putMs": 0.10000000055879354
+     },
+     {
+      "ts": 1797431734589.7002,
+      "frameTs": 1797431734536.4001,
+      "kind": "raf",
+      "dur": 52.59999999962747,
+      "putMs": 0.599999999627471
+     },
+     {
+      "ts": 1797431734785.1,
+      "frameTs": 1797431734736.4001,
+      "kind": "raf",
+      "dur": 48,
+      "putMs": 0.7999999998137355
+     }
+    ],
+    "doc": {
+     "href": "http://127.0.0.1:4399/",
+     "title": "Hong",
+     "timeOrigin": 1797431732251.1,
+     "nav": {
+      "type": "navigate",
+      "startTime": 0,
+      "domContentLoadedEventEnd": 1181.0999999996275,
+      "loadEventEnd": 1473.0999999996275,
+      "responseStart": 4.199999999254942,
+      "responseEnd": 172.79999999981374
+     },
+     "supportedEntryTypes": [
+      "element",
+      "event",
+      "first-input",
+      "interaction-contentful-paint",
+      "largest-contentful-paint",
+      "layout-shift",
+      "long-animation-frame",
+      "longtask",
+      "mark",
+      "measure",
+      "navigation",
+      "paint",
+      "resource",
+      "soft-navigation",
+      "visibility-state"
+     ]
+    }
+   },
+   "summary": {
+    "ok": false,
+    "error": "cdpSession.send: Protocol error (Tracing.start): Tracing has already been started (possibly in another tab).\n    at startTrace (/home/hong/code/Site/tools/perf/measure.mjs:352:13)\n    at runSample (/home/hong/code/Site/tools/perf/measure.mjs:410:34)\n    at async worker (/home/hong/code/Site/tools/perf/measure.mjs:551:18)\n    at async main (/home/hong/code/Site/tools/perf/measure.mjs:578:5)",
+    "timedOut": false
+   }
+  }
+ ]
+}

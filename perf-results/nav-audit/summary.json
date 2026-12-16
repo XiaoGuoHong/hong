@@ -1,0 +1,47 @@
+{
+  "baseline": {
+    "passed": 0,
+    "total": 27,
+    "duplicateDestinations": [
+      "/",
+      "/about",
+      "/archive",
+      "/blog"
+    ],
+    "duplicateCases": 27,
+    "overlapCases": 9,
+    "reachabilityDeficits": 0
+  },
+  "nav-chrome": {
+    "passed": 27,
+    "total": 27,
+    "duplicateDestinations": [],
+    "duplicateCases": 0,
+    "overlapCases": 0,
+    "reachabilityDeficits": 0
+  },
+  "nav-tabs": {
+    "passed": 27,
+    "total": 27,
+    "duplicateDestinations": [],
+    "duplicateCases": 0,
+    "overlapCases": 0,
+    "reachabilityDeficits": 0
+  },
+  "nav-merged": {
+    "passed": 27,
+    "total": 27,
+    "duplicateDestinations": [],
+    "duplicateCases": 0,
+    "overlapCases": 0,
+    "reachabilityDeficits": 0
+  },
+  "final": {
+    "passed": 27,
+    "total": 27,
+    "duplicateDestinations": [],
+    "duplicateCases": 0,
+    "overlapCases": 0,
+    "reachabilityDeficits": 0
+  }
+}

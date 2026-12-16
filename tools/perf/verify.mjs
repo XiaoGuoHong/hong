@@ -82,19 +82,25 @@ function probeInstallFn() {
   const p = { active: false, frames: [], canvasDrawsVt: 0, canvasDrawsAll: 0, vtCount: 0, shifts: [], savedRefs: null };
   window.__vProbe = p;
   const isVt = () => { try { return document.documentElement.matches(':active-view-transition'); } catch { return false; } };
-  const proto = CanvasRenderingContext2D.prototype;
-  for (const name of ['clearRect', 'fillText', 'putImageData', 'drawImage']) {
-    const orig = proto[name];
-    if (!orig || orig.__vWrapped) continue;
-    const wrapped = function (...args) {
-      if (p.active && this && this.canvas && this.canvas.matches && this.canvas.matches('.desk-art, .paper-art')) {
-        p.canvasDrawsAll++;
-        if (isVt()) p.canvasDrawsVt++;
-      }
-      return orig.apply(this, args);
-    };
-    wrapped.__vWrapped = true;
-    proto[name] = wrapped;
+  const wrapProto = (proto, names) => {
+    if (!proto) return;
+    for (const name of names) {
+      const orig = proto[name];
+      if (!orig || orig.__vWrapped) continue;
+      const wrapped = function (...args) {
+        if (p.active && this && this.canvas && this.canvas.matches && this.canvas.matches('.desk-art')) {
+          p.canvasDrawsAll++;
+          if (isVt()) p.canvasDrawsVt++;
+        }
+        return orig.apply(this, args);
+      };
+      wrapped.__vWrapped = true;
+      proto[name] = wrapped;
+    }
+  };
+  wrapProto(CanvasRenderingContext2D.prototype, ['clearRect', 'fillText', 'putImageData', 'drawImage']);
+  for (const ctor of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) {
+    wrapProto(ctor && ctor.prototype, ['drawArrays', 'drawElements', 'clear']);
   }
   try {
     new PerformanceObserver((list) => { for (const e of list.getEntries()) if (p.active) p.shifts.push({ t: e.startTime, value: e.value }); }).observe({ type: 'layout-shift', buffered: false });
@@ -116,7 +122,7 @@ function probeInstallFn() {
   requestAnimationFrame(loop);
   p.start = () => {
     p.active = true; p.frames = []; p.canvasDrawsVt = 0; p.canvasDrawsAll = 0; p.vtCount = 0; p.shifts = [];
-    p.savedRefs = { header: document.querySelector('.topbar'), desk: document.querySelector('.desk-art'), pad: document.querySelector('.book-pad'), binding: document.querySelector('.binding'), sheet: document.querySelector('.sheet'), tabs: document.querySelector('.book-tabs'), paperArt: document.querySelector('.paper-art') };
+    p.savedRefs = { header: document.querySelector('.topbar'), desk: document.querySelector('.desk-art'), pad: document.querySelector('.book-pad'), binding: document.querySelector('.binding'), sheet: document.querySelector('.sheet'), tabs: document.querySelector('.book-tabs') };
   };
   p.stop = () => {
     p.active = false;
@@ -128,7 +134,6 @@ function probeInstallFn() {
       binding: !!r.binding && document.querySelector('.binding') === r.binding,
       sheet: !!r.sheet && document.querySelector('.sheet') === r.sheet,
       tabs: !!r.tabs && document.querySelector('.book-tabs') === r.tabs,
-      paperArt: !!r.paperArt && document.querySelector('.paper-art') === r.paperArt,
     };
     return { frames: p.frames, identity, canvasDrawsVt: p.canvasDrawsVt, canvasDrawsAll: p.canvasDrawsAll, vtCount: p.vtCount, shifts: p.shifts };
   };
@@ -178,7 +183,12 @@ function analyzeNavRuns(runs, requireHeaderVisible) {
 
 function geometryMeasureFn() {
   const rect = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { x: +r.x.toFixed(2), y: +r.y.toFixed(2), w: +r.width.toFixed(2), h: +r.height.toFixed(2), right: +r.right.toFixed(2), bottom: +r.bottom.toFixed(2) }; };
-  const tabs = [...document.querySelectorAll('.book-tabs a')].filter((a) => getComputedStyle(a).display !== 'none').map(rect);
+  const tabs = [...document.querySelectorAll('.book-tabs a, .book-tabs .book-tab')].filter((a) => {
+    const cs = getComputedStyle(a);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+    const r = a.getBoundingClientRect();
+    return r.width > 0 || r.height > 0;
+  }).map(rect);
   return {
     sheet: rect(document.querySelector('.sheet')),
     pad: rect(document.querySelector('.book-pad')),
@@ -258,16 +268,22 @@ function paginationInspectFn() {
 function flipProbeInstallFn() {
   window.__flip = { active: false, frames: [], work: [], loaf: [], canvasDraws: 0, start: 0, end: 0, done: false, detail: null };
   const isVt = () => false;
-  const proto = CanvasRenderingContext2D.prototype;
-  for (const name of ['clearRect', 'fillText', 'putImageData', 'drawImage']) {
-    const orig = proto[name];
-    if (!orig || orig.__fWrapped) continue;
-    const wrapped = function (...args) {
-      if (window.__flip.active && this && this.canvas && this.canvas.matches && this.canvas.matches('.desk-art, .paper-art')) window.__flip.canvasDraws++;
-      return orig.apply(this, args);
-    };
-    wrapped.__fWrapped = true;
-    proto[name] = wrapped;
+  const wrapProto = (proto, names) => {
+    if (!proto) return;
+    for (const name of names) {
+      const orig = proto[name];
+      if (!orig || orig.__fWrapped) continue;
+      const wrapped = function (...args) {
+        if (window.__flip.active && this && this.canvas && this.canvas.matches && this.canvas.matches('.desk-art')) window.__flip.canvasDraws++;
+        return orig.apply(this, args);
+      };
+      wrapped.__fWrapped = true;
+      proto[name] = wrapped;
+    }
+  };
+  wrapProto(CanvasRenderingContext2D.prototype, ['clearRect', 'fillText', 'putImageData', 'drawImage']);
+  for (const ctor of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) {
+    wrapProto(ctor && ctor.prototype, ['drawArrays', 'drawElements', 'clear']);
   }
   const origRaf = window.requestAnimationFrame.bind(window);
   window.requestAnimationFrame = (cb) => origRaf((ts) => {
@@ -520,7 +536,7 @@ async function main() {
       const da = analyzeNavRuns(druns, true);
       results.nav.desktop = da;
       const dmax = Math.max(da.maxSheetDev, da.maxContentDev, da.maxPadDev, da.maxHeaderDev);
-      check('nav desktop persists shell DOM', da.identityAll, da.badIdentity.join(',') || '7/7 persistent');
+      check('nav desktop persists shell DOM', da.identityAll, da.badIdentity.join(',') || '6/6 persistent');
       check('nav desktop paper and content rect stable', dmax <= 0.5, 'sheetDev=' + da.maxSheetDev + ' contentDev=' + da.maxContentDev + ' padDev=' + da.maxPadDev + ' headerDev=' + da.maxHeaderDev);
       check('nav desktop no flicker frames', da.vtFrames > 0 && da.headerVisibleAll && da.contentMissing === 0 && da.shifts === 0 && dmax <= 0.5, 'vtFrames=' + da.vtFrames + ' headerVisible=' + da.headerVisibleAll + ' contentMissing=' + da.contentMissing + ' shifts=' + da.shifts);
       check('nav desktop no canvas redraw during transition', da.canvasVt === 0, 'canvasDrawsVt=' + da.canvasVt);
@@ -790,7 +806,7 @@ async function main() {
         check('flip drag cancel returns to same page', dragCancelOk, JSON.stringify(cancelState));
         check('flip frame cadence p95 (60fps budget vs idle cadence)', raw.frames >= 8 && p95Interval != null && p95Interval <= 35 && meanInterval <= 22 && maxInterval <= 60 && raw.indicator.trim() === '2 / 2', 'p95=' + p95Interval + 'ms mean=' + meanInterval + 'ms max=' + maxInterval + 'ms frames=' + raw.frames + ' idleP95=' + idleP95 + 'ms');
         check('flip main-thread frame work and long tasks', workP95 <= 16.7 && loafMax <= 50, 'workP95=' + workP95 + 'ms workMax=' + workMax + 'ms loafCount=' + raw.loaf.length + ' loafMax=' + loafMax + 'ms');
-        check('flip no desk/paper canvas redraw', raw.canvasDraws === 0, 'canvasDraws=' + raw.canvasDraws);
+        check('flip no desk canvas redraw', raw.canvasDraws === 0, 'canvasDraws=' + raw.canvasDraws);
         check('flip probe no runtime errors', ferr.length === 0 && raw.cur === '1', ferr.join(' | ').slice(0, 200));
         await fctx.close();
       }

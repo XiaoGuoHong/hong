@@ -1,0 +1,2132 @@
+{
+  "thresholds": {
+    "frameBudgetMs": 16.666666666666668,
+    "p50IntervalMsMax": 17.5,
+    "p95IntervalMsMax": 33.5,
+    "p99IntervalMsMax": 50.5,
+    "droppedFrameRateVs60Max": 0.25,
+    "workP95MsMax": 16.7,
+    "loafMaxMsMax": 50,
+    "heapSlopeMBPerMinMax": 1,
+    "baselineCanvasPixels": {
+      "desktop-slow": 19360,
+      "mobile-slow": 20874,
+      "desktop-dpr2": 19360
+    }
+  },
+  "variants": {
+    "baseline": {
+      "label": "baseline",
+      "profiles": {
+        "desktop-slow": {
+          "summary": {
+            "frameCount": 3016,
+            "durationSec": 60.27,
+            "meanIntervalMs": 19.97,
+            "p50IntervalMs": 16.7,
+            "p95IntervalMs": 33.4,
+            "p99IntervalMs": 33.4,
+            "maxIntervalMs": 50.1,
+            "minIntervalMs": 16.5,
+            "effectiveFps": 50.07,
+            "droppedFramesVs60": 598,
+            "droppedFrameRateVs60": 0.1655,
+            "over16_7Rate": 0.4776,
+            "over25Rate": 0.1944,
+            "over33Rate": 0.0401,
+            "over50Rate": 0.0003,
+            "workCount": 3016,
+            "workP50Ms": 0,
+            "workP95Ms": 28.8,
+            "workP99Ms": 33.1,
+            "workMaxMs": 41.3,
+            "opsCount": 188648,
+            "opsPerFrame": 62.57,
+            "opsTotalMs": 1033.8,
+            "opsMaxMs": 4.2,
+            "opsByKind": {
+              "2d:putImageData": {
+                "count": 295,
+                "totalMs": 65.1,
+                "maxMs": 1.4
+              },
+              "2d:clearRect": {
+                "count": 295,
+                "totalMs": 16.1,
+                "maxMs": 1.5
+              },
+              "2d:fillText": {
+                "count": 188058,
+                "totalMs": 952.6,
+                "maxMs": 4.2
+              }
+            },
+            "loafCount": 1,
+            "loafMaxMs": 52,
+            "loafMaxBlockingMs": 0,
+            "loafTotalMs": 52,
+            "longTaskCount": 8,
+            "longTaskMaxMs": 60,
+            "vtOps": 0,
+            "cpuMeanPercent": 23.73,
+            "cpuPeakPercent": 30.06,
+            "scriptMeanPercent": 15.08,
+            "heapStartMB": 4.074,
+            "heapEndMB": 4.423,
+            "heapPeakMB": 4.47,
+            "heapDeltaMB": 0.349,
+            "heapSlopeMBPerMin": 0.349,
+            "nodesStart": 474,
+            "nodesEnd": 474,
+            "errors": 0,
+            "screenshot": "perf-results/light/shots/baseline-desktop-slow.png"
+          },
+          "effectInfo": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": true,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 176,
+              "height": 110,
+              "clientWidth": 1440,
+              "clientHeight": 900,
+              "backingScaleX": 0.122,
+              "backingScaleY": 0.122
+            },
+            "gl": null,
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "acceptance": {
+            "checks": {
+              "p50": true,
+              "p95": true,
+              "p99": true,
+              "droppedFrames": true,
+              "mainThreadFrameWork": false,
+              "longAnimationFrames": false,
+              "memoryGrowth": true,
+              "clarity": true
+            },
+            "pass": false
+          },
+          "updatesPerSec": 4.9,
+          "canvasPixels": 19360,
+          "drawCalls": 295
+        },
+        "mobile-slow": {
+          "summary": {
+            "frameCount": 3042,
+            "durationSec": 60.25,
+            "meanIntervalMs": 19.81,
+            "p50IntervalMs": 16.7,
+            "p95IntervalMs": 50,
+            "p99IntervalMs": 50,
+            "maxIntervalMs": 66.7,
+            "minIntervalMs": 16.5,
+            "effectiveFps": 50.49,
+            "droppedFramesVs60": 573,
+            "droppedFrameRateVs60": 0.1586,
+            "over16_7Rate": 0.4206,
+            "over25Rate": 0.0993,
+            "over33Rate": 0.0894,
+            "over50Rate": 0.0039,
+            "workCount": 3042,
+            "workP50Ms": 0,
+            "workP95Ms": 44,
+            "workP99Ms": 49.8,
+            "workMaxMs": 60.5,
+            "opsCount": 167384,
+            "opsPerFrame": 55.042,
+            "opsTotalMs": 1501.2,
+            "opsMaxMs": 2.9,
+            "opsByKind": {
+              "2d:putImageData": {
+                "count": 295,
+                "totalMs": 90.4,
+                "maxMs": 2
+              },
+              "2d:clearRect": {
+                "count": 295,
+                "totalMs": 15,
+                "maxMs": 1.3
+              },
+              "2d:fillText": {
+                "count": 166794,
+                "totalMs": 1395.8,
+                "maxMs": 2.9
+              }
+            },
+            "loafCount": 38,
+            "loafMaxMs": 60.6,
+            "loafMaxBlockingMs": 10.6,
+            "loafTotalMs": 2028.9,
+            "longTaskCount": 263,
+            "longTaskMaxMs": 73,
+            "vtOps": 0,
+            "cpuMeanPercent": 31.79,
+            "cpuPeakPercent": 37.53,
+            "scriptMeanPercent": 22.92,
+            "heapStartMB": 3.204,
+            "heapEndMB": 3.528,
+            "heapPeakMB": 4.33,
+            "heapDeltaMB": 0.324,
+            "heapSlopeMBPerMin": 0.324,
+            "nodesStart": 474,
+            "nodesEnd": 474,
+            "errors": 0,
+            "screenshot": "perf-results/light/shots/baseline-mobile-slow.png"
+          },
+          "effectInfo": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": true,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 98,
+              "height": 213,
+              "clientWidth": 390,
+              "clientHeight": 844,
+              "backingScaleX": 0.251,
+              "backingScaleY": 0.252
+            },
+            "gl": null,
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "acceptance": {
+            "checks": {
+              "p50": true,
+              "p95": false,
+              "p99": true,
+              "droppedFrames": true,
+              "mainThreadFrameWork": false,
+              "longAnimationFrames": false,
+              "memoryGrowth": true,
+              "clarity": true
+            },
+            "pass": false
+          },
+          "updatesPerSec": 4.9,
+          "canvasPixels": 20874,
+          "drawCalls": 295
+        }
+      },
+      "behavior": {
+        "hiddenTab": {
+          "active": {
+            "frames": 39,
+            "ops": 2135,
+            "opsMs": 2.6,
+            "rafCallbacks": 39,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "hidden": {
+            "frames": 42,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "resumed": {
+            "frames": 40,
+            "ops": 1708,
+            "opsMs": 2.3,
+            "rafCallbacks": 40,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "offscreen": {
+            "frames": 41,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "restored": {
+            "frames": 39,
+            "ops": 1830,
+            "opsMs": 2.5,
+            "rafCallbacks": 39,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "errors": []
+        },
+        "reducedMotion": {
+          "paused": {
+            "frames": 44,
+            "ops": 2135,
+            "opsMs": 2.6,
+            "rafCallbacks": 44,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "motionTitle": "播放渐变",
+          "errors": []
+        },
+        "darkTheme": {
+          "info": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": true,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 176,
+              "height": 110,
+              "clientWidth": 1440,
+              "clientHeight": 900,
+              "backingScaleX": 0.122,
+              "backingScaleY": 0.122
+            },
+            "gl": null,
+            "opacity": "0.26",
+            "overflowX": 0,
+            "theme": "dark",
+            "reducedMotion": false
+          },
+          "sample": {
+            "frames": 27,
+            "ops": 1593,
+            "opsMs": 1.6,
+            "rafCallbacks": 27,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "errors": []
+        },
+        "resize": {
+          "before": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": true,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 176,
+              "height": 110,
+              "clientWidth": 1440,
+              "clientHeight": 900,
+              "backingScaleX": 0.122,
+              "backingScaleY": 0.122
+            },
+            "gl": null,
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "mid": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": true,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 176,
+              "height": 124,
+              "clientWidth": 1000,
+              "clientHeight": 700,
+              "backingScaleX": 0.176,
+              "backingScaleY": 0.177
+            },
+            "gl": null,
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "midSample": {
+            "frames": 31,
+            "ops": 1038,
+            "opsMs": 1.4,
+            "rafCallbacks": 31,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "after": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": true,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 98,
+              "height": 213,
+              "clientWidth": 390,
+              "clientHeight": 844,
+              "backingScaleX": 0.251,
+              "backingScaleY": 0.252
+            },
+            "gl": null,
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "afterSample": {
+            "frames": 30,
+            "ops": 1091,
+            "opsMs": 1.3,
+            "rafCallbacks": 30,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "errors": []
+        },
+        "transition": {
+          "vtOps": 0,
+          "ops": 6577,
+          "opsMs": 7.3,
+          "loafCount": 1,
+          "loafMaxMs": 92.8,
+          "errors": []
+        }
+      }
+    },
+    "light-2d": {
+      "label": "light-2d",
+      "profiles": {
+        "desktop-slow": {
+          "summary": {
+            "frameCount": 2957,
+            "durationSec": 60.23,
+            "meanIntervalMs": 20.36,
+            "p50IntervalMs": 16.7,
+            "p95IntervalMs": 33.4,
+            "p99IntervalMs": 33.4,
+            "maxIntervalMs": 33.5,
+            "minIntervalMs": 16.5,
+            "effectiveFps": 49.1,
+            "droppedFramesVs60": 656,
+            "droppedFrameRateVs60": 0.1816,
+            "over16_7Rate": 0.4865,
+            "over25Rate": 0.2219,
+            "over33Rate": 0.0524,
+            "over50Rate": 0,
+            "workCount": 2957,
+            "workP50Ms": 3,
+            "workP95Ms": 4.1,
+            "workP99Ms": 4.6,
+            "workMaxMs": 5.9,
+            "opsCount": 2957,
+            "opsPerFrame": 1,
+            "opsTotalMs": 484.3,
+            "opsMaxMs": 1.4,
+            "opsByKind": {
+              "2d:putImageData": {
+                "count": 2957,
+                "totalMs": 484.3,
+                "maxMs": 1.4
+              }
+            },
+            "loafCount": 0,
+            "loafMaxMs": 0,
+            "loafMaxBlockingMs": 0,
+            "loafTotalMs": 0,
+            "longTaskCount": 0,
+            "longTaskMaxMs": 0,
+            "vtOps": 0,
+            "cpuMeanPercent": 24.88,
+            "cpuPeakPercent": 26.1,
+            "scriptMeanPercent": 15.74,
+            "heapStartMB": 1.774,
+            "heapEndMB": 1.495,
+            "heapPeakMB": 2.18,
+            "heapDeltaMB": -0.279,
+            "heapSlopeMBPerMin": -0.279,
+            "nodesStart": 471,
+            "nodesEnd": 454,
+            "errors": 0,
+            "screenshot": "perf-results/light/shots/light-2d-desktop-slow.png"
+          },
+          "effectInfo": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": false,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 97,
+              "height": 61,
+              "clientWidth": 1440,
+              "clientHeight": 900,
+              "backingScaleX": 0.067,
+              "backingScaleY": 0.068
+            },
+            "gl": null,
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "acceptance": {
+            "checks": {
+              "p50": true,
+              "p95": true,
+              "p99": true,
+              "droppedFrames": true,
+              "mainThreadFrameWork": true,
+              "longAnimationFrames": true,
+              "memoryGrowth": true,
+              "clarity": false
+            },
+            "pass": false
+          },
+          "updatesPerSec": 49.1,
+          "canvasPixels": 5917,
+          "drawCalls": 2957
+        },
+        "mobile-slow": {
+          "summary": {
+            "frameCount": 3615,
+            "durationSec": 60.25,
+            "meanIntervalMs": 16.67,
+            "p50IntervalMs": 16.7,
+            "p95IntervalMs": 16.7,
+            "p99IntervalMs": 16.8,
+            "maxIntervalMs": 16.8,
+            "minIntervalMs": 16.5,
+            "effectiveFps": 60,
+            "droppedFramesVs60": 0,
+            "droppedFrameRateVs60": 0,
+            "over16_7Rate": 0.3373,
+            "over25Rate": 0,
+            "over33Rate": 0,
+            "over50Rate": 0,
+            "workCount": 3615,
+            "workP50Ms": 4.2,
+            "workP95Ms": 5.5,
+            "workP99Ms": 6.3,
+            "workMaxMs": 13.5,
+            "opsCount": 3615,
+            "opsPerFrame": 1,
+            "opsTotalMs": 939.9,
+            "opsMaxMs": 2.5,
+            "opsByKind": {
+              "2d:putImageData": {
+                "count": 3615,
+                "totalMs": 939.9,
+                "maxMs": 2.5
+              }
+            },
+            "loafCount": 0,
+            "loafMaxMs": 0,
+            "loafMaxBlockingMs": 0,
+            "loafTotalMs": 0,
+            "longTaskCount": 0,
+            "longTaskMaxMs": 0,
+            "vtOps": 0,
+            "cpuMeanPercent": 41.98,
+            "cpuPeakPercent": 50.31,
+            "scriptMeanPercent": 26.49,
+            "heapStartMB": 1.765,
+            "heapEndMB": 1.658,
+            "heapPeakMB": 2.21,
+            "heapDeltaMB": -0.107,
+            "heapSlopeMBPerMin": -0.107,
+            "nodesStart": 470,
+            "nodesEnd": 453,
+            "errors": 0,
+            "screenshot": "perf-results/light/shots/light-2d-mobile-slow.png"
+          },
+          "effectInfo": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": false,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 52,
+              "height": 113,
+              "clientWidth": 390,
+              "clientHeight": 844,
+              "backingScaleX": 0.133,
+              "backingScaleY": 0.134
+            },
+            "gl": null,
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "acceptance": {
+            "checks": {
+              "p50": true,
+              "p95": true,
+              "p99": true,
+              "droppedFrames": true,
+              "mainThreadFrameWork": true,
+              "longAnimationFrames": true,
+              "memoryGrowth": true,
+              "clarity": false
+            },
+            "pass": false
+          },
+          "updatesPerSec": 60,
+          "canvasPixels": 5876,
+          "drawCalls": 3615
+        }
+      },
+      "behavior": {
+        "hiddenTab": {
+          "active": {
+            "frames": 36,
+            "ops": 36,
+            "opsMs": 2.9,
+            "rafCallbacks": 36,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "hidden": {
+            "frames": 42,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "resumed": {
+            "frames": 31,
+            "ops": 31,
+            "opsMs": 1.1,
+            "rafCallbacks": 31,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "offscreen": {
+            "frames": 42,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "restored": {
+            "frames": 34,
+            "ops": 34,
+            "opsMs": 1.9,
+            "rafCallbacks": 34,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "errors": []
+        },
+        "reducedMotion": {
+          "paused": {
+            "frames": 48,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "motionTitle": "播放渐变",
+          "errors": []
+        },
+        "darkTheme": {
+          "info": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": false,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 97,
+              "height": 61,
+              "clientWidth": 1440,
+              "clientHeight": 900,
+              "backingScaleX": 0.067,
+              "backingScaleY": 0.068
+            },
+            "gl": null,
+            "opacity": "0.26",
+            "overflowX": 0,
+            "theme": "dark",
+            "reducedMotion": false
+          },
+          "sample": {
+            "frames": 20,
+            "ops": 20,
+            "opsMs": 1,
+            "rafCallbacks": 20,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "errors": []
+        },
+        "resize": {
+          "before": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": false,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 97,
+              "height": 61,
+              "clientWidth": 1440,
+              "clientHeight": 900,
+              "backingScaleX": 0.067,
+              "backingScaleY": 0.068
+            },
+            "gl": null,
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "mid": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": false,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 92,
+              "height": 65,
+              "clientWidth": 1000,
+              "clientHeight": 700,
+              "backingScaleX": 0.092,
+              "backingScaleY": 0.093
+            },
+            "gl": null,
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "midSample": {
+            "frames": 30,
+            "ops": 30,
+            "opsMs": 1.1,
+            "rafCallbacks": 30,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "after": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": false,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 52,
+              "height": 113,
+              "clientWidth": 390,
+              "clientHeight": 844,
+              "backingScaleX": 0.133,
+              "backingScaleY": 0.134
+            },
+            "gl": null,
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "afterSample": {
+            "frames": 30,
+            "ops": 30,
+            "opsMs": 0.8,
+            "rafCallbacks": 30,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "errors": []
+        },
+        "transition": {
+          "vtOps": 0,
+          "ops": 28,
+          "opsMs": 1.5,
+          "loafCount": 2,
+          "loafMaxMs": 80,
+          "errors": []
+        }
+      }
+    },
+    "light-gl": {
+      "label": "light-gl",
+      "profiles": {
+        "desktop-slow": {
+          "summary": {
+            "frameCount": 2885,
+            "durationSec": 60.26,
+            "meanIntervalMs": 20.89,
+            "p50IntervalMs": 16.7,
+            "p95IntervalMs": 33.4,
+            "p99IntervalMs": 33.4,
+            "maxIntervalMs": 50,
+            "minIntervalMs": 16.5,
+            "effectiveFps": 47.87,
+            "droppedFramesVs60": 731,
+            "droppedFrameRateVs60": 0.2022,
+            "over16_7Rate": 0.5191,
+            "over25Rate": 0.2531,
+            "over33Rate": 0.0583,
+            "over50Rate": 0,
+            "workCount": 2885,
+            "workP50Ms": 0.1,
+            "workP95Ms": 0.8,
+            "workP99Ms": 1,
+            "workMaxMs": 2.1,
+            "opsCount": 2885,
+            "opsPerFrame": 1,
+            "opsTotalMs": 345,
+            "opsMaxMs": 2,
+            "opsByKind": {
+              "gl:drawArrays": {
+                "count": 2885,
+                "totalMs": 345,
+                "maxMs": 2
+              }
+            },
+            "loafCount": 0,
+            "loafMaxMs": 0,
+            "loafMaxBlockingMs": 0,
+            "loafTotalMs": 0,
+            "longTaskCount": 0,
+            "longTaskMaxMs": 0,
+            "vtOps": 0,
+            "cpuMeanPercent": 21.33,
+            "cpuPeakPercent": 26.17,
+            "scriptMeanPercent": 1.49,
+            "heapStartMB": 2.283,
+            "heapEndMB": 1.405,
+            "heapPeakMB": 2.3,
+            "heapDeltaMB": -0.878,
+            "heapSlopeMBPerMin": -0.878,
+            "nodesStart": 471,
+            "nodesEnd": 454,
+            "errors": 0,
+            "screenshot": "perf-results/light/shots/light-gl-desktop-slow.png"
+          },
+          "effectInfo": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": false,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 200,
+              "height": 125,
+              "clientWidth": 1440,
+              "clientHeight": 900,
+              "backingScaleX": 0.139,
+              "backingScaleY": 0.139
+            },
+            "gl": {
+              "drawingBufferWidth": 200,
+              "drawingBufferHeight": 125,
+              "renderer": "WebKit WebGL",
+              "vendor": "WebKit"
+            },
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "acceptance": {
+            "checks": {
+              "p50": true,
+              "p95": true,
+              "p99": true,
+              "droppedFrames": true,
+              "mainThreadFrameWork": true,
+              "longAnimationFrames": true,
+              "memoryGrowth": true,
+              "clarity": true
+            },
+            "pass": true
+          },
+          "updatesPerSec": 47.9,
+          "canvasPixels": 25000,
+          "drawCalls": 2885
+        },
+        "mobile-slow": {
+          "summary": {
+            "frameCount": 3618,
+            "durationSec": 60.3,
+            "meanIntervalMs": 16.67,
+            "p50IntervalMs": 16.7,
+            "p95IntervalMs": 16.7,
+            "p99IntervalMs": 16.8,
+            "maxIntervalMs": 16.8,
+            "minIntervalMs": 16.5,
+            "effectiveFps": 60,
+            "droppedFramesVs60": 0,
+            "droppedFrameRateVs60": 0,
+            "over16_7Rate": 0.3392,
+            "over25Rate": 0,
+            "over33Rate": 0,
+            "over50Rate": 0,
+            "workCount": 3618,
+            "workP50Ms": 0.1,
+            "workP95Ms": 1,
+            "workP99Ms": 1.4,
+            "workMaxMs": 2.3,
+            "opsCount": 3618,
+            "opsPerFrame": 1,
+            "opsTotalMs": 521.9,
+            "opsMaxMs": 1.9,
+            "opsByKind": {
+              "gl:drawArrays": {
+                "count": 3618,
+                "totalMs": 521.9,
+                "maxMs": 1.9
+              }
+            },
+            "loafCount": 0,
+            "loafMaxMs": 0,
+            "loafMaxBlockingMs": 0,
+            "loafTotalMs": 0,
+            "longTaskCount": 0,
+            "longTaskMaxMs": 0,
+            "vtOps": 0,
+            "cpuMeanPercent": 32.28,
+            "cpuPeakPercent": 42.06,
+            "scriptMeanPercent": 2.4,
+            "heapStartMB": 2.25,
+            "heapEndMB": 1.644,
+            "heapPeakMB": 2.33,
+            "heapDeltaMB": -0.606,
+            "heapSlopeMBPerMin": -0.606,
+            "nodesStart": 470,
+            "nodesEnd": 453,
+            "errors": 0,
+            "screenshot": "perf-results/light/shots/light-gl-mobile-slow.png"
+          },
+          "effectInfo": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": false,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 107,
+              "height": 233,
+              "clientWidth": 390,
+              "clientHeight": 844,
+              "backingScaleX": 0.274,
+              "backingScaleY": 0.276
+            },
+            "gl": {
+              "drawingBufferWidth": 107,
+              "drawingBufferHeight": 233,
+              "renderer": "WebKit WebGL",
+              "vendor": "WebKit"
+            },
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "acceptance": {
+            "checks": {
+              "p50": true,
+              "p95": true,
+              "p99": true,
+              "droppedFrames": true,
+              "mainThreadFrameWork": true,
+              "longAnimationFrames": true,
+              "memoryGrowth": true,
+              "clarity": true
+            },
+            "pass": true
+          },
+          "updatesPerSec": 60,
+          "canvasPixels": 24931,
+          "drawCalls": 3618
+        }
+      },
+      "behavior": {
+        "hiddenTab": {
+          "active": {
+            "frames": 34,
+            "ops": 34,
+            "opsMs": 1.3,
+            "rafCallbacks": 34,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "hidden": {
+            "frames": 43,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "resumed": {
+            "frames": 34,
+            "ops": 34,
+            "opsMs": 1.3,
+            "rafCallbacks": 34,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "offscreen": {
+            "frames": 42,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "restored": {
+            "frames": 35,
+            "ops": 35,
+            "opsMs": 0.7,
+            "rafCallbacks": 35,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "errors": []
+        },
+        "reducedMotion": {
+          "paused": {
+            "frames": 48,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "motionTitle": "播放渐变",
+          "errors": []
+        },
+        "darkTheme": {
+          "info": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": false,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 200,
+              "height": 125,
+              "clientWidth": 1440,
+              "clientHeight": 900,
+              "backingScaleX": 0.139,
+              "backingScaleY": 0.139
+            },
+            "gl": {
+              "drawingBufferWidth": 200,
+              "drawingBufferHeight": 125,
+              "renderer": "WebKit WebGL",
+              "vendor": "WebKit"
+            },
+            "opacity": "0.26",
+            "overflowX": 0,
+            "theme": "dark",
+            "reducedMotion": false
+          },
+          "sample": {
+            "frames": 17,
+            "ops": 17,
+            "opsMs": 0.8,
+            "rafCallbacks": 17,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "errors": []
+        },
+        "resize": {
+          "before": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": false,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 200,
+              "height": 125,
+              "clientWidth": 1440,
+              "clientHeight": 900,
+              "backingScaleX": 0.139,
+              "backingScaleY": 0.139
+            },
+            "gl": {
+              "drawingBufferWidth": 200,
+              "drawingBufferHeight": 125,
+              "renderer": "WebKit WebGL",
+              "vendor": "WebKit"
+            },
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "mid": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": false,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 189,
+              "height": 132,
+              "clientWidth": 1000,
+              "clientHeight": 700,
+              "backingScaleX": 0.189,
+              "backingScaleY": 0.189
+            },
+            "gl": {
+              "drawingBufferWidth": 189,
+              "drawingBufferHeight": 132,
+              "renderer": "WebKit WebGL",
+              "vendor": "WebKit"
+            },
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "midSample": {
+            "frames": 31,
+            "ops": 31,
+            "opsMs": 0.8,
+            "rafCallbacks": 31,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "after": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": false,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 107,
+              "height": 233,
+              "clientWidth": 390,
+              "clientHeight": 844,
+              "backingScaleX": 0.274,
+              "backingScaleY": 0.276
+            },
+            "gl": {
+              "drawingBufferWidth": 107,
+              "drawingBufferHeight": 233,
+              "renderer": "WebKit WebGL",
+              "vendor": "WebKit"
+            },
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "afterSample": {
+            "frames": 30,
+            "ops": 30,
+            "opsMs": 0.9,
+            "rafCallbacks": 30,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "errors": []
+        },
+        "transition": {
+          "vtOps": 0,
+          "ops": 27,
+          "opsMs": 0.6,
+          "loafCount": 1,
+          "loafMaxMs": 92,
+          "errors": []
+        }
+      }
+    },
+    "light-css": {
+      "label": "light-css",
+      "profiles": {
+        "desktop-slow": {
+          "summary": {
+            "frameCount": 2262,
+            "durationSec": 60.27,
+            "meanIntervalMs": 26.65,
+            "p50IntervalMs": 33.3,
+            "p95IntervalMs": 33.4,
+            "p99IntervalMs": 50,
+            "maxIntervalMs": 100,
+            "minIntervalMs": 16.5,
+            "effectiveFps": 37.53,
+            "droppedFramesVs60": 1354,
+            "droppedFrameRateVs60": 0.3746,
+            "over16_7Rate": 0.7271,
+            "over25Rate": 0.5679,
+            "over33Rate": 0.1544,
+            "over50Rate": 0.0044,
+            "workCount": 0,
+            "workP50Ms": null,
+            "workP95Ms": null,
+            "workP99Ms": null,
+            "workMaxMs": null,
+            "opsCount": 0,
+            "opsPerFrame": 0,
+            "opsTotalMs": 0,
+            "opsMaxMs": 0,
+            "opsByKind": {},
+            "loafCount": 14,
+            "loafMaxMs": 97.2,
+            "loafMaxBlockingMs": 0,
+            "loafTotalMs": 855.5,
+            "longTaskCount": 0,
+            "longTaskMaxMs": 0,
+            "vtOps": 0,
+            "cpuMeanPercent": 6.78,
+            "cpuPeakPercent": 12.33,
+            "scriptMeanPercent": 0.61,
+            "heapStartMB": 2.295,
+            "heapEndMB": 1.144,
+            "heapPeakMB": 2.31,
+            "heapDeltaMB": -1.151,
+            "heapSlopeMBPerMin": -1.151,
+            "nodesStart": 480,
+            "nodesEnd": 463,
+            "errors": 0,
+            "screenshot": "perf-results/light/shots/light-css-desktop-slow.png"
+          },
+          "effectInfo": {
+            "deskTag": "DIV",
+            "deskClass": "desk-art desk-art--css",
+            "paperArt": false,
+            "cssAnimations": [
+              {
+                "name": "desk-drift-a",
+                "playState": "running"
+              },
+              {
+                "name": "desk-drift-b",
+                "playState": "running"
+              },
+              {
+                "name": "desk-pulse-c",
+                "playState": "running"
+              }
+            ],
+            "canvas": null,
+            "gl": null,
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "acceptance": {
+            "checks": {
+              "p50": false,
+              "p95": true,
+              "p99": true,
+              "droppedFrames": false,
+              "mainThreadFrameWork": true,
+              "longAnimationFrames": false,
+              "memoryGrowth": true,
+              "clarity": true
+            },
+            "pass": false
+          },
+          "updatesPerSec": 0,
+          "canvasPixels": null,
+          "drawCalls": 0
+        },
+        "mobile-slow": {
+          "summary": {
+            "frameCount": 3616,
+            "durationSec": 60.26,
+            "meanIntervalMs": 16.67,
+            "p50IntervalMs": 16.7,
+            "p95IntervalMs": 16.8,
+            "p99IntervalMs": 16.8,
+            "maxIntervalMs": 16.8,
+            "minIntervalMs": 16.5,
+            "effectiveFps": 60,
+            "droppedFramesVs60": 0,
+            "droppedFrameRateVs60": 0,
+            "over16_7Rate": 0.3494,
+            "over25Rate": 0,
+            "over33Rate": 0,
+            "over50Rate": 0,
+            "workCount": 0,
+            "workP50Ms": null,
+            "workP95Ms": null,
+            "workP99Ms": null,
+            "workMaxMs": null,
+            "opsCount": 0,
+            "opsPerFrame": 0,
+            "opsTotalMs": 0,
+            "opsMaxMs": 0,
+            "opsByKind": {},
+            "loafCount": 0,
+            "loafMaxMs": 0,
+            "loafMaxBlockingMs": 0,
+            "loafTotalMs": 0,
+            "longTaskCount": 0,
+            "longTaskMaxMs": 0,
+            "vtOps": 0,
+            "cpuMeanPercent": 14.13,
+            "cpuPeakPercent": 17.56,
+            "scriptMeanPercent": 1.2,
+            "heapStartMB": 2.29,
+            "heapEndMB": 1.212,
+            "heapPeakMB": 2.33,
+            "heapDeltaMB": -1.078,
+            "heapSlopeMBPerMin": -1.078,
+            "nodesStart": 479,
+            "nodesEnd": 462,
+            "errors": 0,
+            "screenshot": "perf-results/light/shots/light-css-mobile-slow.png"
+          },
+          "effectInfo": {
+            "deskTag": "DIV",
+            "deskClass": "desk-art desk-art--css",
+            "paperArt": false,
+            "cssAnimations": [
+              {
+                "name": "desk-drift-a",
+                "playState": "running"
+              },
+              {
+                "name": "desk-drift-b",
+                "playState": "running"
+              },
+              {
+                "name": "desk-pulse-c",
+                "playState": "running"
+              }
+            ],
+            "canvas": null,
+            "gl": null,
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "acceptance": {
+            "checks": {
+              "p50": true,
+              "p95": true,
+              "p99": true,
+              "droppedFrames": true,
+              "mainThreadFrameWork": true,
+              "longAnimationFrames": true,
+              "memoryGrowth": true,
+              "clarity": true
+            },
+            "pass": true
+          },
+          "updatesPerSec": 0,
+          "canvasPixels": null,
+          "drawCalls": 0
+        }
+      },
+      "behavior": {
+        "hiddenTab": {
+          "active": {
+            "frames": 30,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [
+                {
+                  "name": "desk-drift-a",
+                  "state": "running"
+                },
+                {
+                  "name": "desk-drift-b",
+                  "state": "running"
+                },
+                {
+                  "name": "desk-pulse-c",
+                  "state": "running"
+                }
+              ],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "hidden": {
+            "frames": 42,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [
+                {
+                  "name": "desk-drift-a",
+                  "state": "paused"
+                },
+                {
+                  "name": "desk-drift-b",
+                  "state": "paused"
+                },
+                {
+                  "name": "desk-pulse-c",
+                  "state": "paused"
+                }
+              ],
+              "deskPausedAttr": "",
+              "deskInlinePlayState": ""
+            }
+          },
+          "resumed": {
+            "frames": 30,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [
+                {
+                  "name": "desk-drift-a",
+                  "state": "running"
+                },
+                {
+                  "name": "desk-drift-b",
+                  "state": "running"
+                },
+                {
+                  "name": "desk-pulse-c",
+                  "state": "running"
+                }
+              ],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "offscreen": {
+            "frames": 42,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [
+                {
+                  "name": "desk-drift-a",
+                  "state": "paused"
+                },
+                {
+                  "name": "desk-drift-b",
+                  "state": "paused"
+                },
+                {
+                  "name": "desk-pulse-c",
+                  "state": "paused"
+                }
+              ],
+              "deskPausedAttr": "",
+              "deskInlinePlayState": ""
+            }
+          },
+          "restored": {
+            "frames": 30,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [
+                {
+                  "name": "desk-drift-a",
+                  "state": "running"
+                },
+                {
+                  "name": "desk-drift-b",
+                  "state": "running"
+                },
+                {
+                  "name": "desk-pulse-c",
+                  "state": "running"
+                }
+              ],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "errors": []
+        },
+        "reducedMotion": {
+          "paused": {
+            "frames": 49,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": "",
+              "deskInlinePlayState": ""
+            }
+          },
+          "motionTitle": "播放渐变",
+          "errors": []
+        },
+        "darkTheme": {
+          "info": {
+            "deskTag": "DIV",
+            "deskClass": "desk-art desk-art--css",
+            "paperArt": false,
+            "cssAnimations": [
+              {
+                "name": "desk-drift-a",
+                "playState": "running"
+              },
+              {
+                "name": "desk-drift-b",
+                "playState": "running"
+              },
+              {
+                "name": "desk-pulse-c",
+                "playState": "running"
+              }
+            ],
+            "canvas": null,
+            "gl": null,
+            "opacity": "0.26",
+            "overflowX": 0,
+            "theme": "dark",
+            "reducedMotion": false
+          },
+          "sample": {
+            "frames": 14,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [
+                {
+                  "name": "desk-drift-a",
+                  "state": "running"
+                },
+                {
+                  "name": "desk-drift-b",
+                  "state": "running"
+                },
+                {
+                  "name": "desk-pulse-c",
+                  "state": "running"
+                }
+              ],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "errors": []
+        },
+        "resize": {
+          "before": {
+            "deskTag": "DIV",
+            "deskClass": "desk-art desk-art--css",
+            "paperArt": false,
+            "cssAnimations": [
+              {
+                "name": "desk-drift-a",
+                "playState": "running"
+              },
+              {
+                "name": "desk-drift-b",
+                "playState": "running"
+              },
+              {
+                "name": "desk-pulse-c",
+                "playState": "running"
+              }
+            ],
+            "canvas": null,
+            "gl": null,
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "mid": {
+            "deskTag": "DIV",
+            "deskClass": "desk-art desk-art--css",
+            "paperArt": false,
+            "cssAnimations": [
+              {
+                "name": "desk-drift-a",
+                "playState": "running"
+              },
+              {
+                "name": "desk-drift-b",
+                "playState": "running"
+              },
+              {
+                "name": "desk-pulse-c",
+                "playState": "running"
+              }
+            ],
+            "canvas": null,
+            "gl": null,
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "midSample": {
+            "frames": 30,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [
+                {
+                  "name": "desk-drift-a",
+                  "state": "running"
+                },
+                {
+                  "name": "desk-drift-b",
+                  "state": "running"
+                },
+                {
+                  "name": "desk-pulse-c",
+                  "state": "running"
+                }
+              ],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "after": {
+            "deskTag": "DIV",
+            "deskClass": "desk-art desk-art--css",
+            "paperArt": false,
+            "cssAnimations": [
+              {
+                "name": "desk-drift-a",
+                "playState": "running"
+              },
+              {
+                "name": "desk-drift-b",
+                "playState": "running"
+              },
+              {
+                "name": "desk-pulse-c",
+                "playState": "running"
+              }
+            ],
+            "canvas": null,
+            "gl": null,
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "afterSample": {
+            "frames": 30,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [
+                {
+                  "name": "desk-drift-a",
+                  "state": "running"
+                },
+                {
+                  "name": "desk-drift-b",
+                  "state": "running"
+                },
+                {
+                  "name": "desk-pulse-c",
+                  "state": "running"
+                }
+              ],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "errors": []
+        },
+        "transition": {
+          "vtOps": 0,
+          "ops": 0,
+          "opsMs": 0,
+          "loafCount": 1,
+          "loafMaxMs": 94,
+          "errors": []
+        }
+      }
+    },
+    "final": {
+      "label": "final-production",
+      "profiles": {
+        "desktop-slow": {
+          "summary": {
+            "frameCount": 2909,
+            "durationSec": 60.24,
+            "meanIntervalMs": 20.71,
+            "p50IntervalMs": 16.7,
+            "p95IntervalMs": 33.4,
+            "p99IntervalMs": 33.4,
+            "maxIntervalMs": 50.1,
+            "minIntervalMs": 16.5,
+            "effectiveFps": 48.29,
+            "droppedFramesVs60": 705,
+            "droppedFrameRateVs60": 0.1951,
+            "over16_7Rate": 0.4928,
+            "over25Rate": 0.2404,
+            "over33Rate": 0.0585,
+            "over50Rate": 0.0007,
+            "workCount": 2909,
+            "workP50Ms": 0.1,
+            "workP95Ms": 0.7,
+            "workP99Ms": 0.9,
+            "workMaxMs": 2.7,
+            "opsCount": 2909,
+            "opsPerFrame": 1,
+            "opsTotalMs": 313.4,
+            "opsMaxMs": 1.4,
+            "opsByKind": {
+              "gl:drawArrays": {
+                "count": 2909,
+                "totalMs": 313.4,
+                "maxMs": 1.4
+              }
+            },
+            "loafCount": 0,
+            "loafMaxMs": 0,
+            "loafMaxBlockingMs": 0,
+            "loafTotalMs": 0,
+            "longTaskCount": 0,
+            "longTaskMaxMs": 0,
+            "vtOps": 0,
+            "cpuMeanPercent": 20.94,
+            "cpuPeakPercent": 23.36,
+            "scriptMeanPercent": 1.43,
+            "heapStartMB": 2.302,
+            "heapEndMB": 1.403,
+            "heapPeakMB": 2.3,
+            "heapDeltaMB": -0.899,
+            "heapSlopeMBPerMin": -0.899,
+            "nodesStart": 471,
+            "nodesEnd": 454,
+            "errors": 0,
+            "screenshot": "perf-results/light/shots/final-desktop-slow.png"
+          },
+          "effectInfo": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": false,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 200,
+              "height": 125,
+              "clientWidth": 1440,
+              "clientHeight": 900,
+              "backingScaleX": 0.139,
+              "backingScaleY": 0.139
+            },
+            "gl": {
+              "drawingBufferWidth": 200,
+              "drawingBufferHeight": 125,
+              "renderer": "WebKit WebGL",
+              "vendor": "WebKit"
+            },
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "acceptance": {
+            "checks": {
+              "p50": true,
+              "p95": true,
+              "p99": true,
+              "droppedFrames": true,
+              "mainThreadFrameWork": true,
+              "longAnimationFrames": true,
+              "memoryGrowth": true,
+              "clarity": true
+            },
+            "pass": true
+          },
+          "updatesPerSec": 48.3,
+          "canvasPixels": 25000,
+          "drawCalls": 2909
+        },
+        "mobile-slow": {
+          "summary": {
+            "frameCount": 3616,
+            "durationSec": 60.28,
+            "meanIntervalMs": 16.67,
+            "p50IntervalMs": 16.7,
+            "p95IntervalMs": 16.7,
+            "p99IntervalMs": 16.8,
+            "maxIntervalMs": 33.3,
+            "minIntervalMs": 16.5,
+            "effectiveFps": 59.99,
+            "droppedFramesVs60": 1,
+            "droppedFrameRateVs60": 0.0003,
+            "over16_7Rate": 0.3552,
+            "over25Rate": 0.0003,
+            "over33Rate": 0,
+            "over50Rate": 0,
+            "workCount": 3616,
+            "workP50Ms": 0.1,
+            "workP95Ms": 0.9,
+            "workP99Ms": 1.4,
+            "workMaxMs": 13,
+            "opsCount": 3616,
+            "opsPerFrame": 1,
+            "opsTotalMs": 442.6,
+            "opsMaxMs": 13,
+            "opsByKind": {
+              "gl:drawArrays": {
+                "count": 3616,
+                "totalMs": 442.6,
+                "maxMs": 13
+              }
+            },
+            "loafCount": 0,
+            "loafMaxMs": 0,
+            "loafMaxBlockingMs": 0,
+            "loafTotalMs": 0,
+            "longTaskCount": 0,
+            "longTaskMaxMs": 0,
+            "vtOps": 0,
+            "cpuMeanPercent": 31.71,
+            "cpuPeakPercent": 65.27,
+            "scriptMeanPercent": 2.08,
+            "heapStartMB": 1.753,
+            "heapEndMB": 1.639,
+            "heapPeakMB": 2.21,
+            "heapDeltaMB": -0.114,
+            "heapSlopeMBPerMin": -0.114,
+            "nodesStart": 470,
+            "nodesEnd": 453,
+            "errors": 0,
+            "screenshot": "perf-results/light/shots/final-mobile-slow.png"
+          },
+          "effectInfo": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": false,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 107,
+              "height": 233,
+              "clientWidth": 390,
+              "clientHeight": 844,
+              "backingScaleX": 0.274,
+              "backingScaleY": 0.276
+            },
+            "gl": {
+              "drawingBufferWidth": 107,
+              "drawingBufferHeight": 233,
+              "renderer": "WebKit WebGL",
+              "vendor": "WebKit"
+            },
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "acceptance": {
+            "checks": {
+              "p50": true,
+              "p95": true,
+              "p99": true,
+              "droppedFrames": true,
+              "mainThreadFrameWork": true,
+              "longAnimationFrames": true,
+              "memoryGrowth": true,
+              "clarity": true
+            },
+            "pass": true
+          },
+          "updatesPerSec": 60,
+          "canvasPixels": 24931,
+          "drawCalls": 3616
+        }
+      },
+      "behavior": {
+        "hiddenTab": {
+          "active": {
+            "frames": 38,
+            "ops": 38,
+            "opsMs": 1.5,
+            "rafCallbacks": 38,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "hidden": {
+            "frames": 42,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "resumed": {
+            "frames": 38,
+            "ops": 38,
+            "opsMs": 1.4,
+            "rafCallbacks": 38,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "offscreen": {
+            "frames": 42,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "restored": {
+            "frames": 40,
+            "ops": 40,
+            "opsMs": 1.7,
+            "rafCallbacks": 40,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "errors": []
+        },
+        "reducedMotion": {
+          "paused": {
+            "frames": 49,
+            "ops": 0,
+            "opsMs": 0,
+            "rafCallbacks": 0,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "motionTitle": "播放渐变",
+          "errors": []
+        },
+        "darkTheme": {
+          "info": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": false,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 200,
+              "height": 125,
+              "clientWidth": 1440,
+              "clientHeight": 900,
+              "backingScaleX": 0.139,
+              "backingScaleY": 0.139
+            },
+            "gl": {
+              "drawingBufferWidth": 200,
+              "drawingBufferHeight": 125,
+              "renderer": "WebKit WebGL",
+              "vendor": "WebKit"
+            },
+            "opacity": "0.26",
+            "overflowX": 0,
+            "theme": "dark",
+            "reducedMotion": false
+          },
+          "sample": {
+            "frames": 20,
+            "ops": 20,
+            "opsMs": 0.4,
+            "rafCallbacks": 20,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "errors": []
+        },
+        "resize": {
+          "before": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": false,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 200,
+              "height": 125,
+              "clientWidth": 1440,
+              "clientHeight": 900,
+              "backingScaleX": 0.139,
+              "backingScaleY": 0.139
+            },
+            "gl": {
+              "drawingBufferWidth": 200,
+              "drawingBufferHeight": 125,
+              "renderer": "WebKit WebGL",
+              "vendor": "WebKit"
+            },
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "mid": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": false,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 189,
+              "height": 132,
+              "clientWidth": 1000,
+              "clientHeight": 700,
+              "backingScaleX": 0.189,
+              "backingScaleY": 0.189
+            },
+            "gl": {
+              "drawingBufferWidth": 189,
+              "drawingBufferHeight": 132,
+              "renderer": "WebKit WebGL",
+              "vendor": "WebKit"
+            },
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "midSample": {
+            "frames": 30,
+            "ops": 30,
+            "opsMs": 1.1,
+            "rafCallbacks": 30,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "after": {
+            "deskTag": "CANVAS",
+            "deskClass": "desk-art",
+            "paperArt": false,
+            "cssAnimations": [],
+            "canvas": {
+              "width": 107,
+              "height": 233,
+              "clientWidth": 390,
+              "clientHeight": 844,
+              "backingScaleX": 0.274,
+              "backingScaleY": 0.276
+            },
+            "gl": {
+              "drawingBufferWidth": 107,
+              "drawingBufferHeight": 233,
+              "renderer": "WebKit WebGL",
+              "vendor": "WebKit"
+            },
+            "opacity": "1",
+            "overflowX": 0,
+            "theme": "light",
+            "reducedMotion": false
+          },
+          "afterSample": {
+            "frames": 30,
+            "ops": 30,
+            "opsMs": 0.6,
+            "rafCallbacks": 30,
+            "state": {
+              "cssAnimations": [],
+              "deskPausedAttr": null,
+              "deskInlinePlayState": ""
+            }
+          },
+          "errors": []
+        },
+        "transition": {
+          "vtOps": 0,
+          "ops": 27,
+          "opsMs": 1,
+          "loafCount": 1,
+          "loafMaxMs": 87.5,
+          "errors": []
+        }
+      }
+    }
+  }
+}

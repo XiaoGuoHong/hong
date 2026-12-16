@@ -1,0 +1,7 @@
+[light-bench] final profile=desktop-slow curveSec=60
+[light-bench] final desktop-slow p50=16.7 p95=33.4 p99=33.4 drop=0.1951 workP95=0.7 loaf=0 cpu=20.94% heapDelta=-0.899MB
+[light-bench] final profile=mobile-slow curveSec=60
+[light-bench] final mobile-slow p50=16.7 p95=16.7 p99=16.8 drop=0.0003 workP95=0.9 loaf=0 cpu=31.71% heapDelta=-0.114MB
+[light-bench] final behavior profile=desktop-slow
+[light-bench] behavior hiddenActiveOps=38 hiddenOps=0 offscreenOps=0 transitionVtOps=0
+[light-bench] wrote /home/hong/code/Site/perf-results/light/final.json

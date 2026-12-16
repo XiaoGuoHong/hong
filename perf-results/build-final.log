@@ -1,0 +1,32 @@
+23:15:36 [content] Syncing content
+23:15:36 [WARN] [glob-loader] No files found matching "**/*.md" in directory "src/content/projects"
+23:15:36 [content] Synced content
+23:15:36 [types] Generated 606ms
+23:15:36 [build] output: "static"
+23:15:36 [build] mode: "static"
+23:15:36 [build] directory: /home/hong/code/Site/dist/
+23:15:36 [build] Collecting build info...
+23:15:36 [build] ✓ Completed in 650ms.
+23:15:36 [build] Building static entrypoints...
+23:15:37 [vite] ✓ built in 264ms
+23:15:37 [vite] ✓ built in 63ms
+23:15:37 [build] Rearranging server assets...
+
+ generating static routes 
+23:15:37 [WARN] [content] The collection "projects" does not exist or is empty. Please check your content config file for errors.
+23:15:37   ├─ /404.html (+24ms) 
+23:15:37   ├─ /about/index.html (+8ms) 
+23:15:37   ├─ /archive/index.html (+5ms) 
+23:15:37   ├─ /blog/example/index.html (+5ms) 
+23:15:37   ├─ /blog/index.html (+5ms) 
+23:15:37   ├─ /projects/index.html23:15:37 [WARN] [content] The collection "projects" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+23:15:37   ├─ /rss.xml (+3ms) 
+23:15:37   ├─ /search/index.html (+5ms) 
+23:15:37   ├─ /tags/index.html (+4ms) 
+23:15:37   ├─ /index.html (+4ms) 
+23:15:37 ✓ Completed in 94ms.
+
+23:15:37 [build] ✓ Completed in 467ms.
+23:15:37 [build] 9 page(s) built in 1.12s
+23:15:37 [build] Complete!

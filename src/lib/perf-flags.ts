@@ -43,3 +43,11 @@ export const useCanvasCache = hasFlag('canvas-cache');
 export const useCanvasDeferStart = useCanvasPause || useCanvasCache;
 export const useCanvasExclude = hasFlag('canvas-exclude');
 export const useCanvasLight = hasFlag('canvas-light');
+
+const navToken = perfTokens.find((token) => ['nav-chrome', 'nav-tabs', 'nav-merged'].includes(token));
+export type NavScheme = 'chrome' | 'tabs' | 'merged';
+export const navScheme: NavScheme = (navToken ? navToken.slice(4) : 'chrome') as NavScheme;
+
+export type LightEngine = '2d' | 'gl' | 'css';
+export const lightEngine: LightEngine = hasFlag('light-css') ? 'css' : hasFlag('light-gl') ? 'gl' : '2d';
+export const useCssLight = lightEngine === 'css';

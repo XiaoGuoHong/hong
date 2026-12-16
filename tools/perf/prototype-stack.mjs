@@ -6,8 +6,9 @@ export const FOUNDATION_TOKENS = [
   'font-subset',
   'font-preload',
   'canvas-cache',
-  'canvas-light',
   'prefetch-none',
+  'light-gl',
+  'nav-chrome',
 ];
 
 export const PREVIEW_TOKENS = [

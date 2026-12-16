@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
 import Footer from './Footer.astro';
 import { isoDate, monthDay, yearOf } from '../lib/format';
+import { bookmarkTabs, homeShortcuts, navItems } from '../lib/nav';
+import { navScheme, useCssLight } from '../lib/perf-flags';
 import { normalizedPath, pageUrl } from '../lib/paths';
 import { useCustomVt, vtScope } from '../lib/perf-flags';
 import '../styles/notebook.css';
@@ -15,46 +17,77 @@ const posts = (await getCollection('blog')).sort(
 const latest = posts[0];
 const year = latest ? yearOf(latest.data.date) : new Date().getFullYear();
 const current = posts.findIndex((post) => path === `/blog/${post.id}`);
-const tabs = [
-  ['封面', ''],
-  ['笔记', 'blog'],
-  ['归档', 'archive'],
-  ['关于', 'about'],
-];
-// Use real site destinations until there are five recent notes.
-const shortcuts = [
-  { href: 'archive', title: '文章归档', icon: 'archive' },
-  { href: 'tags', title: '标签索引', icon: 'tag' },
-  { href: 'projects', title: '个人作品', icon: 'works' },
-  { href: 'about', title: '关于 Hong', icon: 'person' },
-  { href: 'search', title: '站内搜索', icon: 'search' },
-] as const;
 const entries = [
   ...posts.slice(0, 5).map((post) => ({
     href: `blog/${post.id}`,
     title: post.data.title,
     date: post.data.date,
   })),
-  ...shortcuts,
+  ...homeShortcuts,
 ].slice(0, 5);
 ---
 
 <div class="notebook">
-  <canvas class="desk-art" transition:persist="desk-art" aria-hidden="true"></canvas>
+  {
+    useCssLight ? (
+      <div class="desk-art desk-art--css" transition:persist="desk-art" aria-hidden="true">
+        <span class="desk-glow desk-glow--a"></span>
+        <span class="desk-glow desk-glow--b"></span>
+        <span class="desk-glow desk-glow--c"></span>
+        <span class="desk-glow desk-glow--d"></span>
+      </div>
+    ) : (
+      <canvas class="desk-art" transition:persist="desk-art" aria-hidden="true"></canvas>
+    )
+  }
   <div class="book-spread">
     <div class="book-pad" transition:persist="book-shell" data-home={home ? '' : undefined}>
       <div class="binding" aria-hidden="true"><span>Writing Pad</span></div>
-      <div class="sheet">
-        <canvas class="paper-art" aria-hidden="true"></canvas>
-      </div>
-      <nav class="book-tabs" aria-label="笔记本导航">
-        {tabs.map(([name, href]) => (
-          <a
-            href={pageUrl(href)}
-            aria-current={path === `/${href}` || (href === 'blog' && current >= 0) ? 'page' : undefined}
-          >{name}</a>
-        ))}
-      </nav>
+      <div class="sheet"></div>
+      {
+        navScheme === 'tabs' ? (
+          <nav class="book-tabs book-tabs--primary" aria-label="站点导航">
+            {navItems.map((item) => {
+              const active = item.current(path);
+              return (
+                <a
+                  class:list={['book-tab', `book-tab--${item.tint}`]}
+                  href={pageUrl(item.href)}
+                  data-nav-id={item.id}
+                  aria-current={active ? 'page' : undefined}
+                >{item.tabLabel}</a>
+              );
+            })}
+          </nav>
+        ) : navScheme === 'merged' ? (
+          <div class="book-tabs book-tabs--responsive">
+            <div class="book-tabs__decor" aria-hidden="true">
+              {bookmarkTabs.map((item) => (
+                <span class:list={['book-tab', `book-tab--${item.tint}`]}>{item.tabLabel}</span>
+              ))}
+            </div>
+            <nav class="book-tabs__links" aria-label="站点导航">
+              {navItems.map((item) => {
+                const active = item.current(path);
+                return (
+                  <a
+                    class:list={['book-tab', `book-tab--${item.tint}`]}
+                    href={pageUrl(item.href)}
+                    data-nav-id={item.id}
+                    aria-current={active ? 'page' : undefined}
+                  >{item.tabLabel}</a>
+                );
+              })}
+            </nav>
+          </div>
+        ) : (
+          <div class="book-tabs book-tabs--decor" aria-hidden="true">
+            {bookmarkTabs.map((item) => (
+              <span class:list={['book-tab', `book-tab--${item.tint}`]}>{item.tabLabel}</span>
+            ))}
+          </div>
+        )
+      }
       <div class="page-indicator" aria-live="polite">1 / 1</div>
       <button class="turn-zone turn-zone--prev" type="button" data-turn="prev" aria-label="上一页" tabindex="-1"></button>
       <button class="turn-zone turn-zone--next" type="button" data-turn="next" aria-label="下一页" tabindex="-1"></button>
@@ -82,10 +115,9 @@ const entries = [
       ) : (
         <div class="column" data-flow>
           <slot />
-          {current >= 0 && (
+          {current >= 0 && (current > 0 || current + 1 < posts.length) && (
             <nav class="book-turn" aria-label="翻阅文章">
               {current > 0 && <a href={pageUrl(`blog/${posts[current - 1].id}`)}>←　上一篇</a>}
-              <a href={pageUrl('blog')}>目录</a>
               {current + 1 < posts.length && <a href={pageUrl(`blog/${posts[current + 1].id}`)}>下一篇　→</a>}
             </nav>
           )}

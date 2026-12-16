@@ -1,0 +1,34 @@
+22:21:51 [content] Syncing content
+22:21:51 [content] Astro config changed
+22:21:51 [content] Clearing content store
+22:21:51 [WARN] [glob-loader] No files found matching "**/*.md" in directory "src/content/projects"
+22:21:51 [content] Synced content
+22:21:51 [types] Generated 663ms
+22:21:51 [build] output: "static"
+22:21:51 [build] mode: "static"
+22:21:51 [build] directory: /home/hong/code/Site/dist/
+22:21:51 [build] Collecting build info...
+22:21:51 [build] ✓ Completed in 708ms.
+22:21:51 [build] Building static entrypoints...
+22:21:51 [vite] ✓ built in 285ms
+22:21:51 [vite] ✓ built in 67ms
+22:21:51 [build] Rearranging server assets...
+
+ generating static routes 
+22:21:51 [WARN] [content] The collection "projects" does not exist or is empty. Please check your content config file for errors.
+22:21:51   ├─ /404.html (+24ms) 
+22:21:51   ├─ /about/index.html (+6ms) 
+22:21:51   ├─ /archive/index.html (+7ms) 
+22:21:51   ├─ /blog/example/index.html (+6ms) 
+22:21:51   ├─ /blog/index.html (+5ms) 
+22:21:51   ├─ /projects/index.html22:21:51 [WARN] [content] The collection "projects" does not exist or is empty. Please check your content config file for errors.
+ (+4ms) 
+22:21:51   ├─ /rss.xml (+3ms) 
+22:21:51   ├─ /search/index.html (+5ms) 
+22:21:51   ├─ /tags/index.html (+4ms) 
+22:21:51   ├─ /index.html (+5ms) 
+22:21:51 ✓ Completed in 97ms.
+
+22:21:51 [build] ✓ Completed in 497ms.
+22:21:51 [build] 9 page(s) built in 1.21s
+22:21:51 [build] Complete!

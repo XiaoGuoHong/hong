@@ -1,7 +1,7 @@
 import { initContent, getController } from './paginate';
 import { initTurn, setupTurn, warmTurn } from './turn';
 import { initNotebook, pausePainting, refreshPainting, setPaintingMotion } from './notebook';
-import { navItems } from '../lib/nav';
+import { navItems, utilityNav } from '../lib/nav';
 import { normalizedPath } from '../lib/paths';
 
 const root = document.documentElement;
@@ -86,32 +86,17 @@ function bindHeader() {
 
 function syncRoute() {
   const path = normalizedPath(location.pathname);
-  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.topbar__nav a'));
-  for (const item of navItems) {
+  const items = [
+    ...navItems,
+    ...utilityNav.filter((item): item is Extract<(typeof utilityNav)[number], { current: (value: string) => boolean }> => 'current' in item),
+  ];
+  for (const item of items) {
     const active = item.current(path);
-    for (const link of links) {
-      let linkPath = '';
-      try {
-        linkPath = normalizedPath(new URL(link.href).pathname);
-      } catch {}
-      const basePath = item.href ? '/' + item.href.replace(/^\/+/, '') : '/';
-      if (linkPath !== basePath) continue;
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(`a[data-nav-id="${item.id}"]`)) {
       link.classList.toggle('is-active', active);
       if (active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
-  }
-  const tabs = Array.from(document.querySelectorAll<HTMLAnchorElement>('.book-tabs a'));
-  for (const tab of tabs) {
-    let tabPath = '';
-    try {
-      tabPath = normalizedPath(new URL(tab.href).pathname);
-    } catch {}
-    const active =
-      tabPath === path ||
-      (tabPath !== '/' && (path === tabPath || path.startsWith(tabPath + '/')));
-    if (active) tab.setAttribute('aria-current', 'page');
-    else tab.removeAttribute('aria-current');
   }
   const pad = document.querySelector<HTMLElement>('.book-pad');
   if (pad) {
@@ -197,6 +182,7 @@ function boot() {
   if (booted) return;
   booted = true;
   initNotebook();
+  setPaintingMotion(motion);
   initTurn();
   bindHeader();
   syncTheme();

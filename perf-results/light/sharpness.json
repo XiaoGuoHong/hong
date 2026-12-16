@@ -1,0 +1,130 @@
+[
+  {
+    "file": "perf-results/light/shots/baseline-desktop-slow.png",
+    "css_size": [
+      1440,
+      900
+    ],
+    "crop_px": [
+      684,
+      346
+    ],
+    "laplacian_mean_abs": 0.003056,
+    "laplacian_variance": 0.00061498,
+    "gradient_mean_abs": 0.000775,
+    "luma_mean": 0.2041,
+    "luma_std": 0.1637
+  },
+  {
+    "file": "perf-results/light/shots/baseline-desktop-dpr2.png",
+    "css_size": [
+      1440,
+      900
+    ],
+    "crop_px": [
+      684,
+      346
+    ],
+    "laplacian_mean_abs": 0.003681,
+    "laplacian_variance": 0.00036724,
+    "gradient_mean_abs": 0.001156,
+    "luma_mean": 0.2162,
+    "luma_std": 0.1254
+  },
+  {
+    "file": "perf-results/light/shots/light-2d-desktop-slow.png",
+    "css_size": [
+      1440,
+      900
+    ],
+    "crop_px": [
+      684,
+      346
+    ],
+    "laplacian_mean_abs": 0.003134,
+    "laplacian_variance": 0.00033713,
+    "gradient_mean_abs": 0.000728,
+    "luma_mean": 0.2585,
+    "luma_std": 0.1419
+  },
+  {
+    "file": "perf-results/light/shots/light-2d-desktop-dpr2.png",
+    "css_size": [
+      1440,
+      900
+    ],
+    "crop_px": [
+      684,
+      346
+    ],
+    "laplacian_mean_abs": 0.003671,
+    "laplacian_variance": 0.00038055,
+    "gradient_mean_abs": 0.001168,
+    "luma_mean": 0.2135,
+    "luma_std": 0.1274
+  },
+  {
+    "file": "perf-results/light/shots/light-gl-desktop-slow.png",
+    "css_size": [
+      1440,
+      900
+    ],
+    "crop_px": [
+      684,
+      346
+    ],
+    "laplacian_mean_abs": 0.003124,
+    "laplacian_variance": 0.00033686,
+    "gradient_mean_abs": 0.000748,
+    "luma_mean": 0.2592,
+    "luma_std": 0.1446
+  },
+  {
+    "file": "perf-results/light/shots/light-gl-desktop-dpr2.png",
+    "css_size": [
+      1440,
+      900
+    ],
+    "crop_px": [
+      684,
+      346
+    ],
+    "laplacian_mean_abs": 0.003655,
+    "laplacian_variance": 0.00038834,
+    "gradient_mean_abs": 0.001226,
+    "luma_mean": 0.2138,
+    "luma_std": 0.1292
+  },
+  {
+    "file": "perf-results/light/shots/light-css-desktop-slow.png",
+    "css_size": [
+      1440,
+      900
+    ],
+    "crop_px": [
+      684,
+      346
+    ],
+    "laplacian_mean_abs": 0.016173,
+    "laplacian_variance": 0.00036758,
+    "gradient_mean_abs": 0.003996,
+    "luma_mean": 0.1214,
+    "luma_std": 0.0161
+  },
+  {
+    "file": "perf-results/light/shots/light-css-desktop-dpr2.png",
+    "css_size": [
+      1440,
+      900
+    ],
+    "crop_px": [
+      684,
+      346
+    ],
+    "laplacian_mean_abs": 0.003427,
+    "laplacian_variance": 5.608e-05,
+    "gradient_mean_abs": 0.000779,
+    "luma_mean": 0.1231,
+    "luma_std": 0.0196
+  }
+]

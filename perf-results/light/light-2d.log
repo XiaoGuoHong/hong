@@ -1,0 +1,7 @@
+[light-bench] light-2d profile=desktop-slow curveSec=60
+[light-bench] light-2d desktop-slow p50=16.7 p95=33.4 p99=33.4 drop=0.1816 workP95=4.1 loaf=0 cpu=24.88% heapDelta=-0.279MB
+[light-bench] light-2d profile=mobile-slow curveSec=60
+[light-bench] light-2d mobile-slow p50=16.7 p95=16.7 p99=16.8 drop=0 workP95=5.5 loaf=0 cpu=41.98% heapDelta=-0.107MB
+[light-bench] light-2d behavior profile=desktop-slow
+[light-bench] behavior hiddenActiveOps=36 hiddenOps=0 offscreenOps=0 transitionVtOps=0
+[light-bench] wrote /home/hong/code/Site/perf-results/light/light-2d.json

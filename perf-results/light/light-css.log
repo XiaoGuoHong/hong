@@ -1,0 +1,7 @@
+[light-bench] light-css profile=desktop-slow curveSec=60
+[light-bench] light-css desktop-slow p50=33.3 p95=33.4 p99=50 drop=0.3746 workP95=null loaf=97.2 cpu=6.78% heapDelta=-1.151MB
+[light-bench] light-css profile=mobile-slow curveSec=60
+[light-bench] light-css mobile-slow p50=16.7 p95=16.8 p99=16.8 drop=0 workP95=null loaf=0 cpu=14.13% heapDelta=-1.078MB
+[light-bench] light-css behavior profile=desktop-slow
+[light-bench] behavior hiddenActiveOps=0 hiddenOps=0 offscreenOps=0 transitionVtOps=0
+[light-bench] wrote /home/hong/code/Site/perf-results/light/light-css.json

@@ -53,6 +53,26 @@ if (!args['skip-build']) {
   console.log('[variant] built ' + name + ' tokens=' + tokens + (args.style ? ' style=' + args.style : '') + (args.tempo ? ' tempo=' + args.tempo : '') + (args.indicator ? ' indicator=' + args.indicator : ''));
 }
 
+if (args['light-bench']) {
+  const benchArgs = [
+    path.join(__dirname, 'light-bench.mjs'),
+    '--variant', name,
+    '--label', args.label || name,
+    '--dist', distDir,
+    '--out', path.resolve(ROOT, args.out || `perf-results/light/${name}.json`),
+    '--profiles', args.profiles || 'desktop-slow,mobile-slow',
+    '--curve-sec', String(args['curve-sec'] || 60),
+  ];
+  if (args['skip-behavior']) benchArgs.push('--skip-behavior');
+  if (args['no-shots']) benchArgs.push('--no-shots');
+  const res = spawnSync(process.execPath, benchArgs, {
+    cwd: ROOT,
+    env: { ...process.env, PERF_OUT_DIR: distDir, PUBLIC_PERF_VARIANT: tokens },
+    stdio: 'inherit',
+  });
+  if (res.status !== 0) process.exit(res.status || 1);
+}
+
 if (args.measure) {
   const outPath = path.resolve(ROOT, args.out || `perf-results/variants/${name}.json`);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });

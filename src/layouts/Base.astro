@@ -23,6 +23,7 @@ import {
   vtScope,
   vtStyle,
   vtTempo,
+  navScheme,
 } from '../lib/perf-flags';
 
 interface Props {
@@ -176,7 +177,7 @@ const customVtAttrs = useCustomVt
         <slot />
       </BaselineMain>
     )}
-    <NavFab />
+    {navScheme === 'chrome' && <NavFab />}
     {useCanvasPersist && <canvas class="desk-art desk-art--persistent" aria-hidden="true"></canvas>}
     <script>
       import '../scripts/chrome.ts';

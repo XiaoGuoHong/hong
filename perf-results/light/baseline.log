@@ -1,0 +1,7 @@
+[light-bench] baseline profile=desktop-slow curveSec=60
+[light-bench] baseline desktop-slow p50=16.7 p95=33.4 p99=33.4 drop=0.1655 workP95=28.8 loaf=52 cpu=23.73% heapDelta=0.349MB
+[light-bench] baseline profile=mobile-slow curveSec=60
+[light-bench] baseline mobile-slow p50=16.7 p95=50 p99=50 drop=0.1586 workP95=44 loaf=60.6 cpu=31.79% heapDelta=0.324MB
+[light-bench] baseline behavior profile=desktop-slow
+[light-bench] behavior hiddenActiveOps=2135 hiddenOps=0 offscreenOps=0 transitionVtOps=0
+[light-bench] wrote /home/hong/code/Site/perf-results/light/baseline.json
