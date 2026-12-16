@@ -112,6 +112,7 @@ const description = '在已有的文章里搜索。';
         list.replaceChildren();
         if (!query) {
           status.textContent = '';
+          document.dispatchEvent(new CustomEvent('hong:search-updated'));
           return;
         }
         var needle = query.toLowerCase();
@@ -145,6 +146,7 @@ const description = '在已有的文章里搜索。';
           link.append(head, snip);
           list.appendChild(link);
         });
+        document.dispatchEvent(new CustomEvent('hong:search-updated'));
       }
 
       input.addEventListener('input', render);

@@ -1,0 +1,34 @@
+=== perf-results/baseline.json
+{"profile":"desktop-slow","n":33,"reveal":1239.1,"prep":440.7,"swap":659.7,"swapToVt":273.8,"vtEnd":1586.7,"vtAnimStartToReveal":266.7,"meanGap":174.07,"p95Gap":350,"maxGap":350,"lf50":8,"lf100":8,"loafN":9,"loafMax":288.1,"loafBlockMax":147.5,"canvasIdle":117.08,"canvasIdleMax":142.9,"canvasDuringCount":9,"canvasDuringTotal":1084,"canvasDuringMax":136.2,"canvasResizeCount":1,"cls":0,"shiftSum":0,"navFontN":2,"navFontB":75224,"navBytes":83017,"pathOk":true}
+{"profile":"desktop-fast","n":33,"reveal":1110.8,"prep":274.9,"swap":505.7,"swapToVt":408.4,"vtEnd":1452.4,"vtAnimStartToReveal":266.6,"meanGap":188.09,"p95Gap":333.3,"maxGap":333.3,"lf50":7,"lf100":7,"loafN":8,"loafMax":435.6,"loafBlockMax":261.2,"canvasIdle":115.28,"canvasIdleMax":153.7,"canvasDuringCount":8,"canvasDuringTotal":956.4,"canvasDuringMax":139.5,"canvasResizeCount":1,"cls":0,"shiftSum":0,"navFontN":2,"navFontB":75224,"navBytes":83017,"pathOk":true}
+{"profile":"mobile-slow","n":33,"reveal":1477.2,"prep":656.8,"swap":915.8,"swapToVt":269.2,"vtEnd":1825.1,"vtAnimStartToReveal":216.7,"meanGap":214.57,"p95Gap":416.6,"maxGap":416.6,"lf50":8,"lf100":8,"loafN":8,"loafMax":325.6,"loafBlockMax":201.2,"canvasIdle":155.79,"canvasIdleMax":206.7,"canvasDuringCount":9,"canvasDuringTotal":1458.8,"canvasDuringMax":187,"canvasResizeCount":1,"cls":0,"shiftSum":0,"navFontN":2,"navFontB":75224,"navBytes":78894,"pathOk":true}
+{"profile":"mobile-fast","n":33,"reveal":1269.4,"prep":465.6,"swap":697.1,"swapToVt":192.7,"vtEnd":1559.3,"vtAnimStartToReveal":300,"meanGap":180.96,"p95Gap":333.3,"maxGap":333.3,"lf50":7,"lf100":6,"loafN":8,"loafMax":268.5,"loafBlockMax":217.1,"canvasIdle":136.92,"canvasIdleMax":148.2,"canvasDuringCount":7,"canvasDuringTotal":1099.8,"canvasDuringMax":145.9,"canvasResizeCount":1,"cls":0,"shiftSum":0,"navFontN":2,"navFontB":75224,"navBytes":78835,"pathOk":true}
+CASE home-archive n 12 allReveal 1388.8 desktopSlow 1444.8 mobileSlow 1391.7 dsGap 399.9 msGap 466.5 cls 0.0001
+CASE home-article n 12 allReveal 1594.3 desktopSlow 1266.4 mobileSlow 1678.7 dsGap 350 msGap 600 cls 0.0001
+CASE archive-article n 12 allReveal 1224.2 desktopSlow 1143.8 mobileSlow 1700.9 dsGap 266.6 msGap 500 cls 0
+CASE article-blog n 12 allReveal 1106.8 desktopSlow 1102.8 mobileSlow 1361.9 dsGap 316.6 msGap 433.4 cls 0
+CASE blog-tags n 12 allReveal 1167.1 desktopSlow 1126.2 mobileSlow 1560 dsGap 233.3 msGap 383.3 cls 0
+CASE tags-search n 12 allReveal 1171.7 desktopSlow 1031.7 mobileSlow 1253.9 dsGap 300 msGap 366.6 cls 0
+CASE search-about n 12 allReveal 1284.9 desktopSlow 1270 mobileSlow 1453.8 dsGap 366.6 msGap 366.7 cls 0
+CASE about-home n 12 allReveal 1460 desktopSlow 1574.9 mobileSlow 1518.4 dsGap 416.7 msGap 416.6 cls 0
+CASE 404-home n 12 allReveal 1452 desktopSlow 1518.7 mobileSlow 1555 dsGap 433.4 msGap 416.6 cls 0
+CASE back-archive n 12 allReveal 1272.6 desktopSlow 1296.9 mobileSlow 1489.2 dsGap 350 msGap 299.9 cls 0
+CASE forward-article n 12 allReveal 1078.7 desktopSlow 895.4 mobileSlow 1302.2 dsGap 250 msGap 300 cls 0
+INITIAL_HOME {"fonts":{"faces":194,"loaded":9,"status":"loaded"},"byType":{"js":{"count":3,"bytes":10792},"css":{"count":1,"bytes":71658},"font":{"count":9,"bytes":420388}},"totalBytes":502838,"navLoadEnd":3385.1999999997206,"resourceCount":13}
+=== perf-results/final.json
+{"profile":"desktop-slow","n":33,"reveal":434.1,"prep":190.7,"swap":266.9,"swapToVt":136.5,"vtEnd":685,"vtAnimStartToReveal":33.3,"meanGap":52.56,"p95Gap":150,"maxGap":150,"lf50":4,"lf100":2,"loafN":5,"loafMax":138.4,"loafBlockMax":17.1,"canvasIdle":25.87,"canvasIdleMax":65.1,"canvasDuringCount":0,"canvasDuringTotal":0,"canvasDuringMax":22.65,"canvasResizeCount":0,"cls":0,"shiftSum":0,"navFontN":0,"navFontB":0,"navBytes":3379,"pathOk":true}
+{"profile":"desktop-fast","n":33,"reveal":243.4,"prep":31.1,"swap":109.7,"swapToVt":112.1,"vtEnd":496,"vtAnimStartToReveal":16.7,"meanGap":53.03,"p95Gap":149.9,"maxGap":149.9,"lf50":3,"lf100":1,"loafN":4,"loafMax":125.6,"loafBlockMax":20.2,"canvasIdle":25.52,"canvasIdleMax":72.2,"canvasDuringCount":0,"canvasDuringTotal":0,"canvasDuringMax":22.3,"canvasResizeCount":0,"cls":0,"shiftSum":0,"navFontN":0,"navFontB":0,"navBytes":3379,"pathOk":true}
+{"profile":"mobile-slow","n":33,"reveal":400.6,"prep":199.9,"swap":294.3,"swapToVt":104.4,"vtEnd":583.9,"vtAnimStartToReveal":16.7,"meanGap":23.34,"p95Gap":33.4,"maxGap":166.7,"lf50":1,"lf100":1,"loafN":2,"loafMax":129.5,"loafBlockMax":50.6,"canvasIdle":39.44,"canvasIdleMax":69.7,"canvasDuringCount":0,"canvasDuringTotal":0,"canvasDuringMax":37.65,"canvasResizeCount":0,"cls":0,"shiftSum":0,"navFontN":0,"navFontB":0,"navBytes":3379,"pathOk":true}
+{"profile":"mobile-fast","n":33,"reveal":259.6,"prep":47.7,"swap":141.3,"swapToVt":101.7,"vtEnd":442.9,"vtAnimStartToReveal":16.7,"meanGap":28.7,"p95Gap":183.2,"maxGap":183.2,"lf50":1,"lf100":1,"loafN":2,"loafMax":134.9,"loafBlockMax":59.1,"canvasIdle":39.1,"canvasIdleMax":78.1,"canvasDuringCount":0,"canvasDuringTotal":0,"canvasDuringMax":35.2,"canvasResizeCount":0,"cls":0,"shiftSum":0,"navFontN":0,"navFontB":0,"navBytes":3379,"pathOk":true}
+CASE home-archive n 12 allReveal 388 desktopSlow 514.9 mobileSlow 426.7 dsGap 166.7 msGap 199.9 cls 0
+CASE home-article n 12 allReveal 432.8 desktopSlow 523 mobileSlow 475.5 dsGap 233.3 msGap 233.3 cls 0
+CASE archive-article n 12 allReveal 369.2 desktopSlow 425.6 mobileSlow 419.2 dsGap 233.3 msGap 183.3 cls 0
+CASE article-blog n 12 allReveal 318.4 desktopSlow 482.8 mobileSlow 389.5 dsGap 150 msGap 150 cls 0
+CASE blog-tags n 12 allReveal 286.2 desktopSlow 394.7 mobileSlow 368.5 dsGap 149.9 msGap 150.1 cls 0
+CASE tags-search n 12 allReveal 283 desktopSlow 434.1 mobileSlow 396.2 dsGap 116.7 msGap 150.1 cls 0
+CASE search-about n 12 allReveal 315.9 desktopSlow 441.1 mobileSlow 399.8 dsGap 133.4 msGap 166.7 cls 0
+CASE about-home n 12 allReveal 330.6 desktopSlow 405.4 mobileSlow 424.1 dsGap 149.9 msGap 183.4 cls 0
+CASE 404-home n 12 allReveal 330.7 desktopSlow 395.4 mobileSlow 417.2 dsGap 133.4 msGap 183.4 cls 0
+CASE back-archive n 12 allReveal 335.6 desktopSlow 420.7 mobileSlow 365.2 dsGap 133.3 msGap 116.7 cls 0
+CASE forward-article n 12 allReveal 358.7 desktopSlow 391.6 mobileSlow 366 dsGap 133.4 msGap 116.7 cls 0
+INITIAL_HOME {"fonts":{"faces":3,"loaded":1,"status":"loaded"},"byType":{"font":{"count":2,"bytes":172272},"js":{"count":3,"bytes":10928},"css":{"count":1,"bytes":7964}},"totalBytes":191164,"navLoadEnd":1326.699999999255,"resourceCount":6}

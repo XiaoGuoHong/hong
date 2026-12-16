@@ -1,8 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
+import Footer from './Footer.astro';
 import { isoDate, monthDay, yearOf } from '../lib/format';
 import { normalizedPath, pageUrl } from '../lib/paths';
+import { useCustomVt, vtScope } from '../lib/perf-flags';
 import '../styles/notebook.css';
 
 const path = normalizedPath(Astro.url.pathname);
@@ -37,52 +39,59 @@ const entries = [
 ].slice(0, 5);
 ---
 
-<div class:list={['notebook', { 'book-home': home }]}>
-  <canvas class="desk-art" aria-hidden="true"></canvas>
+<div class="notebook">
+  <canvas class="desk-art" transition:persist="desk-art" aria-hidden="true"></canvas>
   <div class="book-spread">
-    <div class="book-pad">
+    <div class="book-pad" transition:persist="book-shell" data-home={home ? '' : undefined}>
       <div class="binding" aria-hidden="true"><span>Writing Pad</span></div>
       <div class="sheet">
-        <nav class="book-tabs" aria-label="笔记本导航">
-          {tabs.map(([name, href]) => (
-            <a
-              href={pageUrl(href)}
-              aria-current={path === `/${href}` || (href === 'blog' && current >= 0) ? 'page' : undefined}
-            >{name}</a>
-          ))}
-        </nav>
-        {home && (
-          <>
-            <canvas class="paper-art" aria-hidden="true"></canvas>
-            <section class="yellow-index">
-              <h1>
-                <span class="book-mark"><canvas aria-label="Hong" role="img"></canvas>笔记本</span>
-                <i>{year}</i>
-              </h1>
-              <p class="book-caption">写代码，做工具，偶尔写点东西。</p>
-              <div class="book-list">
-                {entries.map((entry) => (
-                  <a href={pageUrl(entry.href)}>
-                    {'date' in entry
-                      ? <time datetime={isoDate(entry.date)}>{monthDay(entry.date).replace('-', '.')}</time>
-                      : <Icon name={entry.icon} size={16} />}
-                    <span>{entry.title}</span>
-                  </a>
-                ))}
-              </div>
-              <a class="index-end" href={pageUrl('blog')}>全部笔记　/　{posts.length} 篇　→</a>
-            </section>
-          </>
-        )}
-        <slot />
-        {current >= 0 && (
-          <nav class="book-turn" aria-label="翻阅文章">
-            {current > 0 && <a href={pageUrl(`blog/${posts[current - 1].id}`)}>←　上一篇</a>}
-            <a href={pageUrl('blog')}>目录</a>
-            {current + 1 < posts.length && <a href={pageUrl(`blog/${posts[current + 1].id}`)}>下一篇　→</a>}
-          </nav>
-        )}
+        <canvas class="paper-art" aria-hidden="true"></canvas>
       </div>
+      <nav class="book-tabs" aria-label="笔记本导航">
+        {tabs.map(([name, href]) => (
+          <a
+            href={pageUrl(href)}
+            aria-current={path === `/${href}` || (href === 'blog' && current >= 0) ? 'page' : undefined}
+          >{name}</a>
+        ))}
+      </nav>
+      <div class="page-indicator" aria-live="polite">1 / 1</div>
+      <button class="turn-zone turn-zone--prev" type="button" data-turn="prev" aria-label="上一页" tabindex="-1"></button>
+      <button class="turn-zone turn-zone--next" type="button" data-turn="next" aria-label="下一页" tabindex="-1"></button>
+    </div>
+    <div class:list={['page-content', { 'vt-content': useCustomVt && vtScope !== 'root' }]} data-page-content>
+      {home ? (
+        <section class="yellow-index">
+          <h1>
+            <span class="book-mark"><canvas aria-label="Hong" role="img"></canvas>笔记本</span>
+            <i>{year}</i>
+          </h1>
+          <p class="book-caption">写代码，做工具，偶尔写点东西。</p>
+          <div class="book-list">
+            {entries.map((entry) => (
+              <a href={pageUrl(entry.href)}>
+                {'date' in entry
+                  ? <time datetime={isoDate(entry.date)}>{monthDay(entry.date).replace('-', '.')}</time>
+                  : <Icon name={entry.icon} size={16} />}
+                <span>{entry.title}</span>
+              </a>
+            ))}
+          </div>
+          <a class="index-end" href={pageUrl('blog')}>全部笔记　/　{posts.length} 篇　→</a>
+        </section>
+      ) : (
+        <div class="column" data-flow>
+          <slot />
+          {current >= 0 && (
+            <nav class="book-turn" aria-label="翻阅文章">
+              {current > 0 && <a href={pageUrl(`blog/${posts[current - 1].id}`)}>←　上一篇</a>}
+              <a href={pageUrl('blog')}>目录</a>
+              {current + 1 < posts.length && <a href={pageUrl(`blog/${posts[current + 1].id}`)}>下一篇　→</a>}
+            </nav>
+          )}
+          <Footer />
+        </div>
+      )}
     </div>
   </div>
 </div>

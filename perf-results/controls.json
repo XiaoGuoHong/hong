@@ -1,0 +1,146 @@
+{
+  "springCandidates": [
+    {
+      "stiffness": 180,
+      "damping": 25,
+      "mass": 1,
+      "flip": {
+        "settleMs": 567,
+        "frames": 34,
+        "overshootPct": -0.2,
+        "finalOvershoot": -0.2
+      },
+      "preview": {
+        "settleMs": 517,
+        "frames": 31,
+        "overshootPct": -0.4,
+        "finalOvershoot": -0.05
+      }
+    },
+    {
+      "stiffness": 220,
+      "damping": 27,
+      "mass": 1,
+      "flip": {
+        "settleMs": 483,
+        "frames": 29,
+        "overshootPct": -0.19,
+        "finalOvershoot": -0.19
+      },
+      "preview": {
+        "settleMs": 450,
+        "frames": 27,
+        "overshootPct": -0.34,
+        "finalOvershoot": -0.04
+      }
+    },
+    {
+      "stiffness": 260,
+      "damping": 30,
+      "mass": 1,
+      "flip": {
+        "settleMs": 467,
+        "frames": 28,
+        "overshootPct": -0.25,
+        "finalOvershoot": -0.25
+      },
+      "preview": {
+        "settleMs": 450,
+        "frames": 27,
+        "overshootPct": -0.32,
+        "finalOvershoot": -0.04
+      }
+    },
+    {
+      "stiffness": 300,
+      "damping": 32,
+      "mass": 1,
+      "flip": {
+        "settleMs": 433,
+        "frames": 26,
+        "overshootPct": -0.23,
+        "finalOvershoot": -0.23
+      },
+      "preview": {
+        "settleMs": 400,
+        "frames": 24,
+        "overshootPct": -0.41,
+        "finalOvershoot": -0.05
+      }
+    },
+    {
+      "stiffness": 340,
+      "damping": 34,
+      "mass": 1,
+      "flip": {
+        "settleMs": 417,
+        "frames": 25,
+        "overshootPct": -0.2,
+        "finalOvershoot": -0.2
+      },
+      "preview": {
+        "settleMs": 383,
+        "frames": 23,
+        "overshootPct": -0.37,
+        "finalOvershoot": -0.04
+      }
+    }
+  ],
+  "recommendedSpring": {
+    "stiffness": 300,
+    "damping": 32,
+    "mass": 1
+  },
+  "hotspot": {
+    "sheet": {
+      "w": 541.9,
+      "h": 766.4
+    },
+    "zone": {
+      "w": 130.1,
+      "h": 214.6,
+      "widthRatio": 0.24,
+      "heightRatio": 0.28
+    },
+    "candidates": [
+      {
+        "ratio": "18% x 22%",
+        "w": 98,
+        "h": 169
+      },
+      {
+        "ratio": "24% x 28%",
+        "w": 130,
+        "h": 215
+      },
+      {
+        "ratio": "30% x 34%",
+        "w": 163,
+        "h": 261
+      }
+    ],
+    "entered": {
+      "layer": true,
+      "progress": 0.117
+    },
+    "inMargin": {
+      "layer": true,
+      "progress": 0.12
+    },
+    "outside": {
+      "layer": false,
+      "progress": 0
+    },
+    "hysteresis": {
+      "leaveMarginPx": 12,
+      "leaveDelayMs": 90
+    },
+    "params": {
+      "previewTarget": 0.12,
+      "dismissThreshold": 0.35,
+      "flickVelocity": 0.55,
+      "dragStartPx": 8,
+      "dragProgressDistanceRatio": 0.55
+    }
+  }
+}

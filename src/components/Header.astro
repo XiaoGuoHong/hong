@@ -7,7 +7,7 @@ import { site } from '../lib/site';
 const path = normalizedPath(Astro.url.pathname);
 ---
 
-<header class="topbar">
+<header class="topbar" transition:persist="topbar">
   <div class="topbar__inner">
     <a class="topbar__brand" href={pageUrl()}>{site.name}</a>
     <nav class="topbar__nav" aria-label="站内">

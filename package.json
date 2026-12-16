@@ -7,7 +7,15 @@
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
-    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview"
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "perf:measure": "node tools/perf/measure.mjs",
+    "perf:compare": "node tools/perf/compare.mjs",
+    "perf:trace": "node tools/perf/trace-analyze.mjs",
+    "perf:verify": "node tools/perf/verify.mjs",
+    "perf:preview": "node tools/perf/preview-proto.mjs",
+    "perf:variant": "node tools/perf/run-variant.mjs",
+    "perf:preferences": "node tools/perf/run-preferences.mjs",
+    "fonts:subset": "python3 tools/fonts/build-subset.py"
   },
   "engines": {
     "node": ">=22.23.4"
@@ -15,5 +23,8 @@
   "dependencies": {
     "astro": "^7.4.5",
     "lxgw-wenkai-webfont": "^1.7.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.64.0"
   }
 }

@@ -243,24 +243,19 @@ img {
 
 .topbar__link-icon {
   display: inline-flex;
-  width: 0;
-  margin-right: 0;
+  width: 18px;
+  margin-right: 5px;
   overflow: hidden;
   opacity: 0;
   transform: scale(0.4) rotate(-30deg);
   transition:
-    width 0.35s cubic-bezier(0.2, 0, 0, 1),
-    margin-right 0.35s cubic-bezier(0.2, 0, 0, 1),
     opacity 0.2s linear,
     transform 0.35s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .topbar__link.is-active .topbar__link-icon {
-  width: 18px;
-  margin-right: 5px;
   opacity: 1;
   transform: none;
-  view-transition-name: nav-indicator;
 }
 
 ::view-transition-group(nav-indicator) {

@@ -1,0 +1,182 @@
+{
+  "baseUrl": "http://127.0.0.1:4741",
+  "renderers": {
+    "css": {
+      "perf": {
+        "preview": {
+          "frames": 18,
+          "durationMs": 466.8,
+          "meanInterval": 26.47,
+          "p95Interval": 33.4,
+          "maxInterval": 33.4,
+          "slowFrames33": 10,
+          "workP95": 0.2,
+          "workMax": 0.2,
+          "loafCount": 0,
+          "loafMax": 0,
+          "state": {
+            "flipping": false,
+            "dragging": false,
+            "previewDirection": "next",
+            "progress": 0.12,
+            "curlKind": "css",
+            "requestedCurl": "css"
+          },
+          "layerCls": "curl-css"
+        },
+        "drag": {
+          "frames": 17,
+          "durationMs": 482,
+          "meanInterval": 29.16,
+          "p95Interval": 33.4,
+          "maxInterval": 33.4,
+          "slowFrames33": 12,
+          "workP95": 0,
+          "workMax": 0,
+          "loafCount": 0,
+          "loafMax": 0,
+          "progressAtMarks": {
+            "p25": 0.252,
+            "p50": 0.503
+          }
+        },
+        "flip": {
+          "frames": 23,
+          "durationMs": 374.5,
+          "meanInterval": 16.67,
+          "p95Interval": 16.7,
+          "maxInterval": 16.8,
+          "slowFrames33": 0,
+          "workP95": 0.4,
+          "workMax": 0.4,
+          "loafCount": 0,
+          "loafMax": 0,
+          "detail": {
+            "direction": "next",
+            "source": "drag",
+            "elapsed": 374.3,
+            "fromProgress": 0.705
+          },
+          "indicator": "2 / 2",
+          "cur": "1",
+          "fallback": null
+        },
+        "dom": {
+          "layerNodes": 0,
+          "gl": false,
+          "css": false
+        },
+        "errors": []
+      },
+      "visual": {
+        "hoverState": {
+          "progress": 0.119,
+          "curl": "css"
+        },
+        "progressAt25": 0.252,
+        "progressAt50": 0.503
+      }
+    },
+    "webgl": {
+      "perf": {
+        "preview": {
+          "frames": 22,
+          "durationMs": 467,
+          "meanInterval": 20.63,
+          "p95Interval": 33.4,
+          "maxInterval": 66.6,
+          "slowFrames33": 3,
+          "workP95": 0.3,
+          "workMax": 0.3,
+          "loafCount": 0,
+          "loafMax": 0,
+          "state": {
+            "flipping": false,
+            "dragging": false,
+            "previewDirection": "next",
+            "progress": 0.11949003042019572,
+            "curlKind": "webgl",
+            "requestedCurl": "webgl"
+          },
+          "layerCls": "curl-gl"
+        },
+        "drag": {
+          "frames": 29,
+          "durationMs": 491.6,
+          "meanInterval": 16.66,
+          "p95Interval": 16.8,
+          "maxInterval": 16.8,
+          "slowFrames33": 0,
+          "workP95": 0,
+          "workMax": 0,
+          "loafCount": 0,
+          "loafMax": 0,
+          "progressAtMarks": {
+            "p25": 0.252,
+            "p50": 0.503
+          }
+        },
+        "flip": {
+          "frames": 23,
+          "durationMs": 373.6,
+          "meanInterval": 16.67,
+          "p95Interval": 16.8,
+          "maxInterval": 16.8,
+          "slowFrames33": 0,
+          "workP95": 0.3,
+          "workMax": 0.7,
+          "loafCount": 0,
+          "loafMax": 0,
+          "detail": {
+            "direction": "next",
+            "source": "drag",
+            "elapsed": 373.5,
+            "fromProgress": 0.705
+          },
+          "indicator": "2 / 2",
+          "cur": "1",
+          "fallback": null
+        },
+        "dom": {
+          "layerNodes": 1,
+          "gl": true,
+          "css": false
+        },
+        "errors": []
+      },
+      "visual": {
+        "hoverState": {
+          "progress": 0.119,
+          "curl": "webgl"
+        },
+        "progressAt25": 0.252,
+        "progressAt50": 0.503
+      }
+    }
+  },
+  "complexity": {
+    "css": {
+      "rendererTsLines": 160,
+      "cssRuleLines": 49,
+      "totalLines": 209,
+      "gpuShaders": 0,
+      "externalDeps": 0
+    },
+    "webgl": {
+      "rendererTsLines": 244,
+      "shaderLines": 77,
+      "fixedGridVertices": 567,
+      "totalLines": 293,
+      "gpuShaders": 2,
+      "externalDeps": 0
+    }
+  },
+  "screenshots": [
+    "css-drag-25.jpg",
+    "css-drag-50.jpg",
+    "css-hover.jpg",
+    "webgl-drag-25.jpg",
+    "webgl-drag-50.jpg",
+    "webgl-hover.jpg"
+  ]
+}

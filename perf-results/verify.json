@@ -1,0 +1,615 @@
+{
+  "checks": [
+    {
+      "name": "route /",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "route /archive",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "route /blog",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "route /blog/example",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "route /tags",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "route /search",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "route /about",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "route /projects",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "route /404.html",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "route /rss.xml",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "route /this-page-does-not-exist",
+      "ok": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "no page errors on route scan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop initial theme is light",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "theme toggle switches to dark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "theme stored in localStorage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dark theme sets color-scheme",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "home -> archive navigation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "theme persists across navigation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dark theme applied after swap",
+      "ok": true,
+      "detail": "rgb(23, 25, 26)"
+    },
+    {
+      "name": "active nav link updated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "archive -> article navigation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "article content rendered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "history back to archive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "history forward to article",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "history back to home",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "theme toggle switches back to light",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "search works after client navigation",
+      "ok": true,
+      "detail": "hits=1 status=1 篇"
+    },
+    {
+      "name": "search -> about navigation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "direct refresh keeps route/content",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "404 -> home navigation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no desktop runtime errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion media query active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced motion pauses notebook by default",
+      "ok": true,
+      "detail": "title=播放渐变"
+    },
+    {
+      "name": "reduced motion transition completes without visible animation",
+      "ok": true,
+      "detail": "reveal=160ms vtFrames=3"
+    },
+    {
+      "name": "reduced motion no runtime errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile topbar nav hidden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile nav fab visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile nav menu opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile nav closes with Escape",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile nav closes with scrim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile menu link navigates and closes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile theme toggle works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile page has no horizontal scroll",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "no mobile runtime errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nav desktop persists shell DOM",
+      "ok": true,
+      "detail": "7/7 persistent"
+    },
+    {
+      "name": "nav desktop paper and content rect stable",
+      "ok": true,
+      "detail": "sheetDev=0 contentDev=0 padDev=0 headerDev=0"
+    },
+    {
+      "name": "nav desktop no flicker frames",
+      "ok": true,
+      "detail": "vtFrames=27 headerVisible=true contentMissing=0 shifts=0"
+    },
+    {
+      "name": "nav desktop no canvas redraw during transition",
+      "ok": true,
+      "detail": "canvasDrawsVt=0"
+    },
+    {
+      "name": "nav mobile persists shell and rect stable",
+      "ok": true,
+      "detail": "identity=true maxDev=0.00 bad="
+    },
+    {
+      "name": "nav mobile no flicker frames",
+      "ok": true,
+      "detail": "vtFrames=41 header=true shifts=0"
+    },
+    {
+      "name": "nav mobile no canvas redraw during transition",
+      "ok": true,
+      "detail": "canvasDrawsVt=0"
+    },
+    {
+      "name": "nav probes no runtime errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "geometry desktop all routes A3 and inside viewport",
+      "ok": true,
+      "detail": "routes=9 maxRectDev=0.00px ratioErr=0.0039% inView=true tabsInView=true overflowX=0 sheet=541.94x766.41"
+    },
+    {
+      "name": "geometry mobile all routes A3 and inside viewport",
+      "ok": true,
+      "detail": "routes=9 maxRectDev=0.00px ratioErr=0.0027% inView=true tabsInView=true overflowX=0 sheet=345.14x488.09"
+    },
+    {
+      "name": "geometry landscape all routes A3 and inside viewport",
+      "ok": true,
+      "detail": "routes=9 maxRectDev=0.00px ratioErr=0.0020% inView=true tabsInView=true overflowX=0 sheet=212.72x300.81"
+    },
+    {
+      "name": "pagination content exactly once (desktop)",
+      "ok": true,
+      "detail": "mismatches=0 articlePages=2 "
+    },
+    {
+      "name": "pagination no overflow (desktop)",
+      "ok": true,
+      "detail": "issues=0 pages={\"/\":0,\"/blog\":1,\"/archive\":1,\"/tags\":1,\"/search\":1,\"/about\":1,\"/projects\":1,\"/blog/example\":2,\"/404.html\":1}"
+    },
+    {
+      "name": "pagination content exactly once (mobile)",
+      "ok": true,
+      "detail": "mismatches=0 articlePages=2 "
+    },
+    {
+      "name": "pagination no overflow (mobile)",
+      "ok": true,
+      "detail": "issues=0 pages={\"/\":0,\"/blog\":1,\"/archive\":1,\"/tags\":1,\"/search\":1,\"/about\":1,\"/projects\":1,\"/blog/example\":2,\"/404.html\":1}"
+    },
+    {
+      "name": "pagination reflow preserves content on resize",
+      "ok": true,
+      "detail": "pages=2->2->2 sheetW=541.94->345.14->541.94 textEqual=true"
+    },
+    {
+      "name": "pagination search dynamic results reflow",
+      "ok": true,
+      "detail": "hits=1/0/31/0 stressPages=11 issues=0 focus=q,q,q errors=0"
+    },
+    {
+      "name": "pagination keyboard reaches last page",
+      "ok": true,
+      "detail": "pages=2 current=1 indicator=2 / 2"
+    },
+    {
+      "name": "pagination focus switches page in DOM order",
+      "ok": true,
+      "detail": "{\"cur\":\"0\",\"activePage\":\"0\"} -> {\"cur\":\"1\",\"activePage\":\"1\"}"
+    },
+    {
+      "name": "reduced-motion page flip has no curl and switches directly",
+      "ok": true,
+      "detail": "{\"hover\":{\"layer\":false,\"curl\":false,\"progress\":0,\"indicator\":\"1 / 2\"},\"clicked\":{\"layer\":false,\"curl\":false,\"indicator\":\"2 / 2\",\"cur\":\"1\"},\"keyed\":{\"layer\":false,\"curl\":false,\"indicator\":\"1 / 2\",\"cur\":\"0\"}}"
+    },
+    {
+      "name": "flip hover preview shows curl and collapses on leave",
+      "ok": true,
+      "detail": "curl=curl-gl progress=0.118 leftLayer=false"
+    },
+    {
+      "name": "flip drag cancel returns to same page",
+      "ok": true,
+      "detail": "{\"layer\":false,\"cur\":\"0\",\"indicator\":\"1 / 2\"}"
+    },
+    {
+      "name": "flip frame cadence p95 (60fps budget vs idle cadence)",
+      "ok": true,
+      "detail": "p95=33.3ms mean=20.45ms max=33.4ms frames=23 idleP95=33.3ms"
+    },
+    {
+      "name": "flip main-thread frame work and long tasks",
+      "ok": true,
+      "detail": "workP95=0.2ms workMax=0.4ms loafCount=0 loafMax=0ms"
+    },
+    {
+      "name": "flip no desk/paper canvas redraw",
+      "ok": true,
+      "detail": "canvasDraws=0"
+    },
+    {
+      "name": "flip probe no runtime errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "flip touch swipe advances page with curl",
+      "ok": true,
+      "detail": "mid={\"state\":{\"flipping\":false,\"dragging\":true,\"previewDirection\":null,\"progress\":0.442507377180744,\"curlKind\":\"webgl\",\"requestedCurl\":\"webgl\"},\"layer\":true} after={\"cur\":\"1\",\"indicator\":\"2 / 2\",\"layer\":false}"
+    }
+  ],
+  "failed": 0,
+  "passed": 71,
+  "baseUrl": "http://127.0.0.1:4745",
+  "browserVersion": "156.0.8078.4",
+  "nav": {
+    "desktop": {
+      "identityAll": true,
+      "badIdentity": [],
+      "maxSheetDev": 0,
+      "maxContentDev": 0,
+      "maxPadDev": 0,
+      "maxHeaderDev": 0,
+      "headerVisibleAll": true,
+      "contentMissing": 0,
+      "canvasVt": 0,
+      "shifts": 0,
+      "vtFrames": 27
+    },
+    "mobile": {
+      "identityAll": true,
+      "badIdentity": [],
+      "maxSheetDev": 0,
+      "maxContentDev": 0,
+      "maxPadDev": 0,
+      "maxHeaderDev": 0,
+      "headerVisibleAll": true,
+      "contentMissing": 0,
+      "canvasVt": 0,
+      "shifts": 0,
+      "vtFrames": 41
+    }
+  },
+  "geometry": {
+    "desktop": {
+      "maxDev": 0,
+      "maxRatioErrPct": 0.0039,
+      "allInView": true,
+      "allTabsInView": true,
+      "maxOverflow": 0,
+      "sheet": {
+        "x": 429.52,
+        "y": 115.59,
+        "w": 541.94,
+        "h": 766.41,
+        "right": 971.46,
+        "bottom": 882
+      }
+    },
+    "mobile": {
+      "maxDev": 0,
+      "maxRatioErrPct": 0.0027,
+      "allInView": true,
+      "allTabsInView": true,
+      "maxOverflow": 0,
+      "sheet": {
+        "x": 10,
+        "y": 216.64,
+        "w": 345.14,
+        "h": 488.09,
+        "right": 355.14,
+        "bottom": 704.73
+      }
+    },
+    "landscape": {
+      "maxDev": 0,
+      "maxRatioErrPct": 0.002,
+      "allInView": true,
+      "allTabsInView": true,
+      "maxOverflow": 0,
+      "sheet": {
+        "x": 307.98,
+        "y": 83.19,
+        "w": 212.72,
+        "h": 300.81,
+        "right": 520.7,
+        "bottom": 384
+      }
+    }
+  },
+  "pagination": {
+    "desktop": {
+      "mismatches": [],
+      "overflowIssues": [],
+      "pageCounts": {
+        "/": 0,
+        "/blog": 1,
+        "/archive": 1,
+        "/tags": 1,
+        "/search": 1,
+        "/about": 1,
+        "/projects": 1,
+        "/blog/example": 2,
+        "/404.html": 1
+      }
+    },
+    "mobile": {
+      "mismatches": [],
+      "overflowIssues": [],
+      "pageCounts": {
+        "/": 0,
+        "/blog": 1,
+        "/archive": 1,
+        "/tags": 1,
+        "/search": 1,
+        "/about": 1,
+        "/projects": 1,
+        "/blog/example": 2,
+        "/404.html": 1
+      }
+    },
+    "resize": {
+      "before": {
+        "pages": 2,
+        "sheet": {
+          "x": 429.52,
+          "y": 115.59,
+          "w": 541.94,
+          "h": 766.41,
+          "right": 971.46,
+          "bottom": 882
+        }
+      },
+      "mid": {
+        "pages": 2,
+        "sheet": {
+          "x": 10,
+          "y": 216.64,
+          "w": 345.14,
+          "h": 488.09,
+          "right": 355.14,
+          "bottom": 704.73
+        },
+        "ratioErr": 0.00002711041658774432
+      },
+      "after": {
+        "pages": 2,
+        "sheet": {
+          "x": 429.52,
+          "y": 115.59,
+          "w": 541.94,
+          "h": 766.41,
+          "right": 971.46,
+          "bottom": 882
+        }
+      }
+    },
+    "search": {
+      "s1": {
+        "hits": 1,
+        "pages": 1
+      },
+      "s2": {
+        "hits": 0,
+        "status": "没有匹配的文章"
+      },
+      "stress": {
+        "pages": 11,
+        "hits": 31,
+        "issues": 0
+      },
+      "cleared": {
+        "hits": 0,
+        "pages": 1
+      }
+    },
+    "keyboard": {
+      "total": 2,
+      "endCurrent": "1",
+      "indicator": "2 / 2",
+      "focusPage0": {
+        "cur": "0",
+        "activePage": "0"
+      },
+      "focusLast": {
+        "cur": "1",
+        "activePage": "1"
+      }
+    }
+  },
+  "reducedFlip": {
+    "hover": {
+      "layer": false,
+      "curl": false,
+      "progress": 0,
+      "indicator": "1 / 2"
+    },
+    "clicked": {
+      "layer": false,
+      "curl": false,
+      "indicator": "2 / 2",
+      "cur": "1"
+    },
+    "keyed": {
+      "layer": false,
+      "curl": false,
+      "indicator": "1 / 2",
+      "cur": "0"
+    }
+  },
+  "flip": {
+    "idleP95": 33.3,
+    "hover": {
+      "layer": true,
+      "curl": "curl-gl",
+      "progress": 0.118,
+      "turn": {
+        "flipping": false,
+        "dragging": false,
+        "previewDirection": "next",
+        "progress": 0.11765518633639489,
+        "curlKind": "webgl",
+        "requestedCurl": "webgl"
+      }
+    },
+    "left": {
+      "layer": false,
+      "progress": 0
+    },
+    "dragCancel": {
+      "layer": false,
+      "cur": "0",
+      "indicator": "1 / 2"
+    },
+    "renderer": "curl-gl",
+    "frames": 23,
+    "p95Interval": 33.3,
+    "meanInterval": 20.45,
+    "maxInterval": 33.4,
+    "workP95": 0.2,
+    "workMax": 0.4,
+    "loafCount": 0,
+    "loafMax": 0,
+    "canvasDraws": 0,
+    "durationMs": 460.2,
+    "indicator": "2 / 2",
+    "cur": "1",
+    "fallback": null
+  },
+  "touchSwipe": {
+    "mid": {
+      "state": {
+        "flipping": false,
+        "dragging": true,
+        "previewDirection": null,
+        "progress": 0.442507377180744,
+        "curlKind": "webgl",
+        "requestedCurl": "webgl"
+      },
+      "layer": true
+    },
+    "after": {
+      "cur": "1",
+      "indicator": "2 / 2",
+      "layer": false
+    }
+  }
+}

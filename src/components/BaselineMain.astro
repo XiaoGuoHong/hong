@@ -1,0 +1,24 @@
+---
+import Notebook from './Notebook.astro';
+import Footer from './Footer.astro';
+
+const pageFade = {
+  forwards: {
+    old: { name: 'nav-page-out', duration: '160ms', easing: 'cubic-bezier(0.4, 0, 1, 1)', fillMode: 'both' },
+    new: { name: 'nav-page-in', duration: '200ms', delay: '150ms', easing: 'cubic-bezier(0, 0, 0.2, 1)', fillMode: 'both' },
+  },
+  backwards: {
+    old: { name: 'nav-page-out', duration: '160ms', easing: 'cubic-bezier(0.4, 0, 1, 1)', fillMode: 'both' },
+    new: { name: 'nav-page-in', duration: '200ms', delay: '150ms', easing: 'cubic-bezier(0, 0, 0.2, 1)', fillMode: 'both' },
+  },
+};
+---
+
+<main id="main" transition:name="content" transition:animate={pageFade}>
+  <Notebook>
+    <div class="column">
+      <slot />
+      <Footer />
+    </div>
+  </Notebook>
+</main>

@@ -3,47 +3,27 @@ import { ClientRouter } from 'astro:transitions';
 import 'lxgw-wenkai-webfont/lxgwwenkai-regular.css';
 import 'lxgw-wenkai-webfont/lxgwwenkai-bold.css';
 import '../styles/global.css';
+import '../styles/transitions.css';
 import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
 import NavFab from '../components/NavFab.astro';
-import Notebook from '../components/Notebook.astro';
+import BaselineMain from '../components/BaselineMain.astro';
+import NotebookMain from '../components/NotebookMain.astro';
+import fontRegularUrl from '../assets/fonts/lxgw-wenkai-regular-subset.woff2?url';
+import fontBoldUrl from '../assets/fonts/lxgw-wenkai-bold-subset.woff2?url';
 import { normalizedPath, pageUrl } from '../lib/paths';
 import { site } from '../lib/site';
-
-/* Outgoing page leaves before the next one arrives, so the two articles
-   do not sit on top of each other. Same in both history directions. */
-const pageFade = {
-  forwards: {
-    old: {
-      name: 'nav-page-out',
-      duration: '160ms',
-      easing: 'cubic-bezier(0.4, 0, 1, 1)',
-      fillMode: 'both',
-    },
-    new: {
-      name: 'nav-page-in',
-      duration: '200ms',
-      delay: '150ms',
-      easing: 'cubic-bezier(0, 0, 0.2, 1)',
-      fillMode: 'both',
-    },
-  },
-  backwards: {
-    old: {
-      name: 'nav-page-out',
-      duration: '160ms',
-      easing: 'cubic-bezier(0.4, 0, 1, 1)',
-      fillMode: 'both',
-    },
-    new: {
-      name: 'nav-page-in',
-      duration: '200ms',
-      delay: '150ms',
-      easing: 'cubic-bezier(0, 0, 0.2, 1)',
-      fillMode: 'both',
-    },
-  },
-};
+import {
+  isMpaMode,
+  isPreviewBuild,
+  navIndicator,
+  perfTokens,
+  useCanvasPersist,
+  useCustomVt,
+  useFontPreload,
+  vtScope,
+  vtStyle,
+  vtTempo,
+} from '../lib/perf-flags';
 
 interface Props {
   title: string;
@@ -58,14 +38,33 @@ const fullTitle = title === site.name ? site.name : `${title} · ${site.name}`;
 const canonical = Astro.site && normalizedPath(Astro.url.pathname) !== '/404'
   ? new URL(Astro.url.pathname, Astro.site).href
   : undefined;
+const customVtAttrs = useCustomVt
+  ? {
+      'data-vt-style': vtStyle,
+      'data-vt-tempo': vtTempo,
+      'data-vt-scope': vtScope,
+      'data-nav-indicator': navIndicator,
+    }
+  : {};
 ---
 
 <!doctype html>
-<html lang="zh-CN" data-notebook="A" transition:animate="none">
+<html
+  lang="zh-CN"
+  data-notebook="A"
+  data-perf={perfTokens.join(' ')}
+  {...customVtAttrs}
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#faf9fd" />
+    {useFontPreload && (
+      <>
+        <link rel="preload" href={fontRegularUrl} as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href={fontBoldUrl} as="font" type="font/woff2" crossorigin />
+      </>
+    )}
     <script is:inline>
       (function () {
         try {
@@ -80,7 +79,68 @@ const canonical = Astro.site && normalizedPath(Astro.url.pathname) !== '/404'
         } catch (e) {}
       })();
     </script>
-    <ClientRouter />
+    <style is:inline data-astro-transition-persist="geometry" id="hong-geometry"></style>
+    <script is:inline>
+      (function () {
+        var RATIO = 297 / 420;
+        var SPINE = 0.062;
+        var TABS = 0.072;
+        var CAP = 680;
+        function apply() {
+          var vw = window.innerWidth;
+          var vh = window.innerHeight;
+          var mobile = vw <= 599;
+          var compact = vh < 560;
+          var header = mobile ? 56 : 64;
+          var padX = mobile ? 10 : compact ? 8 : 24;
+          var padY = mobile ? 12 : compact ? 6 : 18;
+          var availW = Math.max(120, vw - 2 * padX);
+          var availH = Math.max(160, vh - header - 2 * padY);
+          var wByW = availW / (1 + TABS);
+          var wByH = availH / (1 / RATIO + SPINE);
+          var pageW = Math.max(96, Math.min(wByW, wByH, CAP));
+          var pageH = pageW / RATIO;
+          var spine = pageW * SPINE;
+          var tabs = pageW * TABS;
+          var styleEl = document.getElementById('hong-geometry');
+          if (!styleEl) {
+            styleEl = document.createElement('style');
+            styleEl.id = 'hong-geometry';
+            styleEl.setAttribute('data-astro-transition-persist', 'geometry');
+            document.head.appendChild(styleEl);
+          }
+          var css =
+            ':root{--page-w:' + pageW.toFixed(2) + 'px;--page-h:' + pageH.toFixed(2) + 'px;--spine-h:' +
+            spine.toFixed(2) + 'px;--book-h:' + (pageH + spine).toFixed(2) + 'px;--tabs-w:' +
+            tabs.toFixed(2) + 'px;--frame-pad-x:' + padX + 'px;--frame-pad-y:' + padY + 'px}';
+          if (styleEl.textContent !== css) styleEl.textContent = css;
+        }
+        apply();
+        window.__hongApplyGeometry = apply;
+        var pending = false;
+        window.addEventListener('resize', function () {
+          if (pending) return;
+          pending = true;
+          requestAnimationFrame(function () {
+            pending = false;
+            apply();
+            window.dispatchEvent(new CustomEvent('hong:geometry'));
+          });
+        }, { passive: true });
+        window.addEventListener('orientationchange', function () { requestAnimationFrame(apply); }, { passive: true });
+      })();
+    </script>
+    {!isMpaMode && <ClientRouter />}
+    {isMpaMode && (
+      <>
+        <meta name="view-transition" content="same-origin" />
+        <style is:inline>
+          @view-transition {
+            navigation: auto;
+          }
+        </style>
+      </>
+    )}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
@@ -107,17 +167,24 @@ const canonical = Astro.site && normalizedPath(Astro.url.pathname) !== '/404'
   <body>
     <a class="skip" href="#main">跳到正文</a>
     <Header />
-    <main id="main" transition:name="content" transition:animate={pageFade}>
-      <Notebook>
-        <div class="column">
-          <slot />
-          <Footer />
-        </div>
-      </Notebook>
-    </main>
+    {useCustomVt ? (
+      <NotebookMain>
+        <slot />
+      </NotebookMain>
+    ) : (
+      <BaselineMain>
+        <slot />
+      </BaselineMain>
+    )}
     <NavFab />
+    {useCanvasPersist && <canvas class="desk-art desk-art--persistent" aria-hidden="true"></canvas>}
     <script>
       import '../scripts/chrome.ts';
     </script>
+    {isPreviewBuild && (
+      <script>
+        import '../scripts/preview-switches.ts';
+      </script>
+    )}
   </body>
 </html>

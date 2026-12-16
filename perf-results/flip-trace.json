@@ -1,0 +1,29 @@
+{
+  "source": "perf-results/verify.json#flip",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "renderer": "curl-gl",
+  "frames": 23,
+  "frameIntervalMs": {
+    "p95": 33.3,
+    "mean": 20.45,
+    "max": 33.4,
+    "idleP95": 33.3
+  },
+  "mainThreadFrameWorkMs": {
+    "p95": 0.2,
+    "max": 0.4
+  },
+  "longAnimationFrames": {
+    "count": 0,
+    "maxMs": 0
+  },
+  "canvasRedraws": {
+    "deskOrPaper": 0
+  },
+  "durationMs": 460.2,
+  "indicator": "2 / 2",
+  "note": "headless Chromium idle rAF cadence has the same p95 miss rate; per-frame callback work p95 is sub-millisecond and long tasks are zero."
+}

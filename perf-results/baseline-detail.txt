@@ -1,0 +1,51 @@
+file	profile	n/total	reveal	swap	vtEnd	maxGap	lf50	loafN	loafMax	canvasIdle	canvasDuringTotal	cls	navFontN	navFontB	prefetchHit	prefetchReuse	htmlMs	pathOk
+baseline	desktop-slow	33/132	1239.1	659.7	1586.7	350	8	9	288.1	117.08	1084	0	2	75224	0	0.18	181.4	33/33
+baseline	desktop-fast	33/132	1110.8	505.7	1452.4	333.3	7	8	435.6	115.28	956.4	0	2	75224	0	0.18	14.2	33/33
+baseline	mobile-slow	33/132	1477.2	915.8	1825.1	416.6	8	8	325.6	155.79	1458.8	0	2	75224	0	0.09	192.1	33/33
+baseline	mobile-fast	33/132	1269.4	697.1	1559.3	333.3	7	8	268.5	136.92	1099.8	0	2	75224	0	0.09	16.7	33/33
+
+### baseline.json
+desktop-slow | home-archive reveal=1444.8 maxGap=399.9 loaf=11/346.4 canvas=112.74/1190.7 cls=0 fonts=7/337676 prefetch=0/0/3 html=182.4
+desktop-slow | home-article reveal=1266.4 maxGap=350 loaf=11/299.5 canvas=117.17/1119.6 cls=0 fonts=8/400548 prefetch=0/0/3 html=180.6
+desktop-slow | archive-article reveal=1143.8 maxGap=266.6 loaf=10/279.4 canvas=108.24/964.6 cls=0 fonts=2/118512 prefetch=0/0/3 html=179.1
+desktop-slow | article-blog reveal=1102.8 maxGap=316.6 loaf=9/308.2 canvas=106.95/1000.9 cls=0 fonts=2/117668 prefetch=0/0/3 html=179.3
+desktop-slow | blog-tags reveal=1126.2 maxGap=233.3 loaf=8/258 canvas=128.23/1107.8 cls=0 fonts=0/0 prefetch=0/0/3 html=184.4
+desktop-slow | tags-search reveal=1031.7 maxGap=300 loaf=8/273.8 canvas=117.1/920.1 cls=0 fonts=0/0 prefetch=0/0/3 html=192.1
+desktop-slow | search-about reveal=1270 maxGap=366.6 loaf=8/340.5 canvas=126.17/1084 cls=0 fonts=8/412596 prefetch=0/0/3 html=189.6
+desktop-slow | about-home reveal=1574.9 maxGap=416.7 loaf=8/473.9 canvas=138.27/1172.5 cls=0 fonts=2/75224 prefetch=0/0/3 html=187.7
+desktop-slow | 404-home reveal=1518.7 maxGap=433.4 loaf=7/432 canvas=142.09/1178.7 cls=0 fonts=2/75224 prefetch=0/0/3 html=183.7
+desktop-slow | back-archive reveal=1296.9 maxGap=350 loaf=10/279.4 canvas=116.75/1202.4 cls=0 fonts=0/0 prefetch=0/3/3 html=169.9
+desktop-slow | forward-article reveal=895.4 maxGap=250 loaf=11/214.7 canvas=105.33/1130.1 cls=0 fonts=0/0 prefetch=0/3/3 html=165.2
+desktop-fast | home-archive reveal=1179.4 maxGap=350 loaf=8/481.1 canvas=117.37/946.1 cls=0 fonts=7/337676 prefetch=0/0/3 html=15.6
+desktop-fast | home-article reveal=1277.5 maxGap=383.3 loaf=9/229.6 canvas=124.66/838.3 cls=0 fonts=8/400548 prefetch=0/0/3 html=17.5
+desktop-fast | archive-article reveal=1185.3 maxGap=333.3 loaf=10/443.9 canvas=109.12/1025.2 cls=0 fonts=2/118512 prefetch=0/0/3 html=14.3
+desktop-fast | article-blog reveal=1110.8 maxGap=383.4 loaf=9/461.7 canvas=110.42/981 cls=0 fonts=2/117668 prefetch=0/0/3 html=14
+desktop-fast | blog-tags reveal=954.8 maxGap=249.9 loaf=9/205 canvas=112.55/956.4 cls=0 fonts=0/0 prefetch=0/0/3 html=13.8
+desktop-fast | tags-search reveal=1061.4 maxGap=499.9 loaf=8/356.9 canvas=126.94/938.6 cls=0 fonts=0/0 prefetch=0/0/3 html=17.6
+desktop-fast | search-about reveal=1179.2 maxGap=316.7 loaf=9/461.2 canvas=112.55/1058.6 cls=0 fonts=8/412596 prefetch=0/0/3 html=11.8
+desktop-fast | about-home reveal=1238.5 maxGap=500 loaf=8/629.8 canvas=119.97/1012.1 cls=0 fonts=2/75224 prefetch=0/0/3 html=18.4
+desktop-fast | 404-home reveal=1324.6 maxGap=433.3 loaf=8/590 canvas=116.45/1118.8 cls=0 fonts=2/75224 prefetch=0/0/3 html=13
+desktop-fast | back-archive reveal=773.7 maxGap=266.7 loaf=7/244.8 canvas=108.99/797.2 cls=0 fonts=0/0 prefetch=0/3/3 html=14.5
+desktop-fast | forward-article reveal=708.4 maxGap=250 loaf=7/204 canvas=115.28/831.2 cls=0 fonts=0/0 prefetch=0/3/3 html=10.7
+mobile-slow | home-archive reveal=1391.7 maxGap=466.5 loaf=8/255.4 canvas=167.85/1288.5 cls=0 fonts=6/303940 prefetch=0/0/3 html=187.4
+mobile-slow | home-article reveal=1678.7 maxGap=600 loaf=8/497.2 canvas=170.62/1492.6 cls=0 fonts=7/366812 prefetch=0/0/3 html=194.3
+mobile-slow | archive-article reveal=1700.9 maxGap=500 loaf=7/388.3 canvas=174.5/1323.6 cls=0 fonts=3/169392 prefetch=0/0/3 html=193
+mobile-slow | article-blog reveal=1361.9 maxGap=433.4 loaf=7/334.8 canvas=159.3/1293.2 cls=0 fonts=2/117668 prefetch=0/0/3 html=190.5
+mobile-slow | blog-tags reveal=1560 maxGap=383.3 loaf=9/350.2 canvas=160.22/1534 cls=0 fonts=0/0 prefetch=0/0/3 html=193.1
+mobile-slow | tags-search reveal=1253.9 maxGap=366.6 loaf=8/282.4 canvas=149.78/1322.1 cls=0 fonts=0/0 prefetch=0/0/3 html=192.6
+mobile-slow | search-about reveal=1453.8 maxGap=366.7 loaf=10/312.1 canvas=143.37/1404.5 cls=0 fonts=7/378860 prefetch=0/0/3 html=185.6
+mobile-slow | about-home reveal=1518.4 maxGap=416.6 loaf=10/425.5 canvas=153.59/1597.6 cls=0 fonts=2/75224 prefetch=0/0/3 html=182.6
+mobile-slow | 404-home reveal=1555 maxGap=416.6 loaf=10/419.3 canvas=154.35/1636.4 cls=0 fonts=2/75224 prefetch=0/0/3 html=186.7
+mobile-slow | back-archive reveal=1489.2 maxGap=299.9 loaf=11/223 canvas=144.33/1702.3 cls=0 fonts=0/0 prefetch=0/0/3 html=317
+mobile-slow | forward-article reveal=1302.2 maxGap=300 loaf=9/274.3 canvas=155.32/1513.5 cls=0 fonts=0/0 prefetch=0/3/3 html=333.9
+mobile-fast | home-archive reveal=1432.1 maxGap=466.6 loaf=7/451.5 canvas=157.95/1125.2 cls=0 fonts=6/303940 prefetch=0/0/3 html=16
+mobile-fast | home-article reveal=1630.4 maxGap=433.4 loaf=8/421.3 canvas=153.7/1197.6 cls=0 fonts=7/366812 prefetch=0/0/3 html=17.3
+mobile-fast | archive-article reveal=1263.1 maxGap=433.3 loaf=8/435.5 canvas=136.32/948.4 cls=0 fonts=3/169392 prefetch=0/0/3 html=16.3
+mobile-fast | article-blog reveal=943 maxGap=300.1 loaf=7/265 canvas=136.68/945.1 cls=0 fonts=2/117668 prefetch=0/0/3 html=14.2
+mobile-fast | blog-tags reveal=1176.7 maxGap=300 loaf=9/229.8 canvas=135.11/1344.4 cls=0 fonts=0/0 prefetch=0/0/3 html=16
+mobile-fast | tags-search reveal=1174.3 maxGap=299.9 loaf=9/241.9 canvas=136.06/1214.1 cls=0 fonts=0/0 prefetch=0/0/3 html=15.9
+mobile-fast | search-about reveal=1398.6 maxGap=333.3 loaf=7/326.9 canvas=135.39/1078.5 cls=0 fonts=7/378860 prefetch=0/0/3 html=16.9
+mobile-fast | about-home reveal=1442.8 maxGap=383.4 loaf=7/397.1 canvas=145.77/1065.2 cls=0 fonts=2/75224 prefetch=0/0/3 html=14
+mobile-fast | 404-home reveal=1454.9 maxGap=633.3 loaf=7/611.9 canvas=144.49/1055.4 cls=0 fonts=2/75224 prefetch=0/0/3 html=17
+mobile-fast | back-archive reveal=1269.2 maxGap=250 loaf=10/201.9 canvas=136.83/1498.1 cls=0 fonts=0/0 prefetch=0/0/3 html=152.6
+mobile-fast | forward-article reveal=1269.4 maxGap=250.1 loaf=10/212.2 canvas=135.73/1484.3 cls=0 fonts=0/0 prefetch=0/3/3 html=150.3

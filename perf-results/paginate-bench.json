@@ -1,0 +1,545 @@
+{
+  "baseUrl": "http://127.0.0.1:4740",
+  "viewports": {
+    "desktop": {
+      "initial": {
+        "pages": 2,
+        "issues": 0,
+        "fillPct": 68.2,
+        "capacityRows": 44,
+        "usedRows": 31,
+        "perPage": [
+          {
+            "page": "0",
+            "capRows": 22,
+            "usedRows": 22,
+            "overflow": 0
+          },
+          {
+            "page": "1",
+            "capRows": 22,
+            "usedRows": 9,
+            "overflow": 0
+          }
+        ],
+        "metrics": {
+          "reason": "fonts",
+          "ms": 3.5,
+          "items": 13,
+          "pages": 2,
+          "cacheEnabled": true,
+          "geometry": {
+            "width": 418.44,
+            "height": 668.73,
+            "row": 29.48
+          },
+          "geometryKey": "418.44x668.73x29.48x1",
+          "bitmaps": 2
+        },
+        "measureContainer": true,
+        "textLen": 434
+      },
+      "cacheOn": {
+        "times": [
+          1.7,
+          2.6,
+          1.5,
+          2,
+          1.5,
+          2
+        ],
+        "metrics": {
+          "reason": "cache-on",
+          "ms": 2,
+          "items": 13,
+          "pages": 2,
+          "cacheEnabled": true,
+          "geometry": {
+            "width": 418.44,
+            "height": 668.73,
+            "row": 29.48
+          },
+          "geometryKey": "418.44x668.73x29.48x1",
+          "bitmaps": 0
+        }
+      },
+      "cacheOff": {
+        "times": [
+          3.2,
+          3.2,
+          2.4,
+          2.7,
+          2.6,
+          3.3
+        ],
+        "metrics": {
+          "reason": "cache-off",
+          "ms": 3.3,
+          "items": 13,
+          "pages": 2,
+          "cacheEnabled": false,
+          "geometry": {
+            "width": 418.44,
+            "height": 668.73,
+            "row": 29.48
+          },
+          "geometryKey": "418.44x668.73x29.48x1",
+          "bitmaps": 0
+        }
+      },
+      "blockOnly": {
+        "pages": 2,
+        "issues": 0,
+        "fillPct": 68.2,
+        "capacityRows": 44,
+        "usedRows": 31,
+        "perPage": [
+          {
+            "page": "0",
+            "capRows": 22,
+            "usedRows": 22,
+            "overflow": 0
+          },
+          {
+            "page": "1",
+            "capRows": 22,
+            "usedRows": 9,
+            "overflow": 0
+          }
+        ],
+        "metrics": {
+          "reason": "fonts",
+          "ms": 5.9,
+          "items": 13,
+          "pages": 2,
+          "cacheEnabled": true,
+          "geometry": {
+            "width": 418.44,
+            "height": 668.73,
+            "row": 29.48
+          },
+          "geometryKey": "418.44x668.73x29.48x1",
+          "bitmaps": 2
+        },
+        "measureContainer": true,
+        "textLen": 434
+      },
+      "reflow": [
+        {
+          "to": {
+            "width": 390,
+            "height": 844
+          },
+          "elapsedMs": 62,
+          "pages": 2,
+          "issues": 0,
+          "geometry": {
+            "width": 266.31,
+            "height": 426.05,
+            "row": 18.77
+          },
+          "paginateMs": 3.1
+        },
+        {
+          "to": {
+            "width": 1440,
+            "height": 900
+          },
+          "elapsedMs": 55,
+          "pages": 2,
+          "issues": 0,
+          "geometry": {
+            "width": 418.44,
+            "height": 668.73,
+            "row": 29.48
+          },
+          "paginateMs": 5.7
+        }
+      ],
+      "searchStress": {
+        "ms": 14.6,
+        "pages": 11,
+        "hits": 31,
+        "metrics": {
+          "reason": "search",
+          "ms": 14.5,
+          "items": 38,
+          "pages": 11,
+          "cacheEnabled": true,
+          "geometry": {
+            "width": 418.44,
+            "height": 668.73,
+            "row": 29.48
+          },
+          "geometryKey": "418.44x668.73x29.48x1",
+          "bitmaps": 0
+        }
+      },
+      "errors": []
+    },
+    "mobile": {
+      "initial": {
+        "pages": 2,
+        "issues": 0,
+        "fillPct": 68.7,
+        "capacityRows": 44,
+        "usedRows": 31,
+        "perPage": [
+          {
+            "page": "0",
+            "capRows": 22,
+            "usedRows": 22,
+            "overflow": 0
+          },
+          {
+            "page": "1",
+            "capRows": 22,
+            "usedRows": 9,
+            "overflow": 0
+          }
+        ],
+        "metrics": {
+          "reason": "geometry",
+          "ms": 3.2,
+          "items": 13,
+          "pages": 2,
+          "cacheEnabled": true,
+          "geometry": {
+            "width": 266.31,
+            "height": 426.05,
+            "row": 18.77
+          },
+          "geometryKey": "266.31x426.05x18.77x1",
+          "bitmaps": 2
+        },
+        "measureContainer": true,
+        "textLen": 434
+      },
+      "cacheOn": {
+        "times": [
+          2.1,
+          2.1,
+          1.9,
+          1.7,
+          2,
+          1.6
+        ],
+        "metrics": {
+          "reason": "cache-on",
+          "ms": 1.6,
+          "items": 13,
+          "pages": 2,
+          "cacheEnabled": true,
+          "geometry": {
+            "width": 266.31,
+            "height": 426.05,
+            "row": 18.77
+          },
+          "geometryKey": "266.31x426.05x18.77x1",
+          "bitmaps": 0
+        }
+      },
+      "cacheOff": {
+        "times": [
+          3.4,
+          3.6,
+          2.4,
+          2.8,
+          2.4,
+          2.6
+        ],
+        "metrics": {
+          "reason": "cache-off",
+          "ms": 2.6,
+          "items": 13,
+          "pages": 2,
+          "cacheEnabled": false,
+          "geometry": {
+            "width": 266.31,
+            "height": 426.05,
+            "row": 18.77
+          },
+          "geometryKey": "266.31x426.05x18.77x1",
+          "bitmaps": 0
+        }
+      },
+      "blockOnly": {
+        "pages": 2,
+        "issues": 0,
+        "fillPct": 68.7,
+        "capacityRows": 44,
+        "usedRows": 31,
+        "perPage": [
+          {
+            "page": "0",
+            "capRows": 22,
+            "usedRows": 22,
+            "overflow": 0
+          },
+          {
+            "page": "1",
+            "capRows": 22,
+            "usedRows": 9,
+            "overflow": 0
+          }
+        ],
+        "metrics": {
+          "reason": "fonts",
+          "ms": 2.9,
+          "items": 13,
+          "pages": 2,
+          "cacheEnabled": true,
+          "geometry": {
+            "width": 266.31,
+            "height": 426.05,
+            "row": 18.77
+          },
+          "geometryKey": "266.31x426.05x18.77x1",
+          "bitmaps": 2
+        },
+        "measureContainer": true,
+        "textLen": 434
+      },
+      "reflow": [
+        {
+          "to": {
+            "width": 1440,
+            "height": 900
+          },
+          "elapsedMs": 67,
+          "pages": 2,
+          "issues": 0,
+          "geometry": {
+            "width": 418.44,
+            "height": 668.73,
+            "row": 29.48
+          },
+          "paginateMs": 4.7
+        },
+        {
+          "to": {
+            "width": 390,
+            "height": 844
+          },
+          "elapsedMs": 52,
+          "pages": 2,
+          "issues": 0,
+          "geometry": {
+            "width": 266.31,
+            "height": 426.05,
+            "row": 18.77
+          },
+          "paginateMs": 4.7
+        }
+      ],
+      "searchStress": {
+        "ms": 24.6,
+        "pages": 16,
+        "hits": 31,
+        "metrics": {
+          "reason": "search",
+          "ms": 24.5,
+          "items": 38,
+          "pages": 16,
+          "cacheEnabled": true,
+          "geometry": {
+            "width": 266.31,
+            "height": 426.05,
+            "row": 18.77
+          },
+          "geometryKey": "266.31x426.05x18.77x1",
+          "bitmaps": 0
+        }
+      },
+      "errors": []
+    },
+    "landscape": {
+      "initial": {
+        "pages": 3,
+        "issues": 0,
+        "fillPct": 77.8,
+        "capacityRows": 54,
+        "usedRows": 42,
+        "perPage": [
+          {
+            "page": "0",
+            "capRows": 18,
+            "usedRows": 18,
+            "overflow": 0
+          },
+          {
+            "page": "1",
+            "capRows": 18,
+            "usedRows": 17,
+            "overflow": 0
+          },
+          {
+            "page": "2",
+            "capRows": 18,
+            "usedRows": 7,
+            "overflow": 0
+          }
+        ],
+        "metrics": {
+          "reason": "fonts",
+          "ms": 6.4,
+          "items": 14,
+          "pages": 3,
+          "cacheEnabled": true,
+          "geometry": {
+            "width": 164.5,
+            "height": 254.8,
+            "row": 14
+          },
+          "geometryKey": "164.50x254.80x14.00x1",
+          "bitmaps": 3
+        },
+        "measureContainer": true,
+        "textLen": 434
+      },
+      "cacheOn": {
+        "times": [
+          1.8,
+          1.8,
+          1.8,
+          1.7,
+          2.2,
+          1.3
+        ],
+        "metrics": {
+          "reason": "cache-on",
+          "ms": 1.3,
+          "items": 14,
+          "pages": 3,
+          "cacheEnabled": true,
+          "geometry": {
+            "width": 164.5,
+            "height": 254.8,
+            "row": 14
+          },
+          "geometryKey": "164.50x254.80x14.00x1",
+          "bitmaps": 0
+        }
+      },
+      "cacheOff": {
+        "times": [
+          3.7,
+          3.3,
+          3.2,
+          3.3,
+          5.4,
+          6.5
+        ],
+        "metrics": {
+          "reason": "cache-off",
+          "ms": 6.5,
+          "items": 14,
+          "pages": 3,
+          "cacheEnabled": false,
+          "geometry": {
+            "width": 164.5,
+            "height": 254.8,
+            "row": 14
+          },
+          "geometryKey": "164.50x254.80x14.00x1",
+          "bitmaps": 0
+        }
+      },
+      "blockOnly": {
+        "pages": 3,
+        "issues": 0,
+        "fillPct": 76,
+        "capacityRows": 54,
+        "usedRows": 41,
+        "perPage": [
+          {
+            "page": "0",
+            "capRows": 18,
+            "usedRows": 16,
+            "overflow": 0
+          },
+          {
+            "page": "1",
+            "capRows": 18,
+            "usedRows": 18,
+            "overflow": 0
+          },
+          {
+            "page": "2",
+            "capRows": 18,
+            "usedRows": 7,
+            "overflow": 0
+          }
+        ],
+        "metrics": {
+          "reason": "fonts",
+          "ms": 3.6,
+          "items": 13,
+          "pages": 3,
+          "cacheEnabled": true,
+          "geometry": {
+            "width": 164.5,
+            "height": 254.8,
+            "row": 14
+          },
+          "geometryKey": "164.50x254.80x14.00x1",
+          "bitmaps": 3
+        },
+        "measureContainer": true,
+        "textLen": 434
+      },
+      "reflow": [
+        {
+          "to": {
+            "width": 390,
+            "height": 844
+          },
+          "elapsedMs": 51,
+          "pages": 2,
+          "issues": 0,
+          "geometry": {
+            "width": 266.31,
+            "height": 426.05,
+            "row": 18.77
+          },
+          "paginateMs": 3.7
+        },
+        {
+          "to": {
+            "width": 844,
+            "height": 390
+          },
+          "elapsedMs": 51,
+          "pages": 3,
+          "issues": 0,
+          "geometry": {
+            "width": 164.5,
+            "height": 254.8,
+            "row": 14
+          },
+          "paginateMs": 4
+        }
+      ],
+      "searchStress": {
+        "ms": 16.5,
+        "pages": 31,
+        "hits": 31,
+        "metrics": {
+          "reason": "search",
+          "ms": 16.3,
+          "items": 38,
+          "pages": 31,
+          "cacheEnabled": true,
+          "geometry": {
+            "width": 164.5,
+            "height": 254.8,
+            "row": 14
+          },
+          "geometryKey": "164.50x254.80x14.00x1",
+          "bitmaps": 0
+        }
+      },
+      "errors": []
+    }
+  }
+}

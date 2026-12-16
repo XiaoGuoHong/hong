@@ -1,0 +1,89 @@
+/* Only the content slot participates in navigation transitions. The topbar,
+   binding, paper, ruled lines, tabs and canvases are persistent DOM nodes. */
+.topbar__link-icon {
+  view-transition-name: none !important;
+}
+
+::view-transition-group(root),
+::view-transition-group(content) {
+  animation: none;
+  background: transparent;
+}
+
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  opacity: 0;
+}
+
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  opacity: 1;
+}
+
+.vt-content {
+  view-transition-name: content;
+}
+
+:root {
+  --vt-out-name: vt-content-out;
+  --vt-in-name: vt-content-in;
+  --vt-out-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --vt-in-ease: cubic-bezier(0, 0, 0.2, 1);
+  --vt-out-dur: 140ms;
+  --vt-in-dur: 180ms;
+  --vt-in-delay: 0ms;
+}
+
+:root[data-vt-tempo='quick'] {
+  --vt-out-dur: 100ms;
+  --vt-in-dur: 126ms;
+  --vt-in-delay: 0ms;
+}
+
+:root[data-vt-tempo='gentle'] {
+  --vt-out-dur: 182ms;
+  --vt-in-dur: 234ms;
+  --vt-in-delay: 40ms;
+}
+
+@keyframes vt-content-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes vt-content-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+::view-transition-old(content) {
+  animation-name: var(--vt-out-name);
+  animation-duration: var(--vt-out-dur);
+  animation-delay: 0ms;
+  animation-timing-function: var(--vt-out-ease);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(content) {
+  animation-name: var(--vt-in-name);
+  animation-duration: var(--vt-in-dur);
+  animation-delay: var(--vt-in-delay);
+  animation-timing-function: var(--vt-in-ease);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  ::view-transition-old(*) {
+    display: none !important;
+  }
+}
